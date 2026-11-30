@@ -150,7 +150,7 @@ const fixtures = {
       errorMessage: {
         text: "You must provide an explanation"
       },
-      id: "with-hint-error",
+      id: "with-error-message-hint",
       name: "example"
     }
   },
@@ -162,7 +162,7 @@ const fixtures = {
       },
       hint: "Do not include personal information like your name, date of birth or NHS number",
       errorMessage: "You must provide an explanation",
-      id: "with-hint-error",
+      id: "with-error-message-hint-string",
       name: "example"
     }
   },
@@ -189,7 +189,7 @@ const fixtures = {
       errorMessage: {
         text: "You must provide an explanation"
       },
-      id: "with-hint-error",
+      id: "with-error-message-hint-without-heading",
       name: "example"
     }
   },

@@ -99,7 +99,7 @@ const fixtures = {
       hint: {
         text: "It probably has some letters, numbers and maybe even some symbols in it"
       },
-      id: "with-hint-text",
+      id: "with-hint",
       name: "example"
     },
     screenshot: {

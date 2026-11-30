@@ -220,7 +220,7 @@ const fixtures = {
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
-  "with pre-checked values": {
+  "with values": {
     context: {
       fieldset: {
         legend: {
@@ -376,7 +376,7 @@ const fixtures = {
       errorMessage: {
         text: "Select how you want to be contacted"
       },
-      idPrefix: "with-hint-error",
+      idPrefix: "with-error-message-hint",
       name: "example",
       items: [
         {
@@ -405,7 +405,7 @@ const fixtures = {
       },
       hint: "Select all options that are relevant to you",
       errorMessage: "Select how you want to be contacted",
-      idPrefix: "with-hint-error",
+      idPrefix: "with-error-message-hint-string",
       name: "example",
       items: [
         {
@@ -468,7 +468,7 @@ const fixtures = {
       errorMessage: {
         text: "Select how you want to be contacted"
       },
-      idPrefix: "with-hint-error",
+      idPrefix: "with-error-message-hint-without-heading",
       name: "example",
       items: [
         {
@@ -708,7 +708,7 @@ const fixtures = {
     },
     variants
   },
-  "with conditional content, error message": {
+  "with conditional content and error message": {
     context: {
       fieldset: {
         legend: {
@@ -722,13 +722,13 @@ const fixtures = {
       errorMessage: {
         text: "Select how you like to be contacted"
       },
-      idPrefix: "conditional",
+      idPrefix: "conditional-error-message",
       name: "contact",
       items: getItems()
     },
     variants
   },
-  "with conditional content, error message (nested)": {
+  "with conditional content and error message (nested)": {
     context: {
       fieldset: {
         legend: {
@@ -739,7 +739,7 @@ const fixtures = {
       hint: {
         text: "Select all options that are relevant to you"
       },
-      idPrefix: "conditional",
+      idPrefix: "conditional-error-message-nested",
       name: "example",
       values: ["phone"],
       items: getItems({ invalid: true })
@@ -747,7 +747,7 @@ const fixtures = {
     variants,
     screenshot: {
       states: ["focus"],
-      selector: "#conditional-2",
+      selector: "#conditional-error-message-nested-2",
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
@@ -1033,7 +1033,7 @@ const fixtures = {
       ]
     }
   },
-  'with "none" option, conditional content': {
+  'with "none" option and conditional content': {
     context: {
       fieldset: {
         legend: {

@@ -532,7 +532,7 @@ const fixtures = {
       errorMessage: {
         text: "Select a location"
       },
-      id: "with-hint-error",
+      id: "with-error-message-hint",
       name: "example",
       items: [
         {
@@ -579,7 +579,7 @@ const fixtures = {
     },
     screenshot: {
       states: ["focus"],
-      selector: "#with-hint-error"
+      selector: "#with-error-message-hint"
     }
   },
   "with error message and hint as strings": {
@@ -590,7 +590,7 @@ const fixtures = {
       },
       hint: "This can be different to where you went before",
       errorMessage: "Select a location",
-      id: "with-hint-error",
+      id: "with-error-message-hint-string",
       name: "example",
       items: [
         {
@@ -701,7 +701,7 @@ const fixtures = {
       errorMessage: {
         text: "Select a location"
       },
-      id: "with-hint-error",
+      id: "with-error-message-hint-without-heading",
       name: "example",
       items: [
         {
