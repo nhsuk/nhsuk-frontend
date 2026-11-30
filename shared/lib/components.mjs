@@ -45,9 +45,6 @@ export async function load(component) {
         ['default', '!!!A'],
         ['disabled', '!!!B'],
 
-        // Sort urgent with non-urgent
-        ['non-', ''],
-
         // Sort 'as a' variations to end
         [/^as a/, 'ZZZ']
       ])) {
