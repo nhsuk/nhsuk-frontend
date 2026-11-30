@@ -18,43 +18,16 @@ export async function load(component) {
   const fixturesPath = join(componentPath, 'fixtures.mjs')
   const optionsPath = join(componentPath, 'macro-options.mjs')
 
-  const collator = new Intl.Collator('en', {
-    numeric: true,
-    sensitivity: 'base'
-  })
-
   const { name, params } = await import(optionsPath)
 
   // Import examples (optional) with fallback
-  const fixtures = await import(fixturesPath).catch((error) => {
+  const { examples } = await import(fixturesPath).catch((error) => {
     if ('code' in error && error.code === 'ERR_MODULE_NOT_FOUND') {
       return { examples: {} }
     }
 
     throw error
   })
-
-  // Sort examples by name, default at top
-  const examples = Object.fromEntries(
-    Object.entries(fixtures.examples).sort(([nameA], [nameB]) => {
-      for (const [find, replace] of /** @type {const} */ ([
-        // Sort without punctuation
-        [/\p{P}/gu, ''],
-
-        // Sort default and disabled to top
-        ['default', '!!!A'],
-        ['disabled', '!!!B'],
-
-        // Sort 'as a' variations to end
-        [/^as a/, 'ZZZ']
-      ])) {
-        nameA = nameA.replace(find, replace)
-        nameB = nameB.replace(find, replace)
-      }
-
-      return collator.compare(nameA, nameB)
-    })
-  )
 
   return {
     name,
