@@ -195,7 +195,7 @@
 
 <div class="{{ classNamesFormGroup }}" {{- nhsukAttributes(params.formGroup.attributes) }}>
 {% if hasFieldset %}
-  {{ nhsukFieldset({
+  {{- nhsukFieldset({
     legend: params.fieldset.legend,
     html: innerHtml,
     id: params.fieldset.id,
