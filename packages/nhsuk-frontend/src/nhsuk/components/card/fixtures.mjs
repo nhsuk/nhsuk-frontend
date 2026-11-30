@@ -110,7 +110,7 @@ const fixtures = {
         "A quick guide for people who have care and support needs and their carers"
     }
   },
-  "with custom HTML": {
+  "with description HTML": {
     context: {
       heading: {
         text: "Help from NHS 111",
@@ -126,7 +126,7 @@ const fixtures = {
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
-  "with custom HTML and heading as string": {
+  "with description HTML and heading as string": {
     context: {
       heading: "Help from NHS 111"
     },
@@ -567,7 +567,7 @@ const fixtures = {
       variant: "secondary"
     }
   },
-  "secondary with heading link and custom HTML": {
+  "secondary with heading link and description HTML": {
     context: {
       heading: {
         text: "Why we are reinvesting in the NHS Prototype kit",
@@ -586,7 +586,7 @@ const fixtures = {
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
-  "secondary with custom HTML": {
+  "secondary with description HTML": {
     context: {
       variant: "secondary",
       heading: {
@@ -1121,7 +1121,7 @@ const fixtures = {
       clickable: true
     }
   },
-  "with image and custom HTML": {
+  "with image and heading HTML": {
     context: {
       image: {
         src: "/nhsuk-frontend/assets/example-image-prototype-kit.png"

@@ -1406,7 +1406,7 @@ const fixtures = {
       ]
     }
   },
-  "as a card (feature) with custom HTML": {
+  "as a card (feature) with HTML": {
     context: {
       card: {
         heading: {
