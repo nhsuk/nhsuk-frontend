@@ -230,7 +230,7 @@
     {{ nhsukContent({
       html: description.html,
       visuallyHiddenText: description.visuallyHiddenText
-    }) | trim | indent(4) }}
+    }) | trim }}
   {% elif description.text %}
     <p class="nhsuk-card__description">
     {% if description.href %}
@@ -245,7 +245,7 @@
       {{ nhsukContent({
         text: description.text,
         visuallyHiddenText: description.visuallyHiddenText
-      }) | trim | indent(6) }}
+      }) | trim }}
     {% endif %}
     </p>
   {% endif %}
