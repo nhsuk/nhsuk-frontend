@@ -15,11 +15,11 @@ const fixtures = {
     context: {
       heading: {
         text: "If you need help now, but it's not an emergency"
+      },
+      description: {
+        html: '<p class="nhsuk-card__description">Go to <a href="#">NHS 111 online</a> or <a href="#">call 111</a>.</p>'
       }
     },
-    callBlock: outdent`
-      <p class="nhsuk-card__description">Go to <a href="#">NHS 111 online</a> or <a href="#">call 111</a>.</p>
-    `,
     screenshot: {
       viewports: ["mobile", "tablet", "desktop"]
     }
@@ -28,11 +28,11 @@ const fixtures = {
     context: {
       heading: {
         text: "If you need help now, but it's not an emergency"
+      },
+      description: {
+        html: '<p class="nhsuk-card__description">Go to <a href="#">NHS 111 online</a> or <a href="#">call 111</a>.</p>'
       }
     },
-    callBlock: outdent`
-      <p class="nhsuk-card__description">Go to <a href="#">NHS 111 online</a> or <a href="#">call 111</a>.</p>
-    `,
     variants: [
       {
         description: "with size S",
@@ -115,20 +115,25 @@ const fixtures = {
       heading: {
         text: "Help from NHS 111",
         level: 3
+      },
+      description: {
+        html: outdent`
+          <p class="nhsuk-body">If you're worried about a symptom and not sure what help you need, NHS 111 can tell you what to do next.</p>
+          <p class="nhsuk-body">Go to <a href="#">111.nhs.uk</a> or <a href="#">call 111</a>.</p>
+          <p class="nhsuk-body">For a life-threatening emergency call 999.</p>
+        `
       }
     },
-    callBlock: outdent`
-      <p class="nhsuk-body">If you're worried about a symptom and not sure what help you need, NHS 111 can tell you what to do next.</p>
-      <p class="nhsuk-body">Go to <a href="#">111.nhs.uk</a> or <a href="#">call 111</a>.</p>
-      <p class="nhsuk-body">For a life-threatening emergency call 999.</p>
-    `,
     screenshot: {
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
-  "with description HTML and heading as string": {
+  "with description HTML via call block": {
     context: {
-      heading: "Help from NHS 111"
+      heading: {
+        text: "Help from NHS 111",
+        level: 3
+      }
     },
     callBlock: outdent`
       <p class="nhsuk-body">If you're worried about a symptom and not sure what help you need, NHS 111 can tell you what to do next.</p>
@@ -251,14 +256,14 @@ const fixtures = {
       heading: {
         text: "Regional Manager",
         level: 3
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
     },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `,
     screenshot: {
       viewports: ["mobile", "tablet"]
     }
@@ -268,20 +273,22 @@ const fixtures = {
       heading: {
         text: "Regional Managers",
         level: 3
+      },
+      description: {
+        html: outdent`
+          <h4 class="nhsuk-heading-s nhsuk-u-margin-bottom-1">East</h4>
+          ${components.render(
+            "summary-list",
+            summaryListExamples["example person: Karen Francis"]
+          )}
+          <h4 class="nhsuk-heading-s nhsuk-u-margin-bottom-1">West</h4>
+          ${components.render(
+            "summary-list",
+            summaryListExamples["example person: Sarah Philips (no border)"]
+          )}
+        `
       }
     },
-    callBlock: outdent`
-      <h4 class="nhsuk-heading-s nhsuk-u-margin-bottom-1">East</h4>
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis"]
-      )}
-      <h4 class="nhsuk-heading-s nhsuk-u-margin-bottom-1">West</h4>
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Sarah Philips (no border)"]
-      )}
-    `,
     screenshot: {
       viewports: ["mobile", "tablet"]
     }
@@ -291,20 +298,22 @@ const fixtures = {
       heading: {
         text: "Regional Manager",
         level: 3
+      },
+      description: {
+        html: outdent`
+          ${components.render(
+            "summary-list",
+            summaryListExamples["example person: Karen Francis"]
+          )}
+          ${components.render("button", {
+            context: {
+              text: "Add role",
+              variant: "secondary"
+            }
+          })}
+        `
       }
     },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis"]
-      )}
-      ${components.render("button", {
-        context: {
-          text: "Add role",
-          variant: "secondary"
-        }
-      })}
-    `,
     screenshot: {
       viewports: ["mobile", "tablet"]
     }
@@ -322,14 +331,14 @@ const fixtures = {
             href: "#/delete"
           }
         ]
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "with summary list and action as a button": {
     context: {
@@ -344,14 +353,14 @@ const fixtures = {
             text: "Delete"
           }
         ]
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "with summary list and action opens in a new tab": {
     context: {
@@ -367,14 +376,14 @@ const fixtures = {
             openInNewTab: true
           }
         ]
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "with summary list and actions": {
     context: {
@@ -393,14 +402,14 @@ const fixtures = {
             href: "#/withdraw"
           }
         ]
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "with summary list and actions array": {
     context: {
@@ -417,14 +426,14 @@ const fixtures = {
           text: "Withdraw",
           href: "#/withdraw"
         }
-      ]
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+      ],
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
+      }
+    }
   },
   "with summary list and actions as buttons": {
     context: {
@@ -443,14 +452,14 @@ const fixtures = {
             text: "Withdraw"
           }
         ]
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "with summary list and actions, without heading": {
     context: {
@@ -467,14 +476,14 @@ const fixtures = {
             href: "#/withdraw"
           }
         ]
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "with summary list and actions (empty items)": {
     context: {
@@ -490,14 +499,14 @@ const fixtures = {
           },
           false
         ]
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "with summary list and heading link": {
     context: {
@@ -505,14 +514,14 @@ const fixtures = {
         text: "Regional Manager",
         href: "#",
         level: 3
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "with summary list and heading link opens in a new tab": {
     context: {
@@ -521,14 +530,14 @@ const fixtures = {
         href: "#",
         level: 3,
         openInNewTab: true
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "secondary without heading": {
     context: {
@@ -592,13 +601,15 @@ const fixtures = {
       heading: {
         text: "Help from NHS 111",
         level: 3
+      },
+      description: {
+        html: outdent`
+          <p class="nhsuk-body">If you're worried about a symptom and not sure what help you need, NHS 111 can tell you what to do next.</p>
+          <p class="nhsuk-body">Go to <a href="#">111.nhs.uk</a> or <a href="#">call 111</a>.</p>
+          <p class="nhsuk-body">For a life-threatening emergency call 999.</p>
+        `
       }
-    },
-    callBlock: outdent`
-      <p class="nhsuk-body">If you're worried about a symptom and not sure what help you need, NHS 111 can tell you what to do next.</p>
-      <p class="nhsuk-body">Go to <a href="#">111.nhs.uk</a> or <a href="#">call 111</a>.</p>
-      <p class="nhsuk-body">For a life-threatening emergency call 999.</p>
-    `
+    }
   },
   "secondary with summary list": {
     context: {
@@ -606,14 +617,14 @@ const fixtures = {
       heading: {
         text: "Regional Manager",
         level: 3
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "secondary with summary lists": {
     context: {
@@ -621,20 +632,22 @@ const fixtures = {
       heading: {
         text: "Regional Managers",
         level: 3
+      },
+      description: {
+        html: outdent`
+          <h4 class="nhsuk-heading-s nhsuk-u-margin-bottom-1">East</h4>
+          ${components.render(
+            "summary-list",
+            summaryListExamples["example person: Karen Francis"]
+          )}
+          <h4 class="nhsuk-heading-s nhsuk-u-margin-bottom-1">West</h4>
+          ${components.render(
+            "summary-list",
+            summaryListExamples["example person: Sarah Philips (no border)"]
+          )}
+        `
       }
-    },
-    callBlock: outdent`
-      <h4 class="nhsuk-heading-s nhsuk-u-margin-bottom-1">East</h4>
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis"]
-      )}
-      <h4 class="nhsuk-heading-s nhsuk-u-margin-bottom-1">West</h4>
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Sarah Philips (no border)"]
-      )}
-    `
+    }
   },
   "secondary with summary list and button": {
     context: {
@@ -642,20 +655,22 @@ const fixtures = {
       heading: {
         text: "Regional Manager",
         level: 3
+      },
+      description: {
+        html: outdent`
+          ${components.render(
+            "summary-list",
+            summaryListExamples["example person: Karen Francis"]
+          )}
+          ${components.render("button", {
+            context: {
+              text: "Add role",
+              variant: "secondary"
+            }
+          })}
+        `
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis"]
-      )}
-      ${components.render("button", {
-        context: {
-          text: "Add role",
-          variant: "secondary"
-        }
-      })}
-    `
+    }
   },
   "secondary with summary list and actions": {
     context: {
@@ -675,14 +690,14 @@ const fixtures = {
             href: "#/withdraw"
           }
         ]
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "secondary with summary list and actions, without heading": {
     context: {
@@ -700,14 +715,14 @@ const fixtures = {
             href: "#/withdraw"
           }
         ]
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "secondary with summary list and actions (empty items)": {
     context: {
@@ -724,14 +739,14 @@ const fixtures = {
           },
           false
         ]
+      },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
       }
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "secondary with summary list and heading link": {
     context: {
@@ -740,14 +755,14 @@ const fixtures = {
         href: "#",
         level: 3
       },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
+      },
       variant: "secondary"
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "secondary with summary list and heading link opens in a new tab": {
     context: {
@@ -757,14 +772,14 @@ const fixtures = {
         level: 3,
         openInNewTab: true
       },
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
+      },
       variant: "secondary"
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "non-urgent (blue)": {
     context: {
@@ -772,17 +787,19 @@ const fixtures = {
         text: "Speak to a GP if:",
         level: 3
       },
+      description: {
+        html: outdent`
+          <ul>
+            <li>you're not sure it's chickenpox</li>
+            <li>the skin around the blisters is red, hot or painful (signs of infection)</li>
+            <li>your child is <a href="https://www.nhs.uk/conditions/dehydration">dehydrated</a></li>
+            <li>you're concerned about your child or they get worse</li>
+          </ul>
+          <p>Tell the receptionist you think it's chickenpox before going in. They may recommend a special appointment time if other patients are at risk.</p>
+        `
+      },
       variant: "non-urgent"
     },
-    callBlock: outdent`
-      <ul>
-        <li>you're not sure it's chickenpox</li>
-        <li>the skin around the blisters is red, hot or painful (signs of infection)</li>
-        <li>your child is <a href="https://www.nhs.uk/conditions/dehydration">dehydrated</a></li>
-        <li>you're concerned about your child or they get worse</li>
-      </ul>
-      <p>Tell the receptionist you think it's chickenpox before going in. They may recommend a special appointment time if other patients are at risk.</p>
-    `,
     screenshot: {
       viewports: ["mobile", "tablet", "desktop"]
     }
@@ -790,17 +807,19 @@ const fixtures = {
   "urgent (red)": {
     context: {
       heading: "Ask for an urgent GP appointment if:",
+      description: {
+        html: outdent`
+          <ul>
+            <li>you're an adult and have chickenpox</li>
+            <li>you're pregnant and haven't had chickenpox before and you've been near someone with it</li>
+            <li>you have a weakened immune system and you've been near someone with chickenpox</li>
+            <li>you think your newborn baby has chickenpox</li>
+          </ul>
+          <p>In these situations, your GP can prescribe medicine to prevent complications. You need to take it within 24 hours of the spots coming out.</p>
+        `
+      },
       variant: "urgent"
     },
-    callBlock: outdent`
-      <ul>
-        <li>you're an adult and have chickenpox</li>
-        <li>you're pregnant and haven't had chickenpox before and you've been near someone with it</li>
-        <li>you have a weakened immune system and you've been near someone with chickenpox</li>
-        <li>you think your newborn baby has chickenpox</li>
-      </ul>
-      <p>In these situations, your GP can prescribe medicine to prevent complications. You need to take it within 24 hours of the spots coming out.</p>
-    `,
     screenshot: {
       viewports: ["mobile", "tablet", "desktop"]
     }
@@ -808,16 +827,18 @@ const fixtures = {
   "emergency (red and black)": {
     context: {
       heading: "Call 999 if you have sudden chest pain that:",
+      description: {
+        html: outdent`
+          <ul>
+            <li>spreads to your arms, back, neck or jaw</li>
+            <li>makes your chest feel tight or heavy</li>
+            <li>also started with shortness of breath, sweating and feeling or being sick</li>
+          </ul>
+          <p>You could be having a heart attack. Call 999 immediately as you need immediate treatment in hospital.</p>
+        `
+      },
       variant: "emergency"
     },
-    callBlock: outdent`
-      <ul>
-        <li>spreads to your arms, back, neck or jaw</li>
-        <li>makes your chest feel tight or heavy</li>
-        <li>also started with shortness of breath, sweating and feeling or being sick</li>
-      </ul>
-      <p>You could be having a heart attack. Call 999 immediately as you need immediate treatment in hospital.</p>
-    `,
     screenshot: {
       viewports: ["mobile", "tablet", "desktop"]
     }
@@ -825,21 +846,23 @@ const fixtures = {
   "emergency (red and black) with action link": {
     context: {
       heading: "Call 999 or go to A&E now if:",
+      description: {
+        html: outdent`
+          <ul>
+            <li>you're coughing up more than just a few spots or streaks of blood – this could be a sign of serious bleeding in your lungs</li>
+            <li>you have severe difficulty breathing – you're gasping, choking or not able to get words out</li>
+          </ul>
+          ${components.render("action-link", {
+            context: {
+              text: "Find your nearest A&E",
+              variant: "reverse",
+              href: "#"
+            }
+          })}
+        `
+      },
       variant: "emergency"
-    },
-    callBlock: outdent`
-      <ul>
-        <li>you're coughing up more than just a few spots or streaks of blood – this could be a sign of serious bleeding in your lungs</li>
-        <li>you have severe difficulty breathing – you're gasping, choking or not able to get words out</li>
-      </ul>
-      ${components.render("action-link", {
-        context: {
-          text: "Find your nearest A&E",
-          variant: "reverse",
-          href: "#"
-        }
-      })}
-    `
+    }
   },
   "primary (with chevron)": {
     context: {
@@ -994,75 +1017,77 @@ const fixtures = {
   "feature with summary list": {
     context: {
       heading: "Feature card heading",
+      description: {
+        html: components.render(
+          "summary-list",
+          summaryListExamples["example person: Karen Francis (no border)"]
+        )
+      },
       variant: "feature"
-    },
-    callBlock: outdent`
-      ${components.render(
-        "summary-list",
-        summaryListExamples["example person: Karen Francis (no border)"]
-      )}
-    `
+    }
   },
   "feature with nested card and summary list": {
     context: {
       heading: "Flu: Follow-up requested",
-      variant: "feature"
-    },
-    callBlock: outdent`
-      <p>Sarah Philips (Mum) would like to speak to a member of the team about other options for their child's vaccination.</p>
-      ${components.render("button", {
-        context: {
-          text: "Record a new consent response",
-          variant: "secondary",
-          href: "#"
-        }
-      })}
-      <h3 class="nhsuk-heading-s">Consent responses</h3>
-      ${components.render("summary-list", {
-        context: {
-          card: {
-            heading: {
-              text: "Sarah Philips (Mum)",
-              level: 4
-            },
-            href: "#",
-            clickable: true
-          },
-          rows: [
-            {
-              key: {
-                text: "Email address"
-              },
-              value: {
-                text: "sarah.philips@example.com"
-              }
-            },
-            {
-              key: {
-                text: "Date"
-              },
-              value: {
-                text: "25 August 2025 at 4:04 pm"
-              }
-            },
-            {
-              border: false,
-              key: {
-                text: "Response"
-              },
-              value: {
-                html: components.render("tag", {
-                  context: {
-                    text: "Follow up requested",
-                    colour: "orange"
-                  }
-                })
-              }
+      description: {
+        html: outdent`
+          <p>Sarah Philips (Mum) would like to speak to a member of the team about other options for their child's vaccination.</p>
+          ${components.render("button", {
+            context: {
+              text: "Record a new consent response",
+              variant: "secondary",
+              href: "#"
             }
-          ]
-        }
-      })}
-    `
+          })}
+          <h3 class="nhsuk-heading-s">Consent responses</h3>
+          ${components.render("summary-list", {
+            context: {
+              card: {
+                heading: {
+                  text: "Sarah Philips (Mum)",
+                  level: 4
+                },
+                href: "#",
+                clickable: true
+              },
+              rows: [
+                {
+                  key: {
+                    text: "Email address"
+                  },
+                  value: {
+                    text: "sarah.philips@example.com"
+                  }
+                },
+                {
+                  key: {
+                    text: "Date"
+                  },
+                  value: {
+                    text: "25 August 2025 at 4:04 pm"
+                  }
+                },
+                {
+                  border: false,
+                  key: {
+                    text: "Response"
+                  },
+                  value: {
+                    html: components.render("tag", {
+                      context: {
+                        text: "Follow up requested",
+                        colour: "orange"
+                      }
+                    })
+                  }
+                }
+              ]
+            }
+          })}
+        `
+      },
+      variant: "feature"
+    }
   },
   "warning": {
     context: {

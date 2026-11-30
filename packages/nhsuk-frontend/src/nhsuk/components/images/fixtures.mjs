@@ -125,6 +125,13 @@ const fixtures = {
   "with HTML": {
     context: {
       caption:
+        "No specific amount of time is recommended, but a typical training session could take less than 20 minutes.",
+      html: '<img src="/nhsuk-frontend/assets/example-image-exercise.jpg" alt="">'
+    }
+  },
+  "with HTML via call block": {
+    context: {
+      caption:
         "No specific amount of time is recommended, but a typical training session could take less than 20 minutes."
     },
     callBlock:
