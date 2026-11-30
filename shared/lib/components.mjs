@@ -19,7 +19,6 @@ export async function load(component) {
   const optionsPath = join(componentPath, 'macro-options.mjs')
 
   const collator = new Intl.Collator('en', {
-    ignorePunctuation: true,
     numeric: true,
     sensitivity: 'base'
   })
@@ -39,13 +38,12 @@ export async function load(component) {
   const examples = Object.fromEntries(
     Object.entries(fixtures.examples).sort(([nameA], [nameB]) => {
       for (const [find, replace] of /** @type {const} */ ([
+        // Sort without punctuation
+        [/\p{P}/gu, ''],
+
         // Sort default and disabled to top
         ['default', '!!!A'],
         ['disabled', '!!!B'],
-
-        // Sort do before don't
-        ['(do)', '1 do-dont'],
-        ["(don't)", '2 do-dont'],
 
         // Sort urgent with non-urgent
         ['non-', ''],
