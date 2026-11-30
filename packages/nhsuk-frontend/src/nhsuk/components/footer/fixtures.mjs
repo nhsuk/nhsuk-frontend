@@ -388,7 +388,7 @@ const fixtures = {
       viewports: ["mobile", "tablet", "desktop", "large-desktop"]
     }
   },
-  "with multiple navigation groups and custom HTML": {
+  "with multiple navigation groups and HTML": {
     context: {
       copyright: {
         text: "© 2025 – Manchester University NHS Foundation Trust"

@@ -3,6 +3,7 @@
 {% from "nhsuk/components/label/macro.njk" import label as nhsukLabel %}
 {% from "nhsuk/macros/attributes.njk" import nhsukAttributes %}
 {% from "nhsuk/macros/content.njk" import nhsukContent %}
+{% from "nhsuk/macros/slot.njk" import nhsukSlot %}
 
 {#- Set classes for this component #}
 {%- set classNames = "nhsuk-textarea" %}
@@ -38,6 +39,14 @@
 {%- if params.formGroup.classes %}
   {%- set classNamesFormGroup = classNamesFormGroup ~ " " ~ params.formGroup.classes %}
 {%- endif %}
+
+{%- set beforeInputSlotHtml = nhsukSlot("beforeInput", {
+  slots: params.formGroup
+}) | trim %}
+
+{%- set afterInputSlotHtml = nhsukSlot("afterInput", {
+  slots: params.formGroup
+}) | trim %}
 
 {#- a record of other elements that we need to associate with the input using
   aria-describedby – for example hints or error messages #}
@@ -90,15 +99,15 @@
     attributes: errorMessage.attributes
   }) | trim | indent(2) }}
 {% endif %}
-  {{ nhsukContent({
-    html: _textareaElement(params, {
-      id: id,
-      describedBy: describedBy,
-      classNames: classNames
-    }) | trim,
-    slots: {
-      before: params.formGroup.beforeInput,
-      after: params.formGroup.afterInput
-    }
-  }) | trim | indent(2) }}
+{% if beforeInputSlotHtml | length %}
+  {{ beforeInputSlotHtml | indent(2) }}
+{% endif %}
+  {{ _textareaElement(params, {
+    id: id,
+    describedBy: describedBy,
+    classNames: classNames
+  }) | trim }}
+{% if afterInputSlotHtml | length %}
+  {{ afterInputSlotHtml | indent(2) }}
+{% endif %}
 </div>
