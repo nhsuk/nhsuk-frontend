@@ -310,7 +310,7 @@ const fixtures = {
       ]
     }
   },
-  "with pre-checked value": {
+  "with value": {
     context: {
       fieldset: {
         legend: {
@@ -492,7 +492,7 @@ const fixtures = {
       errorMessage: {
         text: "Select how you want to be contacted"
       },
-      idPrefix: "with-hint-error",
+      idPrefix: "with-error-message-hint",
       name: "example",
       items: [
         {
@@ -512,7 +512,7 @@ const fixtures = {
     variants,
     screenshot: {
       states: ["focus"],
-      selector: "#with-hint-error",
+      selector: "#with-error-message-hint",
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
@@ -526,7 +526,7 @@ const fixtures = {
       },
       hint: "Select 1 option",
       errorMessage: "Select how you want to be contacted",
-      idPrefix: "with-hint-error",
+      idPrefix: "with-error-message-hint-string",
       name: "example",
       items: [
         {
@@ -556,7 +556,7 @@ const fixtures = {
       errorMessage: {
         text: "Select how you want to be contacted"
       },
-      idPrefix: "with-error-message",
+      idPrefix: "with-error-message-without-heading",
       name: "example",
       items: [
         {
@@ -589,7 +589,7 @@ const fixtures = {
       errorMessage: {
         text: "Select how you want to be contacted"
       },
-      idPrefix: "with-hint-error",
+      idPrefix: "with-error-message-hint-without-heading",
       name: "example",
       items: [
         {
@@ -722,7 +722,7 @@ const fixtures = {
     },
     variants
   },
-  "with conditional content, error message": {
+  "with conditional content and error message": {
     context: {
       fieldset: {
         legend: {
@@ -736,13 +736,13 @@ const fixtures = {
       errorMessage: {
         text: "Select how you want to be contacted"
       },
-      idPrefix: "conditional",
+      idPrefix: "conditional-error-message",
       name: "example",
       items: getItems()
     },
     variants
   },
-  "with conditional content, error message (nested)": {
+  "with conditional content and error message (nested)": {
     context: {
       fieldset: {
         legend: {
@@ -753,7 +753,7 @@ const fixtures = {
       hint: {
         text: "Select 1 option"
       },
-      idPrefix: "conditional",
+      idPrefix: "conditional-error-message-nested",
       name: "example",
       value: "phone",
       items: getItems({ invalid: true })
@@ -761,7 +761,7 @@ const fixtures = {
     variants,
     screenshot: {
       states: ["focus"],
-      selector: "#conditional-2",
+      selector: "#conditional-error-message-nested-2",
       viewports: ["mobile", "tablet", "desktop"]
     }
   },

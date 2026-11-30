@@ -144,7 +144,7 @@ const fixtures = {
       errorMessage: {
         text: "Enter NHS number"
       },
-      id: "with-hint-error",
+      id: "with-error-message-hint",
       name: "example",
       width: 10,
       code: true,
@@ -153,7 +153,7 @@ const fixtures = {
     },
     screenshot: {
       states: ["focus"],
-      selector: "#with-hint-error"
+      selector: "#with-error-message-hint"
     }
   },
   "with error message and hint as strings": {
@@ -164,7 +164,7 @@ const fixtures = {
       },
       hint: "This is a 10 digit number (like 999 123 4567) that you can find on an NHS letter, prescription or in the NHS App",
       errorMessage: "Enter NHS number",
-      id: "with-hint-error",
+      id: "with-error-message-hint-string",
       name: "example",
       width: 10,
       code: true,
@@ -199,7 +199,7 @@ const fixtures = {
       errorMessage: {
         text: "Enter NHS number"
       },
-      id: "with-hint-error",
+      id: "with-error-message-hint-without-heading",
       name: "example",
       width: 10,
       code: true,
