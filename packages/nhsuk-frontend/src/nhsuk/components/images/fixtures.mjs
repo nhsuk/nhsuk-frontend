@@ -1,5 +1,3 @@
-import { outdent } from "outdent"
-
 /**
  * Nunjucks macro option examples
  *
@@ -124,14 +122,13 @@ const fixtures = {
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
-  "with custom HTML": {
+  "with HTML": {
     context: {
       caption:
         "No specific amount of time is recommended, but a typical training session could take less than 20 minutes."
     },
-    callBlock: outdent`
-      <img src="/nhsuk-frontend/assets/example-image-exercise.jpg" alt="">
-    `
+    callBlock:
+      '<img src="/nhsuk-frontend/assets/example-image-exercise.jpg" alt="">'
   }
 }
 
