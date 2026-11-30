@@ -35,7 +35,7 @@ const fixtures = {
     `,
     variants: [
       {
-        description: "basic with size S",
+        description: "with size S",
         context: {
           heading: {
             size: "s"
@@ -43,7 +43,7 @@ const fixtures = {
         }
       },
       {
-        description: "basic with size M",
+        description: "with size M",
         context: {
           heading: {
             size: "m"
@@ -51,7 +51,7 @@ const fixtures = {
         }
       },
       {
-        description: "basic with size L",
+        description: "with size L",
         context: {
           heading: {
             size: "l"
@@ -59,7 +59,7 @@ const fixtures = {
         }
       },
       {
-        description: "basic with size XL",
+        description: "with size XL",
         context: {
           heading: {
             size: "xl"
@@ -67,7 +67,7 @@ const fixtures = {
         }
       },
       {
-        description: "basic with id attribute on",
+        description: "with id attribute on",
         context: {
           heading: {
             id: "custom-id"
@@ -79,13 +79,13 @@ const fixtures = {
       }
     ]
   },
-  "basic without heading": {
+  "without heading": {
     context: {
       description:
         "A quick guide for people who have care and support needs and their carers"
     }
   },
-  "basic with heading link": {
+  "with heading link": {
     context: {
       heading: {
         text: "Introduction to care and support",
@@ -97,7 +97,7 @@ const fixtures = {
         "A quick guide for people who have care and support needs and their carers"
     }
   },
-  "basic with heading link opens in a new tab": {
+  "with heading link opens in a new tab": {
     context: {
       heading: {
         text: "Introduction to care and support",
@@ -110,7 +110,7 @@ const fixtures = {
         "A quick guide for people who have care and support needs and their carers"
     }
   },
-  "basic with custom HTML": {
+  "with custom HTML": {
     context: {
       heading: {
         text: "Help from NHS 111",
@@ -126,7 +126,7 @@ const fixtures = {
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
-  "basic with custom HTML and heading as string": {
+  "with custom HTML and heading as string": {
     context: {
       heading: "Help from NHS 111"
     },
@@ -246,7 +246,7 @@ const fixtures = {
       }
     }
   },
-  "basic with summary list": {
+  "with summary list": {
     context: {
       heading: {
         text: "Regional Manager",
@@ -263,7 +263,7 @@ const fixtures = {
       viewports: ["mobile", "tablet"]
     }
   },
-  "basic with summary lists": {
+  "with summary lists": {
     context: {
       heading: {
         text: "Regional Managers",
@@ -286,7 +286,7 @@ const fixtures = {
       viewports: ["mobile", "tablet"]
     }
   },
-  "basic with summary list and button": {
+  "with summary list and button": {
     context: {
       heading: {
         text: "Regional Manager",
@@ -309,7 +309,7 @@ const fixtures = {
       viewports: ["mobile", "tablet"]
     }
   },
-  "basic with summary list and action": {
+  "with summary list and action": {
     context: {
       heading: {
         text: "Regional Manager",
@@ -331,7 +331,7 @@ const fixtures = {
       )}
     `
   },
-  "basic with summary list and action as a button": {
+  "with summary list and action as a button": {
     context: {
       heading: {
         text: "Regional Manager",
@@ -353,7 +353,7 @@ const fixtures = {
       )}
     `
   },
-  "basic with summary list and action opens in a new tab": {
+  "with summary list and action opens in a new tab": {
     context: {
       heading: {
         text: "Regional Manager",
@@ -376,7 +376,7 @@ const fixtures = {
       )}
     `
   },
-  "basic with summary list and actions": {
+  "with summary list and actions": {
     context: {
       heading: {
         text: "Regional Manager",
@@ -402,7 +402,7 @@ const fixtures = {
       )}
     `
   },
-  "basic with summary list and actions array": {
+  "with summary list and actions array": {
     context: {
       heading: {
         text: "Regional Manager",
@@ -426,7 +426,7 @@ const fixtures = {
       )}
     `
   },
-  "basic with summary list and actions as buttons": {
+  "with summary list and actions as buttons": {
     context: {
       heading: {
         text: "Regional Manager",
@@ -452,7 +452,7 @@ const fixtures = {
       )}
     `
   },
-  "basic with summary list and actions, without heading": {
+  "with summary list and actions, without heading": {
     context: {
       actions: {
         items: [
@@ -476,7 +476,7 @@ const fixtures = {
       )}
     `
   },
-  "basic with summary list and actions (empty items)": {
+  "with summary list and actions (empty items)": {
     context: {
       heading: {
         text: "Regional Manager",
@@ -499,7 +499,7 @@ const fixtures = {
       )}
     `
   },
-  "basic with summary list and heading link": {
+  "with summary list and heading link": {
     context: {
       heading: {
         text: "Regional Manager",
@@ -514,7 +514,7 @@ const fixtures = {
       )}
     `
   },
-  "basic with summary list and heading link opens in a new tab": {
+  "with summary list and heading link opens in a new tab": {
     context: {
       heading: {
         text: "Regional Manager",
