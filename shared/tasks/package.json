@@ -9,7 +9,7 @@
   },
   "main": "index.mjs",
   "dependencies": {
-    "@npmcli/run-script": "^11.0.0",
+    "@npmcli/run-script": "^11.0.1",
     "@rollup/plugin-babel": "^7.1.0",
     "@rollup/plugin-replace": "^6.0.3",
     "@rollup/plugin-terser": "^1.0.2",
