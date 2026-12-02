@@ -10,9 +10,9 @@
     }
   },
   "dependencies": {
-    "@axe-core/puppeteer": "^4.14.0",
+    "@axe-core/puppeteer": "^4.14.1",
     "@happy-dom/jest-environment": "^21.0.4",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "jest-axe": "^11.0.0",
     "jest-environment-node": "^30.5.1",
     "jest-environment-puppeteer": "^11.0.0",
