@@ -38,14 +38,14 @@
     overflow: visible;
 
     @include nhsuk-responsive-margin(-5, ("left", "right"));
+  }
 
-    &:first-child {
-      margin-top: -$nhsuk-gutter-half;
-    }
+  .nhsuk-card__content .nhsuk-scroll:first-child {
+    margin-top: -$nhsuk-gutter-half;
+  }
 
-    &:last-child {
-      @include nhsuk-responsive-margin(-5, "bottom");
-    }
+  .nhsuk-card__content .nhsuk-scroll:last-child {
+    @include nhsuk-responsive-margin(-5, "bottom");
   }
 
   .nhsuk-scroll__content,
@@ -170,7 +170,7 @@
     left: 0;
     background-image: linear-gradient(to right, $_shadow-colours...);
 
-    .nhsuk-card__content .nhsuk-scroll & {
+    .nhsuk-card__content & {
       background-image: linear-gradient(to right, $_shadow-colours-card...);
     }
 
@@ -196,7 +196,7 @@
     right: 0;
     background-image: linear-gradient(to left, $_shadow-colours...);
 
-    .nhsuk-card__content .nhsuk-scroll & {
+    .nhsuk-card__content & {
       background-image: linear-gradient(to left, $_shadow-colours-card...);
     }
 
