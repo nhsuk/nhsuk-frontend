@@ -44,6 +44,10 @@
     margin-top: -$nhsuk-gutter-half;
   }
 
+  .nhsuk-card__content:first-child .nhsuk-scroll:first-child {
+    @include nhsuk-responsive-margin(-5, "top");
+  }
+
   .nhsuk-card__content .nhsuk-scroll:last-child {
     @include nhsuk-responsive-margin(-5, "bottom");
   }
@@ -126,6 +130,11 @@
     opacity: 1;
 
     background: no-repeat right / $nhsuk-scroll-shadow-width 100%;
+
+    .nhsuk-card__content:first-child & {
+      top: 0;
+      height: 100%;
+    }
 
     @include nhsuk-frontend-not-supported {
       display: block;
@@ -228,5 +237,9 @@
       bottom: 0;
       left: 0;
     }
+  }
+
+  .nhsuk-card__content:first-child .nhsuk-scroll:first-child .nhsuk-scroll__content {
+    @include nhsuk-responsive-padding(5, "top");
   }
 }
