@@ -1,6 +1,12 @@
 name: Install
 description: Install packages, restoring from cache if possible
 
+inputs:
+  fail-on-cache-miss:
+    description: Fail if dependencies are not restored from cache
+    required: false
+    default: 'false'
+
 runs:
   using: composite
 
@@ -9,6 +15,7 @@ runs:
       uses: actions/cache@v6
       id: npm-install-cache
       with:
+        fail-on-cache-miss: ${{ inputs.fail-on-cache-miss }}
         key: npm-install-${{ hashFiles('package-lock.json') }}-${{ runner.os }}
         restore-keys: |
           npm-install-${{ hashFiles('package-lock.json') }}-

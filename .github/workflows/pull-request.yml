@@ -94,15 +94,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Restore dependencies (from cache)
-        uses: actions/cache/restore@v6
+      - name: Install dependencies
+        uses: ./.github/workflows/actions/install
         with:
           fail-on-cache-miss: true
-          key: npm-install-${{ hashFiles('package-lock.json') }}-${{ runner.os }}
-          path: |
-            node_modules
-            packages/*/node_modules
-            shared/*/node_modules
 
       - name: Cache lint task
         if: ${{ matrix.task.cache }}
@@ -110,12 +105,6 @@ jobs:
         with:
           key: ${{ matrix.task.name }}
           path: ${{ matrix.task.cache }}
-
-      - name: Setup Node
-        uses: actions/setup-node@v7.1.0
-        with:
-          node-version-file: .nvmrc
-          package-manager-cache: false
 
       - name: Run lint task
         run: ${{ matrix.task.run }}
@@ -140,15 +129,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Restore dependencies (from cache)
-        uses: actions/cache/restore@v6
+      - name: Install dependencies
+        uses: ./.github/workflows/actions/install
         with:
           fail-on-cache-miss: true
-          key: npm-install-${{ hashFiles('package-lock.json') }}-${{ runner.os }}
-          path: |
-            node_modules
-            packages/*/node_modules
-            shared/*/node_modules
 
       - name: Restore build (from cache)
         uses: actions/cache/restore@v6
@@ -162,12 +146,6 @@ jobs:
         with:
           key: ${{ matrix.task.name }}
           path: .cache/jest
-
-      - name: Setup Node
-        uses: actions/setup-node@v7.1.0
-        with:
-          node-version-file: .nvmrc
-          package-manager-cache: false
 
       - name: Run test project
         run: npx jest --color ${{ format('--coverage --coverageDirectory="coverage/{0}" --selectProjects "{1}"', matrix.task.name, matrix.task.description) }}
@@ -199,15 +177,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Restore dependencies (from cache)
-        uses: actions/cache/restore@v6
+      - name: Install dependencies
+        uses: ./.github/workflows/actions/install
         with:
           fail-on-cache-miss: true
-          key: npm-install-${{ hashFiles('package-lock.json') }}-${{ runner.os }}
-          path: |
-            node_modules
-            packages/*/node_modules
-            shared/*/node_modules
 
       - name: Restore build (from cache)
         uses: actions/cache/restore@v6
@@ -222,12 +195,6 @@ jobs:
           fail-on-cache-miss: true
           key: cache-browsers-${{ runner.os }}
           path: ~/.cache/ms-playwright
-
-      - name: Setup Node
-        uses: actions/setup-node@v7.1.0
-        with:
-          node-version-file: .nvmrc
-          package-manager-cache: false
 
       - name: Run test project
         run: npx playwright test ${{ format('--project "{0}"', matrix.task.description) }}
@@ -251,15 +218,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Restore dependencies (from cache)
-        uses: actions/cache/restore@v6
+      - name: Install dependencies
+        uses: ./.github/workflows/actions/install
         with:
           fail-on-cache-miss: true
-          key: npm-install-${{ hashFiles('package-lock.json') }}-${{ runner.os }}
-          path: |
-            node_modules
-            packages/*/node_modules
-            shared/*/node_modules
 
       - name: Restore build (from cache)
         uses: actions/cache/restore@v6
@@ -267,12 +229,6 @@ jobs:
           fail-on-cache-miss: true
           key: build-production-${{ github.sha }}
           path: packages/*/dist/
-
-      - name: Setup Node
-        uses: actions/setup-node@v7.1.0
-        with:
-          node-version-file: .nvmrc
-          package-manager-cache: false
 
       - name: Resolve entry path
         run: |
@@ -295,40 +251,60 @@ jobs:
     # (after build has been cached)
     uses: ./.github/workflows/sass.yml
 
-  regression:
-    name: Visual regression tests
-    runs-on: macos-latest
+  changes:
+    name: Check for changes
+    runs-on: ubuntu-latest
     needs: [install, build]
 
     if: ${{ github.base_ref == 'main' || startsWith(github.base_ref, 'support/') || contains(github.event.pull_request.labels.*.name, 'dependencies') }}
 
+    outputs:
+      changes: ${{ steps.changes.outputs.changes }}
+      screenshots: ${{ steps.changes.outputs.screenshots }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
 
       - name: Check for changes
         uses: ./.github/workflows/actions/diff
         id: changes
 
+  regression:
+    name: Visual regression tests
+    runs-on: macos-latest
+    needs: [changes]
+
+    if: ${{ needs.changes.outputs.changes == 'true' || needs.changes.outputs.screenshots == 'true' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install dependencies
+        uses: ./.github/workflows/actions/install
+
+      - name: Restore build (from cache)
+        uses: actions/cache/restore@v6
+        with:
+          fail-on-cache-miss: true
+          key: build-production-${{ github.sha }}
+          path: packages/*/dist/
+
       - name: Cache browsers
-        if: ${{ steps.changes.outputs.changes == 'true' || steps.changes.outputs.screenshots == 'true' }}
         uses: actions/cache@v6
         with:
           key: cache-browsers-${{ runner.os }}
           path: ~/Library/Caches/ms-playwright
 
       - name: Install browsers
-        if: ${{ steps.changes.outputs.changes == 'true' || steps.changes.outputs.screenshots == 'true' }}
         run: npm run install:playwright
 
       - name: Run backstop
-        if: ${{ steps.changes.outputs.changes == 'true' || steps.changes.outputs.screenshots == 'true' }}
         run: npm run test:visual --ignore-scripts
 
       - name: Save backstop report
-        if: ${{ !cancelled() && (steps.changes.outputs.changes == 'true' || steps.changes.outputs.screenshots == 'true') }}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: Backstop report

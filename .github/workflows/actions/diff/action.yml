@@ -21,8 +21,17 @@ runs:
         mkdir -p .cache/diff
         git config user.name github-actions
         git config user.email github-actions@github.com
+        git fetch --no-tags --depth=1 origin ${{ github.event.pull_request.base.sha }}
+
+    - name: Restore base build (from cache)
+      uses: actions/cache/restore@v6
+      id: cache-base
+      with:
+        key: build-production-${{ github.event.pull_request.base.sha }}
+        path: packages/*/dist/
 
     - name: Install and build base
+      if: ${{ steps.cache-base.outputs.cache-hit != 'true' }}
       uses: ./.github/workflows/actions/build
       with:
         ref: ${{ github.event.pull_request.base.sha }}
@@ -32,9 +41,14 @@ runs:
       run: |
         git add --force packages/nhsuk-frontend/dist packages/nhsuk-frontend-review/dist
         git commit --allow-empty -m "Build output for '${{ github.base_ref }}'" --no-verify
+        rm -Rf packages/*/dist
 
-    - name: Install and build head
-      uses: ./.github/workflows/actions/build
+    - name: Restore head build (from cache)
+      uses: actions/cache/restore@v6
+      with:
+        fail-on-cache-miss: true
+        key: build-production-${{ github.sha }}
+        path: packages/*/dist/
 
     - name: Commit head build for comparison
       shell: bash
@@ -57,7 +71,7 @@ runs:
       shell: bash
       run: |
         set +e
-        git diff HEAD^ --exit-code -- 'tests/backstop/**/*' 'backstop.config.js'
+        git diff ${{ github.event.pull_request.base.sha }} --exit-code -- 'tests/backstop/**/*' 'backstop.config.js'
         [ $? -eq 0 ] && echo "changes=false" >> "${GITHUB_OUTPUT}"
         exit 0
 
