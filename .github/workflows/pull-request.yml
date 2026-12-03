@@ -24,8 +24,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
+      - name: Check for browsers
+        uses: actions/cache@v6
+        id: check-browsers
+        with:
+          key: cache-browsers-${{ runner.os }}
+          path: ~/.cache/ms-playwright
+          lookup-only: true
+
       - name: Install dependencies
         uses: ./.github/workflows/actions/install
+
+      - name: Install browsers
+        if: ${{ steps.check-browsers.outputs.cache-hit != 'true' }}
+        run: npm run install:playwright
+
+      - name: Cache browsers
+        if: ${{ steps.check-browsers.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v6
+        with:
+          key: cache-browsers-${{ runner.os }}
+          path: ~/.cache/ms-playwright
 
   build:
     name: Build
@@ -197,11 +216,11 @@ jobs:
           key: build-production-${{ github.sha }}
           path: packages/*/dist/
 
-      - name: Cache task
-        uses: actions/cache@v6
-        id: cache-task
+      - name: Restore browsers (from cache)
+        uses: actions/cache/restore@v6
         with:
-          key: ${{ matrix.task.name }}
+          fail-on-cache-miss: true
+          key: cache-browsers-${{ runner.os }}
           path: ~/.cache/ms-playwright
 
       - name: Setup Node
@@ -209,10 +228,6 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-
-      - name: Install browsers
-        if: ${{ steps.cache-task.outputs.cache-hit != 'true' }}
-        run: npm run install:playwright
 
       - name: Run test project
         run: npx playwright test ${{ format('--project "{0}"', matrix.task.description) }}
@@ -301,10 +316,10 @@ jobs:
         if: ${{ steps.changes.outputs.changes == 'true' || steps.changes.outputs.screenshots == 'true' }}
         uses: actions/cache@v6
         with:
-          key: test-regression
-          path: ~/.cache/ms-playwright
+          key: cache-browsers-${{ runner.os }}
+          path: ~/Library/Caches/ms-playwright
 
-      - name: Download browsers
+      - name: Install browsers
         if: ${{ steps.changes.outputs.changes == 'true' || steps.changes.outputs.screenshots == 'true' }}
         run: npm run install:playwright
 
