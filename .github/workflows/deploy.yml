@@ -13,9 +13,6 @@ jobs:
     name: Install
     runs-on: ubuntu-latest
 
-    env:
-      PUPPETEER_SKIP_DOWNLOAD: true
-
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1

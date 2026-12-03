@@ -20,9 +20,6 @@ jobs:
     name: Install
     runs-on: ubuntu-latest
 
-    env:
-      PUPPETEER_SKIP_DOWNLOAD: true
-
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -116,28 +113,9 @@ jobs:
         task:
           - description: JavaScript unit tests
             name: test-unit
-            cache: .cache/jest
-            coverage: true
 
           - description: JavaScript behaviour tests
             name: test-behaviour
-            cache: .cache/jest
-            coverage: true
-
-          - description: JavaScript component tests
-            name: test-component
-            run: npm run install:puppeteer
-            cache: |
-              ~/.cache/puppeteer
-              .cache/jest
-            coverage: true
-
-          - description: Accessibility tests
-            name: test-accessibility
-            run: npm run install:puppeteer
-            cache: |
-              ~/.cache/puppeteer
-              .cache/jest
 
     steps:
       - name: Checkout
@@ -161,11 +139,10 @@ jobs:
           path: packages/*/dist/
 
       - name: Cache task
-        if: ${{ matrix.task.cache }}
         uses: actions/cache@v6
         with:
           key: ${{ matrix.task.name }}
-          path: ${{ matrix.task.cache }}
+          path: .cache/jest
 
       - name: Setup Node
         uses: actions/setup-node@v7.1.0
@@ -173,23 +150,74 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
 
-      - name: Run test task
-        if: ${{ matrix.task.run }}
-        run: ${{ matrix.task.run }}
-
       - name: Run test project
-
-        # Use 2x CPU cores for hosted GitHub runners
-        # https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners/about-github-hosted-runners#supported-runners-and-hardware-resources
-        run: npx jest --color ${{ format('--coverage={0} --coverageDirectory="coverage/{1}" --maxWorkers=2 --selectProjects "{2}"', matrix.task.coverage || false, matrix.task.name, matrix.task.description) }}
+        run: npx jest --color ${{ format('--coverage --coverageDirectory="coverage/{0}" --selectProjects "{1}"', matrix.task.name, matrix.task.description) }}
 
       - name: Save test coverage
-        if: ${{ matrix.task.coverage }}
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.task.description }} coverage
           path: coverage
           if-no-files-found: ignore
+
+  tests-browser:
+    name: ${{ matrix.task.description }}
+    runs-on: ubuntu-latest
+    needs: [install, build]
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        task:
+          - description: Accessibility tests
+            name: test-accessibility
+
+          - description: JavaScript component tests
+            name: test-component
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Restore dependencies (from cache)
+        uses: actions/cache/restore@v6
+        with:
+          fail-on-cache-miss: true
+          key: npm-install-${{ hashFiles('package-lock.json') }}-${{ runner.os }}
+          path: |
+            node_modules
+            packages/*/node_modules
+            shared/*/node_modules
+
+      - name: Restore build (from cache)
+        uses: actions/cache/restore@v6
+        with:
+          fail-on-cache-miss: true
+          key: build-production-${{ github.sha }}
+          path: packages/*/dist/
+
+      - name: Cache task
+        uses: actions/cache@v6
+        id: cache-task
+        with:
+          key: ${{ matrix.task.name }}
+          path: ~/.cache/ms-playwright
+
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Install browsers
+        if: ${{ steps.cache-task.outputs.cache-hit != 'true' }}
+        run: npm run install:playwright
+
+      - name: Run test project
+        run: npx playwright test ${{ format('--project "{0}"', matrix.task.description) }}
+        env:
+          FORCE_COLOR: 1
 
   exports:
     name: Package ${{ matrix.conditions }}
@@ -269,11 +297,16 @@ jobs:
         uses: ./.github/workflows/actions/diff
         id: changes
 
+      - name: Cache browsers
+        if: ${{ steps.changes.outputs.changes == 'true' || steps.changes.outputs.screenshots == 'true' }}
+        uses: actions/cache@v6
+        with:
+          key: test-regression
+          path: ~/.cache/ms-playwright
+
       - name: Download browsers
         if: ${{ steps.changes.outputs.changes == 'true' || steps.changes.outputs.screenshots == 'true' }}
-        run: |
-          npm run install:puppeteer
-          npm run install:playwright
+        run: npm run install:playwright
 
       - name: Run backstop
         if: ${{ steps.changes.outputs.changes == 'true' || steps.changes.outputs.screenshots == 'true' }}
