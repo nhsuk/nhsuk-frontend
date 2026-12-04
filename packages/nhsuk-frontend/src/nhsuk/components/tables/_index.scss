@@ -74,8 +74,10 @@
   }
 
   .nhsuk-table__caption {
+    box-sizing: border-box;
     display: table-caption;
     margin-bottom: nhsuk-spacing(3) - nhsuk-spacing(2);
+
     @include nhsuk-font($size: 22, $weight: bold);
 
     @media #{nhsuk-from-breakpoint(tablet)} {
@@ -509,6 +511,37 @@
     .nhsuk-table--responsive .nhsuk-table__cell {
       @media #{nhsuk-until-breakpoint(desktop)} {
         @include nhsuk-responsive-padding(5, ("left", "right"));
+      }
+    }
+  }
+
+  @include nhsuk-frontend-supported {
+    @media #{nhsuk-from-breakpoint(tablet)} {
+      .nhsuk-tabs__panel .nhsuk-scroll__content {
+        .nhsuk-table {
+          width: 100%;
+          margin-right: 0;
+          margin-left: 0;
+        }
+
+        // Adjust caption for tab panel padding
+        .nhsuk-table__caption {
+          left: 0;
+          padding-right: nhsuk-spacing(4);
+          padding-left: nhsuk-spacing(4);
+        }
+
+        // Extend table row borders from tab panel left
+        .nhsuk-table__header:first-child,
+        .nhsuk-table__cell:first-child {
+          padding-left: nhsuk-spacing(4);
+        }
+
+        // Extend table row borders from tab panel right
+        .nhsuk-table__header:last-child,
+        .nhsuk-table__cell:last-child {
+          padding-right: nhsuk-spacing(4);
+        }
       }
     }
   }

@@ -16,6 +16,7 @@ In [pull request #2217: Fix responsive table headings and empty rows](https://gi
 We've made fixes to NHS.UK frontend in the following pull requests:
 
 - [#2216: Review global `hidden` attribute styling](https://github.com/nhsuk/nhsuk-frontend/pull/2216)
+- [#2245: Adjust spacing for scrolling tables in cards without headings](https://github.com/nhsuk/nhsuk-frontend/pull/2245)
 
 ## 10.7.2 - 9 November 2026
 

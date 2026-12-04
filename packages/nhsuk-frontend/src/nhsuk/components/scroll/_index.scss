@@ -38,13 +38,40 @@
     overflow: visible;
 
     @include nhsuk-responsive-margin(-5, ("left", "right"));
+  }
 
-    &:first-child {
-      margin-top: -$nhsuk-gutter-half;
-    }
+  .nhsuk-card__content .nhsuk-scroll:first-child {
+    margin-top: -$nhsuk-gutter-half;
+  }
 
-    &:last-child {
-      @include nhsuk-responsive-margin(-5, "bottom");
+  .nhsuk-card__content:first-child .nhsuk-scroll:first-child {
+    @include nhsuk-responsive-margin(-5, "top");
+  }
+
+  .nhsuk-card__content .nhsuk-scroll:last-child {
+    @include nhsuk-responsive-margin(-5, "bottom");
+  }
+
+  @include nhsuk-frontend-supported {
+    @media #{nhsuk-from-breakpoint(tablet)} {
+      .nhsuk-tabs__panel .nhsuk-scroll {
+        margin-right: nhsuk-spacing(-4);
+        margin-left: nhsuk-spacing(-4);
+        padding-bottom: 0;
+        overflow: visible;
+      }
+
+      .nhsuk-tabs__panel .nhsuk-scroll {
+        margin-top: -$nhsuk-gutter-half;
+      }
+
+      .nhsuk-tabs__panel .nhsuk-scroll:first-child {
+        margin-top: nhsuk-spacing(-6);
+      }
+
+      .nhsuk-tabs__panel .nhsuk-scroll:last-child {
+        margin-bottom: nhsuk-spacing(-6);
+      }
     }
   }
 
@@ -127,6 +154,20 @@
 
     background: no-repeat right / $nhsuk-scroll-shadow-width 100%;
 
+    .nhsuk-card__content:first-child & {
+      top: 0;
+      height: 100%;
+    }
+
+    .nhsuk-tabs__panel .nhsuk-scroll:first-child & {
+      @include nhsuk-frontend-supported {
+        @media #{nhsuk-from-breakpoint(tablet)} {
+          top: 0;
+          height: 100%;
+        }
+      }
+    }
+
     @include nhsuk-frontend-not-supported {
       display: block;
 
@@ -170,12 +211,20 @@
     left: 0;
     background-image: linear-gradient(to right, $_shadow-colours...);
 
-    .nhsuk-card__content .nhsuk-scroll & {
+    .nhsuk-card__content & {
       background-image: linear-gradient(to right, $_shadow-colours-card...);
     }
 
     .nhsuk-scroll--reverse & {
       background-image: linear-gradient(to right, $_shadow-colours-reverse...);
+    }
+
+    .nhsuk-tabs__panel & {
+      @include nhsuk-frontend-supported {
+        @media #{nhsuk-from-breakpoint(tablet)} {
+          background-image: linear-gradient(to right, $_shadow-colours-card...);
+        }
+      }
     }
 
     @include nhsuk-frontend-not-supported {
@@ -196,12 +245,20 @@
     right: 0;
     background-image: linear-gradient(to left, $_shadow-colours...);
 
-    .nhsuk-card__content .nhsuk-scroll & {
+    .nhsuk-card__content & {
       background-image: linear-gradient(to left, $_shadow-colours-card...);
     }
 
     .nhsuk-scroll--reverse & {
       background-image: linear-gradient(to left, $_shadow-colours-reverse...);
+    }
+
+    .nhsuk-tabs__panel & {
+      @include nhsuk-frontend-supported {
+        @media #{nhsuk-from-breakpoint(tablet)} {
+          background-image: linear-gradient(to left, $_shadow-colours-card...);
+        }
+      }
     }
 
     @include nhsuk-frontend-not-supported {
@@ -227,6 +284,34 @@
       right: 0;
       bottom: 0;
       left: 0;
+    }
+  }
+
+  .nhsuk-card__content:first-child .nhsuk-scroll:first-child .nhsuk-scroll__content {
+    @include nhsuk-responsive-padding(5, "top");
+  }
+
+  @include nhsuk-frontend-supported {
+    @media #{nhsuk-from-breakpoint(tablet)} {
+      .nhsuk-tabs__panel .nhsuk-scroll__content {
+        padding-right: 0;
+        padding-bottom: nhsuk-spacing(5);
+        padding-left: 0;
+
+        &:focus-visible::after {
+          right: 0;
+          bottom: 0;
+          left: 0;
+        }
+      }
+
+      .nhsuk-tabs__panel .nhsuk-scroll:first-child .nhsuk-scroll__content {
+        padding-top: nhsuk-spacing(6);
+      }
+
+      .nhsuk-tabs__panel .nhsuk-scroll:last-child .nhsuk-scroll__content {
+        padding-bottom: nhsuk-spacing(6);
+      }
     }
   }
 }
