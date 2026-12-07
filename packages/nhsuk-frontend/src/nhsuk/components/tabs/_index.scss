@@ -134,10 +134,14 @@
       }
 
       .nhsuk-tabs__panel {
+        box-sizing: border-box;
+
         margin-bottom: 0;
         padding: nhsuk-spacing(6) nhsuk-spacing(4);
+
         border: 1px solid $nhsuk-border-colour;
         border-top: 0;
+
         background-color: $nhsuk-card-background-colour;
 
         @include nhsuk-top-and-bottom;
