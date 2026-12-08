@@ -20,15 +20,31 @@ jobs:
     name: Install
     runs-on: ubuntu-latest
 
-    env:
-      PUPPETEER_SKIP_DOWNLOAD: true
-
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
+      - name: Check for browsers
+        uses: actions/cache@v6
+        id: check-browsers
+        with:
+          key: cache-browsers-${{ runner.os }}
+          path: ~/.cache/ms-playwright
+          lookup-only: true
+
       - name: Install dependencies
         uses: ./.github/workflows/actions/install
+
+      - name: Install browsers
+        if: ${{ steps.check-browsers.outputs.cache-hit != 'true' }}
+        run: npm run install:playwright
+
+      - name: Cache browsers
+        if: ${{ steps.check-browsers.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v6
+        with:
+          key: cache-browsers-${{ runner.os }}
+          path: ~/.cache/ms-playwright
 
   build:
     name: Build
@@ -40,11 +56,6 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-
-      - name: Install and build with code coverage
-        uses: ./.github/workflows/actions/build
-        with:
-          environment: test
 
       - name: Install and build
         uses: ./.github/workflows/actions/build
@@ -83,15 +94,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Restore dependencies (from cache)
-        uses: actions/cache/restore@v6
+      - name: Install dependencies
+        uses: ./.github/workflows/actions/install
         with:
           fail-on-cache-miss: true
-          key: npm-install-${{ hashFiles('package-lock.json') }}-${{ runner.os }}
-          path: |
-            node_modules
-            packages/*/node_modules
-            shared/*/node_modules
 
       - name: Cache lint task
         if: ${{ matrix.task.cache }}
@@ -100,19 +106,13 @@ jobs:
           key: ${{ matrix.task.name }}
           path: ${{ matrix.task.cache }}
 
-      - name: Setup Node
-        uses: actions/setup-node@v7.1.0
-        with:
-          node-version-file: .nvmrc
-          package-manager-cache: false
-
       - name: Run lint task
         run: ${{ matrix.task.run }}
 
   tests:
     name: ${{ matrix.task.description }}
     runs-on: ubuntu-latest
-    needs: [install, build]
+    needs: [install, build, exports]
 
     strategy:
       fail-fast: false
@@ -121,80 +121,90 @@ jobs:
         task:
           - description: JavaScript unit tests
             name: test-unit
-            cache: .cache/jest
-            coverage: true
 
           - description: JavaScript behaviour tests
             name: test-behaviour
-            cache: .cache/jest
-            coverage: true
-
-          - description: JavaScript component tests
-            name: test-component
-            run: npm run install:puppeteer
-            cache: |
-              ~/.cache/puppeteer
-              .cache/jest
-            coverage: true
-
-          - description: Accessibility tests
-            name: test-accessibility
-            run: npm run install:puppeteer
-            cache: |
-              ~/.cache/puppeteer
-              .cache/jest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Restore dependencies (from cache)
-        uses: actions/cache/restore@v6
+      - name: Install dependencies
+        uses: ./.github/workflows/actions/install
         with:
           fail-on-cache-miss: true
-          key: npm-install-${{ hashFiles('package-lock.json') }}-${{ runner.os }}
-          path: |
-            node_modules
-            packages/*/node_modules
-            shared/*/node_modules
 
-      - name: Restore build with code coverage (from cache)
+      - name: Restore build (from cache)
         uses: actions/cache/restore@v6
         with:
           fail-on-cache-miss: true
-          key: build-test-${{ github.sha }}
+          key: build-production-${{ github.sha }}
           path: packages/*/dist/
 
       - name: Cache task
-        if: ${{ matrix.task.cache }}
         uses: actions/cache@v6
         with:
           key: ${{ matrix.task.name }}
-          path: ${{ matrix.task.cache }}
-
-      - name: Setup Node
-        uses: actions/setup-node@v7.1.0
-        with:
-          node-version-file: .nvmrc
-          package-manager-cache: false
-
-      - name: Run test task
-        if: ${{ matrix.task.run }}
-        run: ${{ matrix.task.run }}
+          path: .cache/jest
 
       - name: Run test project
-
-        # Use 2x CPU cores for hosted GitHub runners
-        # https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners/about-github-hosted-runners#supported-runners-and-hardware-resources
-        run: npx jest --color ${{ format('--coverage={0} --coverageDirectory="coverage/{1}" --maxWorkers=2 --selectProjects "{2}"', matrix.task.coverage || false, matrix.task.name, matrix.task.description) }}
+        run: npx jest --color ${{ format('--coverage --coverageDirectory="coverage/{0}" --selectProjects "{1}"', matrix.task.name, matrix.task.description) }}
 
       - name: Save test coverage
-        if: ${{ matrix.task.coverage }}
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.task.description }} coverage
           path: coverage
           if-no-files-found: ignore
+
+  tests-browser:
+    name: "${{ matrix.task.description }}${{ matrix.shard > 1 && format(' #{0}', matrix.shard) || '' }}"
+    runs-on: ubuntu-latest
+    needs: [install, build, exports]
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        shard: [1, 2, 3, 4]
+
+        task:
+          - description: Accessibility tests
+            name: test-accessibility
+            shards: 4
+
+        include:
+          - task:
+              description: JavaScript component tests
+              name: test-component
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install dependencies
+        uses: ./.github/workflows/actions/install
+        with:
+          fail-on-cache-miss: true
+
+      - name: Restore build (from cache)
+        uses: actions/cache/restore@v6
+        with:
+          fail-on-cache-miss: true
+          key: build-production-${{ github.sha }}
+          path: packages/*/dist/
+
+      - name: Restore browsers (from cache)
+        uses: actions/cache/restore@v6
+        with:
+          fail-on-cache-miss: true
+          key: cache-browsers-${{ runner.os }}
+          path: ~/.cache/ms-playwright
+
+      - name: Run test project
+        run: npx playwright test ${{ format('--project "{0}" --shard {1}/{2}', matrix.task.description, matrix.shard || 1, matrix.task.shards || 1) }}
+        env:
+          FORCE_COLOR: 1
 
   exports:
     name: Package ${{ matrix.conditions }}
@@ -213,15 +223,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Restore dependencies (from cache)
-        uses: actions/cache/restore@v6
+      - name: Install dependencies
+        uses: ./.github/workflows/actions/install
         with:
           fail-on-cache-miss: true
-          key: npm-install-${{ hashFiles('package-lock.json') }}-${{ runner.os }}
-          path: |
-            node_modules
-            packages/*/node_modules
-            shared/*/node_modules
 
       - name: Restore build (from cache)
         uses: actions/cache/restore@v6
@@ -229,12 +234,6 @@ jobs:
           fail-on-cache-miss: true
           key: build-production-${{ github.sha }}
           path: packages/*/dist/
-
-      - name: Setup Node
-        uses: actions/setup-node@v7.1.0
-        with:
-          node-version-file: .nvmrc
-          package-manager-cache: false
 
       - name: Resolve entry path
         run: |
@@ -257,35 +256,60 @@ jobs:
     # (after build has been cached)
     uses: ./.github/workflows/sass.yml
 
-  regression:
-    name: Visual regression tests
-    runs-on: macos-latest
+  changes:
+    name: Check for changes
+    runs-on: ubuntu-latest
     needs: [install, build]
 
     if: ${{ github.base_ref == 'main' || startsWith(github.base_ref, 'support/') || contains(github.event.pull_request.labels.*.name, 'dependencies') }}
 
+    outputs:
+      changes: ${{ steps.changes.outputs.changes }}
+      screenshots: ${{ steps.changes.outputs.screenshots }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
 
       - name: Check for changes
         uses: ./.github/workflows/actions/diff
         id: changes
 
-      - name: Download browsers
-        if: ${{ steps.changes.outputs.changes == 'true' || steps.changes.outputs.screenshots == 'true' }}
-        run: |
-          npm run install:puppeteer
-          npm run install:playwright
+  regression:
+    name: Visual regression tests
+    runs-on: macos-latest
+    needs: [changes]
+
+    if: ${{ needs.changes.outputs.changes == 'true' || needs.changes.outputs.screenshots == 'true' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install dependencies
+        uses: ./.github/workflows/actions/install
+
+      - name: Restore build (from cache)
+        uses: actions/cache/restore@v6
+        with:
+          fail-on-cache-miss: true
+          key: build-production-${{ github.sha }}
+          path: packages/*/dist/
+
+      - name: Cache browsers
+        uses: actions/cache@v6
+        with:
+          key: cache-browsers-${{ runner.os }}
+          path: ~/Library/Caches/ms-playwright
+
+      - name: Install browsers
+        run: npm run install:playwright
 
       - name: Run backstop
-        if: ${{ steps.changes.outputs.changes == 'true' || steps.changes.outputs.screenshots == 'true' }}
         run: npm run test:visual --ignore-scripts
 
       - name: Save backstop report
-        if: ${{ !cancelled() && (steps.changes.outputs.changes == 'true' || steps.changes.outputs.screenshots == 'true') }}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: Backstop report
