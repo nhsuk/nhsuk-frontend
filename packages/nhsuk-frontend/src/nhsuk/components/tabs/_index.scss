@@ -2,6 +2,7 @@
 @use "../../core/settings" as *;
 @use "../../core/tools" as *;
 @use "../../core/helpers" as *;
+@use "../card/settings" as *;
 
 ////
 /// Tabs component
@@ -62,7 +63,7 @@
     @media #{nhsuk-from-breakpoint(tablet)} {
       .nhsuk-tabs__list {
         margin-bottom: 0;
-        border-bottom: 1px solid $nhsuk-border-colour;
+        border-bottom: $nhsuk-card-border-width solid $nhsuk-border-colour;
         @include nhsuk-clearfix;
       }
 
@@ -86,7 +87,7 @@
         text-align: center;
 
         @include nhsuk-responsive-padding(2, ("top", "bottom"));
-        @include nhsuk-responsive-padding(4, ("left", "right"));
+        @include nhsuk-responsive-padding(3, ("left", "right"));
 
         &::before {
           content: none;
@@ -94,23 +95,21 @@
       }
 
       .nhsuk-tabs__list-item--selected {
-        $border-width: 1px;
-
         position: relative;
 
         margin-top: nhsuk-spacing(-1);
 
         // Compensation for border (otherwise we get a shift)
-        margin-bottom: -$border-width;
+        margin-bottom: -$nhsuk-card-border-width;
 
-        border: $border-width solid $nhsuk-border-colour;
+        border: $nhsuk-card-border-width solid $nhsuk-border-colour;
         border-bottom: 0;
 
         background-color: $nhsuk-card-background-colour;
 
-        @include nhsuk-responsive-padding(2, "top", $adjustment: nhsuk-spacing(1) - $border-width);
-        @include nhsuk-responsive-padding(2, "bottom", $adjustment: nhsuk-spacing(1) + $border-width);
-        @include nhsuk-responsive-padding(4, ("left", "right"), $adjustment: - $border-width);
+        @include nhsuk-responsive-padding(2, "top", $adjustment: nhsuk-spacing(1) - $nhsuk-card-border-width);
+        @include nhsuk-responsive-padding(2, "bottom", $adjustment: nhsuk-spacing(1) + $nhsuk-card-border-width);
+        @include nhsuk-responsive-padding(3, ("left", "right"), $adjustment: - $nhsuk-card-border-width);
 
         .nhsuk-tabs__tab {
           text-decoration: none;
@@ -137,9 +136,9 @@
         box-sizing: border-box;
 
         margin-bottom: 0;
-        padding: nhsuk-spacing(6) nhsuk-spacing(4);
+        padding: nhsuk-spacing(5);
 
-        border: 1px solid $nhsuk-border-colour;
+        border: $nhsuk-card-border-width solid $nhsuk-border-colour;
         border-top: 0;
 
         background-color: $nhsuk-card-background-colour;
