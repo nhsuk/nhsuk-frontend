@@ -52,6 +52,29 @@
     @include nhsuk-responsive-margin(-5, "bottom");
   }
 
+  @include nhsuk-frontend-supported {
+    @media #{nhsuk-from-breakpoint(tablet)} {
+      .nhsuk-tabs__panel .nhsuk-scroll {
+        margin-right: nhsuk-spacing(-5);
+        margin-left: nhsuk-spacing(-5);
+        padding-bottom: 0;
+        overflow: visible;
+      }
+
+      .nhsuk-tabs__panel .nhsuk-scroll {
+        margin-top: -$nhsuk-gutter-half;
+      }
+
+      .nhsuk-tabs__panel .nhsuk-scroll:first-child {
+        margin-top: nhsuk-spacing(-5);
+      }
+
+      .nhsuk-tabs__panel .nhsuk-scroll:last-child {
+        margin-bottom: nhsuk-spacing(-5);
+      }
+    }
+  }
+
   .nhsuk-scroll__content,
   // Deprecated, to be removed in v11.0
   .nhsuk-table-container {
@@ -136,6 +159,15 @@
       height: 100%;
     }
 
+    .nhsuk-tabs__panel .nhsuk-scroll:first-child & {
+      @include nhsuk-frontend-supported {
+        @media #{nhsuk-from-breakpoint(tablet)} {
+          top: 0;
+          height: 100%;
+        }
+      }
+    }
+
     @include nhsuk-frontend-not-supported {
       display: block;
 
@@ -187,6 +219,14 @@
       background-image: linear-gradient(to right, $_shadow-colours-reverse...);
     }
 
+    .nhsuk-tabs__panel & {
+      @include nhsuk-frontend-supported {
+        @media #{nhsuk-from-breakpoint(tablet)} {
+          background-image: linear-gradient(to right, $_shadow-colours-card...);
+        }
+      }
+    }
+
     @include nhsuk-frontend-not-supported {
       @container scroll-state(scrollable: left) {
         transition-duration: 0.05s;
@@ -211,6 +251,14 @@
 
     .nhsuk-scroll--reverse & {
       background-image: linear-gradient(to left, $_shadow-colours-reverse...);
+    }
+
+    .nhsuk-tabs__panel & {
+      @include nhsuk-frontend-supported {
+        @media #{nhsuk-from-breakpoint(tablet)} {
+          background-image: linear-gradient(to left, $_shadow-colours-card...);
+        }
+      }
     }
 
     @include nhsuk-frontend-not-supported {
@@ -241,5 +289,25 @@
 
   .nhsuk-card__content:first-child .nhsuk-scroll:first-child .nhsuk-scroll__content {
     @include nhsuk-responsive-padding(5, "top");
+  }
+
+  @include nhsuk-frontend-supported {
+    @media #{nhsuk-from-breakpoint(tablet)} {
+      .nhsuk-tabs__panel .nhsuk-scroll__content {
+        padding-right: 0;
+        padding-bottom: nhsuk-spacing(5);
+        padding-left: 0;
+
+        &:focus-visible::after {
+          right: 0;
+          bottom: 0;
+          left: 0;
+        }
+      }
+
+      .nhsuk-tabs__panel .nhsuk-scroll:first-child .nhsuk-scroll__content {
+        padding-top: nhsuk-spacing(5);
+      }
+    }
   }
 }

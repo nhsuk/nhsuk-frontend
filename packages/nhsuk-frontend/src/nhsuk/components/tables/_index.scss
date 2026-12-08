@@ -491,7 +491,12 @@
   // Adjust caption for card padding
   .nhsuk-card__content .nhsuk-scroll__content .nhsuk-table__caption {
     left: 0;
-    @include nhsuk-responsive-padding(5, ("left", "right"));
+
+    @include nhsuk-responsive-padding(5, "left");
+
+    @media #{nhsuk-from-breakpoint(desktop)} {
+      padding-right: nhsuk-spacing(5);
+    }
   }
 
   // Extend table row borders from card left
@@ -510,6 +515,46 @@
   .nhsuk-card__content .nhsuk-scroll__content .nhsuk-table--responsive .nhsuk-table__cell {
     @media #{nhsuk-until-breakpoint(desktop)} {
       @include nhsuk-responsive-padding(5, ("left", "right"));
+    }
+  }
+
+  @include nhsuk-frontend-supported {
+    @media #{nhsuk-from-breakpoint(tablet)} {
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table {
+        width: 100%;
+        margin-right: 0;
+        margin-left: 0;
+      }
+
+      // Adjust caption for tab panel padding
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table__caption {
+        left: 0;
+        padding-left: nhsuk-spacing(5);
+
+        @media #{nhsuk-from-breakpoint(desktop)} {
+          padding-right: nhsuk-spacing(5);
+        }
+      }
+
+      // Extend table row borders from tab panel left
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table__header:first-child,
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table__cell:first-child {
+        padding-left: nhsuk-spacing(5);
+      }
+
+      // Extend table row borders from tab panel right
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table__header:last-child,
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table__cell:last-child {
+        padding-right: nhsuk-spacing(5);
+      }
+
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table--responsive .nhsuk-table__header,
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table--responsive .nhsuk-table__cell {
+        @media #{nhsuk-until-breakpoint(desktop)} {
+          padding-right: nhsuk-spacing(5);
+          padding-left: nhsuk-spacing(5);
+        }
+      }
     }
   }
 }

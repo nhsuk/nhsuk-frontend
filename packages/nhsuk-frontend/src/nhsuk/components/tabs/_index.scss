@@ -59,6 +59,10 @@
     @include nhsuk-responsive-margin(8, "bottom");
   }
 
+  .nhsuk-tabs__panel:has(.nhsuk-scroll:last-child) {
+    @include nhsuk-responsive-margin(5, "bottom");
+  }
+
   @include nhsuk-frontend-supported {
     @media #{nhsuk-from-breakpoint(tablet)} {
       .nhsuk-tabs__list {
