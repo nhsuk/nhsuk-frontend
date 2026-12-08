@@ -86,24 +86,27 @@
   }
 
   // Prevent caption moving with scrolling container
-  .nhsuk-scroll .nhsuk-table__caption {
-    position: sticky;
-    left: -$nhsuk-border-table-header-width;
+  .nhsuk-scroll__content .nhsuk-table__caption {
+    @supports (position: sticky) {
+      @media #{nhsuk-until-breakpoint(desktop)} {
+        position: sticky;
+        left: -$nhsuk-border-table-header-width;
 
-    // Wrap at viewport width
-    max-width: calc(100vw - (($nhsuk-gutter-half * 2) + $nhsuk-border-table-header-width));
-    padding-right: 0;
-
-    // Wrap at container query width
-    @supports (container-type: inline-size) {
-      max-width: calc(100cqw - (($nhsuk-gutter-half * 2) + $nhsuk-border-table-header-width));
+        // Wrap at viewport width
+        max-width: calc(100vw - (($nhsuk-gutter-half * 2) + $nhsuk-border-table-header-width));
+        padding-right: 0;
+      }
     }
 
-    // Adjust for scroll offset removed from desktop
-    @media #{nhsuk-from-breakpoint(desktop)} {
-      max-width: 100vw;
+    @supports (container-type: inline-size) {
+      position: sticky;
+      left: -$nhsuk-border-table-header-width;
 
-      @supports (container-type: inline-size) {
+      // Wrap at container query width
+      max-width: calc(100cqw - (($nhsuk-gutter-half * 2) + $nhsuk-border-table-header-width));
+
+      // Adjust for scroll offset removed from desktop
+      @media #{nhsuk-from-breakpoint(desktop)} {
         max-width: 100cqw;
       }
     }
