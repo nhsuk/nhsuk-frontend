@@ -75,65 +75,61 @@
   <section class="nhsuk-main-wrapper nhsuk-main-wrapper--s">
     <div class="nhsuk-width-container">
 
-      <div class="nhsuk-grid-row">
-        <div class="nhsuk-grid-column-two-thirds">
-          <h1 class="nhsuk-heading-xl">{{ pageHeading }}</h1>
-        </div>
+      <div class="nhsuk-u-reading-width">
+        <h1 class="nhsuk-heading-xl">{{ pageHeading }}</h1>
       </div>
 
-      <div class="nhsuk-grid-row">
-        <div class="nhsuk-grid-column-two-thirds">
-          {%- set rows = [] %}
+      <div class="nhsuk-u-reading-width">
+        {%- set rows = [] %}
 
-          {%- for name, params in examples %}
-            {%- set colourHtml %}
-              {%- if params.colour is defined -%}
-                <var class="nhsuk-body-s">{{ '"' ~ params.colour ~ '"' if params.colour else "false" }}</var>
-              {%- else -%}
-                None
-              {%- endif %}
-            {%- endset %}
+        {%- for name, params in examples %}
+          {%- set colourHtml %}
+            {%- if params.colour is defined -%}
+              <var class="nhsuk-body-s">{{ '"' ~ params.colour ~ '"' if params.colour else "false" }}</var>
+            {%- else -%}
+              None
+            {%- endif %}
+          {%- endset %}
 
-            {%- set tagHtml %}
-              {{- tag({
-                text: params.text,
-                colour: params.colour
-              }) | trim -}}
-            {%- endset %}
+          {%- set tagHtml %}
+            {{- tag({
+              text: params.text,
+              colour: params.colour
+            }) | trim -}}
+          {%- endset %}
 
-            {%- set rows = (rows.push([
-              { text: name },
-              { text: colourHtml | safe },
-              { text: tagHtml | safe }
-            ]), rows) %}
-          {%- endfor %}
+          {%- set rows = (rows.push([
+            { text: name },
+            { text: colourHtml | safe },
+            { text: tagHtml | safe }
+          ]), rows) %}
+        {%- endfor %}
 
-          {{ table({
-            caption: {
-              text: "Page background",
-              classes: "nhsuk-u-margin-bottom-4",
-              size: "l"
+        {{ table({
+          caption: {
+            text: "Page background",
+            classes: "nhsuk-u-margin-bottom-4",
+            size: "l"
+          },
+          firstCellIsHeader: true,
+          responsive: true,
+          head: [
+            {
+              text: "Name",
+              width: "one-third"
             },
-            firstCellIsHeader: true,
-            responsive: true,
-            head: [
-              {
-                text: "Name",
-                width: "one-third"
-              },
-              {
-                text: "Colour",
-                width: "one-third"
-              },
-              {
-                text: "Tag",
-                width: "one-third"
-              }
-            ],
-            rows: rows
-          }) }}
+            {
+              text: "Colour",
+              width: "one-third"
+            },
+            {
+              text: "Tag",
+              width: "one-third"
+            }
+          ],
+          rows: rows
+        }) }}
 
-        </div>
       </div>
 
     </div>
@@ -142,61 +138,59 @@
   <section class="nhsuk-main-wrapper app-wrapper app-wrapper--background-blue">
     <div class="nhsuk-width-container">
 
-      <div class="nhsuk-grid-row">
-        <div class="nhsuk-grid-column-two-thirds">
-          {%- set rows = [] %}
+      <div class="nhsuk-u-reading-width">
+        {%- set rows = [] %}
 
-          {%- for name, params in examples %}
-            {%- set colourHtml %}
-              {%- if params.colour is defined -%}
-                <var class="nhsuk-body-s">{{ '"' ~ params.colour ~ '"' if params.colour else "false" }}</var>
-              {%- else -%}
-                None
-              {%- endif %}
-            {%- endset %}
+        {%- for name, params in examples %}
+          {%- set colourHtml %}
+            {%- if params.colour is defined -%}
+              <var class="nhsuk-body-s">{{ '"' ~ params.colour ~ '"' if params.colour else "false" }}</var>
+            {%- else -%}
+              None
+            {%- endif %}
+          {%- endset %}
 
-            {%- set tagHtml %}
-              {{- tag({
-                text: params.text,
-                colour: params.colour,
-                border: false
-              }) | trim -}}
-            {%- endset %}
+          {%- set tagHtml %}
+            {{- tag({
+              text: params.text,
+              colour: params.colour,
+              border: false
+            }) | trim -}}
+          {%- endset %}
 
-            {%- set rows = (rows.push([
-              { text: name },
-              { text: colourHtml | safe },
-              { text: tagHtml | safe }
-            ]), rows) %}
-          {%- endfor %}
+          {%- set rows = (rows.push([
+            { text: name },
+            { text: colourHtml | safe },
+            { text: tagHtml | safe }
+          ]), rows) %}
+        {%- endfor %}
 
-          {{ table({
-            caption: {
-              text: "Blue background (used in hero)",
-              classes: "nhsuk-u-margin-bottom-4",
-              size: "l"
+        {{ table({
+          caption: {
+            text: "Blue background (used in hero)",
+            classes: "nhsuk-u-margin-bottom-4",
+            size: "l"
+          },
+          variant: "reverse",
+          firstCellIsHeader: true,
+          responsive: true,
+          head: [
+            {
+              text: "Name",
+              width: "one-third"
             },
-            variant: "reverse",
-            firstCellIsHeader: true,
-            responsive: true,
-            head: [
-              {
-                text: "Name",
-                width: "one-third"
-              },
-              {
-                text: "Colour",
-                width: "one-third"
-              },
-              {
-                text: "Tag",
-                width: "one-third"
-              }
-            ],
-            rows: rows
-          }) }}
+            {
+              text: "Colour",
+              width: "one-third"
+            },
+            {
+              text: "Tag",
+              width: "one-third"
+            }
+          ],
+          rows: rows
+        }) }}
 
-        </div>
       </div>
 
     </div>

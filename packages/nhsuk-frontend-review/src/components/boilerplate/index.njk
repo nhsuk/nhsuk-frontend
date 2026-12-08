@@ -3,17 +3,13 @@
 {% set pageHeading = "Test boilerplate" %}
 
 {% block content %}
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
-      <h1 class="nhsuk-heading-xl nhsuk-u-margin-bottom-4">{{ pageHeading }}</h1>
-      <p class="nhsuk-u-margin-bottom-8">This is a boilerplate component preview. You can use this as a starting point when rendering a component from tests.</p>
-    </div>
+  <div class="nhsuk-u-reading-width">
+    <h1 class="nhsuk-heading-xl nhsuk-u-margin-bottom-4">{{ pageHeading }}</h1>
+    <p class="nhsuk-u-margin-bottom-8">This is a boilerplate component preview. You can use this as a starting point when rendering a component from tests.</p>
   </div>
 
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-full app-placeholder">
-      <p><code>{{- "<!-- Component placeholder -->" -}}</code></p>
-    </div>
+  <div class="app-placeholder">
+    <p><code>{{- "<!-- Component placeholder -->" -}}</code></p>
   </div>
 {% endblock %}
 

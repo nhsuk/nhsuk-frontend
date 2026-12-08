@@ -16,10 +16,8 @@ describe('Skip link', () => {
 
       <div class="nhsuk-width-container">
         <main class="nhsuk-main-wrapper" id="maincontent">
-          <div class="nhsuk-grid-row">
-            <div class="nhsuk-grid-column-two-thirds">
-              <p>To view the skip link component, press tab or navigate to the next element.</p>
-            </div>
+          <div class="nhsuk-u-reading-width">
+            <p>To view the skip link component, press tab or navigate to the next element.</p>
           </div>
         </main>
       </div>
