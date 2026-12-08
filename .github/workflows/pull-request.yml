@@ -145,10 +145,10 @@ jobs:
         uses: actions/cache@v6
         with:
           key: ${{ matrix.task.name }}
-          path: .cache/jest
+          path: .cache/vitest
 
       - name: Run test project
-        run: npx jest --color ${{ format('--coverage --coverageDirectory="coverage/{0}" --selectProjects "{1}"', matrix.task.name, matrix.task.description) }}
+        run: npx vitest run ${{ format('--coverage.enabled --coverage.reportsDirectory="coverage/{0}" --project "{1}"', matrix.task.name, matrix.task.description) }}
 
       - name: Save test coverage
         uses: actions/upload-artifact@v7
