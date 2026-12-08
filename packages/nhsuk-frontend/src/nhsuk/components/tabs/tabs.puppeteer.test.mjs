@@ -97,12 +97,12 @@ describe('Tabs', () => {
     })
   })
 
-  describe('when a tab is pressed', () => {
+  describe('when a tab is clicked', () => {
     beforeEach(async () => {
       await initExample('default')
     })
 
-    it('should indicate the open state of the pressed tab', async () => {
+    it('should indicate the open state of the clicked tab', async () => {
       const $secondTab = $tabs[1]
       const $secondItem = $listItems[1]
 
@@ -214,7 +214,60 @@ describe('Tabs', () => {
       )
     })
 
-    it('should only update based on hashes that are tabs', async () => {
+    it('should change the tab panel when another tab is clicked', async () => {
+      await initExample('default', {
+        beforeInitialisation() {
+          window.location.hash = '#example-2'
+        }
+      })
+
+      // Click the first tab
+      await $tabs[0].click()
+
+      expect(await getAttribute($tabs[0], 'aria-selected')).toBe('true')
+      expect(await getAttribute($panels[0], 'class')).not.toContain(
+        'nhsuk-tabs__panel--hidden'
+      )
+    })
+
+    it('should change the tab panel when the URL hash changes', async () => {
+      await initExample('default', {
+        beforeInitialisation() {
+          window.location.hash = '#example-2'
+        }
+      })
+
+      await page.evaluate(() => {
+        window.location.hash = '#example-3'
+      })
+
+      expect(await getAttribute($tabs[2], 'aria-selected')).toBe('true')
+      expect(await getAttribute($panels[2], 'class')).not.toContain(
+        'nhsuk-tabs__panel--hidden'
+      )
+    })
+
+    it('should change the tab panel when the URL hash changes (after click on another tab)', async () => {
+      await initExample('default', {
+        beforeInitialisation() {
+          window.location.hash = '#example-2'
+        }
+      })
+
+      // Click the first tab
+      await $tabs[0].click()
+
+      await page.evaluate(() => {
+        window.location.hash = '#example-3'
+      })
+
+      expect(await getAttribute($tabs[2], 'aria-selected')).toBe('true')
+      expect(await getAttribute($panels[2], 'class')).not.toContain(
+        'nhsuk-tabs__panel--hidden'
+      )
+    })
+
+    it('should only change the tab panel based on hashes that are tabs', async () => {
       await initExample('with anchor in panel')
 
       await page.click('[href="#anchor"]')
@@ -224,6 +277,11 @@ describe('Tabs', () => {
       )
 
       expect(activeElementId).toBe('anchor')
+
+      expect(await getAttribute($tabs[0], 'aria-selected')).toBe('true')
+      expect(await getAttribute($panels[0], 'class')).not.toContain(
+        'nhsuk-tabs__panel--hidden'
+      )
     })
   })
 
