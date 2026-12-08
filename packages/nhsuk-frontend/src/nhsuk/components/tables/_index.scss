@@ -2,6 +2,7 @@
 @use "../../core/tools" as *;
 @use "../../core/helpers" as *;
 @use "../scroll" as *;
+@use "../card/settings" as *;
 
 ////
 /// Table component
@@ -500,6 +501,15 @@
     @media #{nhsuk-from-breakpoint(desktop)} {
       padding-right: nhsuk-spacing(5);
     }
+
+    // Wrap at card inner width in older browsers
+    @media #{nhsuk-until-breakpoint(desktop)} {
+      @supports (position: sticky) and (not (container-type: inline-size)) {
+        max-width: calc(
+          100vw - ((nhsuk-spacing(4) * 2) + ($nhsuk-card-border-width * 2) + $nhsuk-border-table-header-width)
+        );
+      }
+    }
   }
 
   // Extend table row borders from card left
@@ -536,6 +546,15 @@
 
         @media #{nhsuk-from-breakpoint(desktop)} {
           padding-right: nhsuk-spacing(5);
+        }
+
+        // Wrap at card inner width in older browsers
+        @media #{nhsuk-until-breakpoint(desktop)} {
+          @supports (position: sticky) and (not (container-type: inline-size)) {
+            max-width: calc(
+              100vw - ((nhsuk-spacing(4) * 2) + ($nhsuk-card-border-width * 2) + $nhsuk-border-table-header-width)
+            );
+          }
         }
       }
 
