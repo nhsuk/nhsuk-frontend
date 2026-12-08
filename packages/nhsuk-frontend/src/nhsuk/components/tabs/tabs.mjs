@@ -437,6 +437,10 @@ export class Tabs extends ConfigurableComponent {
     const { panelClass } = this.config
 
     $panel.classList.remove(this.jsHiddenClass ?? `${panelClass}--hidden`)
+
+    if (!('ResizeObserver' in window)) {
+      $panel.dispatchEvent(new Event('resize', { bubbles: true }))
+    }
   }
 
   /**
