@@ -267,6 +267,26 @@ describe('Tabs', () => {
       )
     })
 
+    it('should change the tab panel when the URL hash changes (after click on same tab)', async () => {
+      await initExample('default', {
+        beforeInitialisation() {
+          window.location.hash = '#example-2'
+        }
+      })
+
+      // Click the second tab
+      await $tabs[1].click()
+
+      await page.evaluate(() => {
+        window.location.hash = '#example-3'
+      })
+
+      expect(await getAttribute($tabs[2], 'aria-selected')).toBe('true')
+      expect(await getAttribute($panels[2], 'class')).not.toContain(
+        'nhsuk-tabs__panel--hidden'
+      )
+    })
+
     it('should only change the tab panel based on hashes that are tabs', async () => {
       await initExample('with anchor in panel')
 
