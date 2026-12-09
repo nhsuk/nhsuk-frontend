@@ -6,6 +6,7 @@
 /// List border
 ///
 /// Adds a grey border to the bottom of an <li> tag
+/// and to the top of the first <li> tag
 ///
 /// @group utilities
 ///
@@ -19,4 +20,9 @@
 .nhsuk-list--border li {
   padding: nhsuk-px-to-rem(8px) 0 nhsuk-px-to-rem(16px);
   border-bottom: 1px solid $nhsuk-border-colour;
+}
+
+.nhsuk-list--border li:first-of-type {
+  padding-top: nhsuk-px-to-rem(16px);
+  border-top: 1px solid $nhsuk-border-colour;
 }
