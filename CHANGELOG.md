@@ -611,6 +611,12 @@ We've changed the hover and active icon colour for the action link component so 
 
 This change was introduced in [pull request #1802: Change action link icon colour on hover and active](https://github.com/nhsuk/nhsuk-frontend/pull/1802).
 
+### :wrench: **Fixes**
+
+#### Add top border to first item in bordered lists
+
+Bordered lists now add a grey border to the top of the first item in the list, as well as to the bottom of each item, matching the NHS digital service manual.
+
 ## 10.7.2 - 9 November 2026
 
 Note: This release was created from the `support/10.x` branch.
