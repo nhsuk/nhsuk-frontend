@@ -2043,6 +2043,99 @@ const fixtures = {
   },
   "scrolling as a card": {
     context: {
+      card: true,
+      caption: {
+        id: "scrolling-card-caption",
+        text: "Leeds (12 months)",
+        size: "s"
+      },
+      lastRowBorder: false,
+      scroll: true,
+      head: [
+        {
+          text: "Location"
+        },
+        {
+          text: "6‑in‑1",
+          format: "numeric",
+          align: "left"
+        },
+        {
+          text: "MenB",
+          format: "numeric",
+          align: "left"
+        },
+        {
+          text: "Pneumococcal",
+          format: "numeric",
+          align: "left"
+        },
+        {
+          text: "Rotavirus",
+          format: "numeric",
+          align: "left"
+        }
+      ],
+      rows: [
+        [
+          {
+            text: "England"
+          },
+          {
+            text: "91.30%"
+          },
+          {
+            text: "91.00%"
+          },
+          {
+            text: "93.10%"
+          },
+          {
+            text: "88.80%"
+          }
+        ],
+        [
+          {
+            text: "Yorkshire"
+          },
+          {
+            text: "91.90%"
+          },
+          {
+            text: "91.80%"
+          },
+          {
+            text: "94.20%"
+          },
+          {
+            text: "89.20%"
+          }
+        ],
+        [
+          {
+            text: "Leeds"
+          },
+          {
+            text: "88.40%"
+          },
+          {
+            text: "88.50%"
+          },
+          {
+            text: "92.20%"
+          },
+          {
+            text: "85.60%"
+          }
+        ]
+      ]
+    },
+    options: {
+      width: "one-half"
+    }
+  },
+  "scrolling as a card with actions": {
+    context: {
       card: {
         heading: {
           text: "Leeds",
@@ -2156,6 +2249,107 @@ const fixtures = {
     }
   },
   "scrolling sortable as a card": {
+    context: {
+      card: true,
+      caption: {
+        id: "scrolling-card-caption",
+        text: "Vaccine types (12 months)",
+        size: "s"
+      },
+      lastRowBorder: false,
+      scroll: true,
+      head: [
+        {
+          text: "Location"
+        },
+        {
+          text: "6‑in‑1",
+          format: "numeric",
+          align: "left",
+          sort: true,
+          sortNext: "descending"
+        },
+        {
+          text: "MenB",
+          format: "numeric",
+          align: "left",
+          sort: true,
+          sortNext: "descending"
+        },
+        {
+          text: "Pneumococcal",
+          format: "numeric",
+          align: "left",
+          sort: true,
+          sortNext: "descending"
+        },
+        {
+          text: "Rotavirus",
+          format: "numeric",
+          align: "left",
+          sort: true,
+          sortNext: "descending"
+        }
+      ],
+      rows: [
+        [
+          {
+            text: "England"
+          },
+          {
+            text: "91.30%"
+          },
+          {
+            text: "91.00%"
+          },
+          {
+            text: "93.10%"
+          },
+          {
+            text: "88.80%"
+          }
+        ],
+        [
+          {
+            text: "Yorkshire"
+          },
+          {
+            text: "91.90%"
+          },
+          {
+            text: "91.80%"
+          },
+          {
+            text: "94.20%"
+          },
+          {
+            text: "89.20%"
+          }
+        ],
+        [
+          {
+            text: "Leeds"
+          },
+          {
+            text: "88.40%"
+          },
+          {
+            text: "88.50%"
+          },
+          {
+            text: "92.20%"
+          },
+          {
+            text: "85.60%"
+          }
+        ]
+      ]
+    },
+    options: {
+      width: "one-half"
+    }
+  },
+  "scrolling sortable as a card with actions": {
     context: {
       card: {
         heading: {
