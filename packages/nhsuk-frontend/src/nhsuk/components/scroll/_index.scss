@@ -110,6 +110,12 @@
     container: scroll-content / inline-size scroll-state;
   }
 
+  // Use :focus for older browsers
+  .nhsuk-scroll__content:focus {
+    @include nhsuk-focused-box;
+  }
+
+  // Use :focus-visible for modern browsers
   .nhsuk-scroll__content:focus-visible {
     @include nhsuk-focused-box;
 
@@ -118,6 +124,12 @@
       padding-right: $nhsuk-gutter-half - ($nhsuk-focus-width * 2);
       padding-left: $nhsuk-gutter-half - ($nhsuk-focus-width * 2);
     }
+  }
+
+  // Prefer only :focus-visible where possible
+  .nhsuk-scroll__content:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
   }
 
   // Left and right shadows
