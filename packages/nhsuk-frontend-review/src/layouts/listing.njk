@@ -26,11 +26,9 @@
   <section class="nhsuk-main-wrapper nhsuk-main-wrapper--s">
     <div class="nhsuk-width-container">
 
-      <div class="nhsuk-grid-row">
-        <div class="nhsuk-grid-column-two-thirds">
-          <h1 class="nhsuk-heading-xl">{{ pageHeading }}</h1>
-          <p class="nhsuk-body">These examples are used for automated tests and may not follow <a href="https://service-manual.nhs.uk">service manual</a> best practice.</p>
-        </div>
+      <div class="nhsuk-u-reading-width">
+        <h1 class="nhsuk-heading-xl">{{ pageHeading }}</h1>
+        <p class="nhsuk-body">These examples are used for automated tests and may not follow <a href="https://service-manual.nhs.uk">service manual</a> best practice.</p>
       </div>
 
     </div>
@@ -54,61 +52,57 @@
 
   <section id="{{ exampleName | slugify }}" class="nhsuk-main-wrapper app-wrapper {%- if options.layout %} app-wrapper--{{ options.layout }} {%- endif %}">
     <div class="nhsuk-width-container">
-      <div class="nhsuk-grid-row">
-        <div class="nhsuk-grid-column-full">
-          <div class="nhsuk-u-reading-width">
-            <h2 class="nhsuk-heading-s nhsuk-u-margin-bottom-2 nhsuk-u-margin-top-4">
-              {{- name ~ " " ~ exampleName -}}
-            </h2>
-            <p class="nhsuk-body nhsuk-u-margin-bottom-6">
-              {{ link({
-                href: exampleName | slugify ~ "/",
-                text: "Open this example in a new tab",
-                visuallyHidden: {
-                  text: name ~ " " ~ exampleName,
-                  slots: { start: ": " }
-                },
-                classes: "nhsuk-link--no-visited-state" ~ (" nhsuk-link--reverse" if isReverse else ""),
-                openInNewTab: true
-              }) | trim | indent(14) }}
-            </p>
-          </div>
-        </div>
+      <div class="nhsuk-u-reading-width">
+        <h2 class="nhsuk-heading-s nhsuk-u-margin-bottom-2 nhsuk-u-margin-top-4">
+          {{- name ~ " " ~ exampleName -}}
+        </h2>
+        <p class="nhsuk-body nhsuk-u-margin-bottom-6">
+          {{ link({
+            href: exampleName | slugify ~ "/",
+            text: "Open this example in a new tab",
+            visuallyHidden: {
+              text: name ~ " " ~ exampleName,
+              slots: { start: ": " }
+            },
+            classes: "nhsuk-link--no-visited-state" ~ (" nhsuk-link--reverse" if isReverse else ""),
+            openInNewTab: true
+          }) | trim | indent(14) }}
+        </p>
       </div>
     {% if not isFullWidth %}
+      {% if classNamesColumn %}
       <div class="nhsuk-grid-row">
-        <div class="{{ classNamesColumn | default("nhsuk-grid-column-two-thirds", true) }}">
+      {% endif %}
+        <div class="{{ classNamesColumn | default("nhsuk-u-reading-width", true) }}">
           {{ htmlCode | safe | indent(10) }}
         </div>
+      {% if classNamesColumn %}
       </div>
+      {% endif %}
     {% endif %}
     </div>
     {% if isFullWidth %}
       {{- htmlCode | safe | indent(4, true) }}
     {% endif %}
     <div class="nhsuk-width-container">
-      <div class="nhsuk-grid-row">
-        <div class="nhsuk-grid-column-full">
-          {% call details({
-            summary: "Code",
-            classes: "nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-0",
-            variant: "reverse" if isReverse
-          }) %}
-            <h3 class="nhsuk-heading-s">Markup</h3>
-            {{ code({
-              html: fixture.html | highlight("html"),
-              variant: "reverse" if isReverse
-            }) | trim }}
+      {% call details({
+        summary: "Code",
+        classes: "nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-0",
+        variant: "reverse" if isReverse
+      }) %}
+        <h3 class="nhsuk-heading-s">Markup</h3>
+        {{ code({
+          html: fixture.html | highlight("html"),
+          variant: "reverse" if isReverse
+        }) | trim }}
 
-            <h3 class="nhsuk-heading-s">Macro</h3>
-            {{ code({
-              html: macroCode | highlight(["html", "njk"]),
-              variant: "reverse" if isReverse,
-              button: true
-            }) | trim }}
-          {% endcall %}
-        </div>
-      </div>
+        <h3 class="nhsuk-heading-s">Macro</h3>
+        {{ code({
+          html: macroCode | highlight(["html", "njk"]),
+          variant: "reverse" if isReverse,
+          button: true
+        }) | trim }}
+      {% endcall %}
     </div>
   </section>
   {% endif %}

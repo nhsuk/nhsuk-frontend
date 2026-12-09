@@ -21,40 +21,34 @@
   <section class="nhsuk-main-wrapper nhsuk-main-wrapper--s">
     <div class="nhsuk-width-container">
 
-      <div class="nhsuk-grid-row">
-        <div class="nhsuk-grid-column-two-thirds">
+      <div class="nhsuk-u-reading-width">
           <h1 class="nhsuk-heading-xl">{{ pageHeading }}</h1>
-        </div>
       </div>
 
-      <div class="nhsuk-grid-row">
-        <div class="nhsuk-grid-column-full">
-          <div class="nhsuk-u-reading-width">
-            {{ heading({
-              text: "Childhood vaccination coverage",
-              caption: {
-                text: "Updated Wednesday 5 August 2026",
-                placement: "after",
-                size: "m",
-                element: "p"
-              },
-              size: "l",
-              level: 2
-            }) }}
+      <div class="nhsuk-u-reading-width">
+        {{ heading({
+          text: "Childhood vaccination coverage",
+          caption: {
+            text: "Updated Wednesday 5 August 2026",
+            placement: "after",
+            size: "m",
+            element: "p"
+          },
+          size: "l",
+          level: 2
+        }) }}
 
-            {{ heading({
-              text: "Time series",
-              size: "m",
-              level: 3,
-              classes: "nhsuk-u-margin-bottom-2"
-            }) }}
+        {{ heading({
+          text: "Time series",
+          size: "m",
+          level: 3,
+          classes: "nhsuk-u-margin-bottom-2"
+        }) }}
 
-            <p class="nhsuk-body">Annual immunisation coverage is calculated and reported by financial year (1 April to 31 March). In time series data, coverage statistics for a given year are tied to the end of respective financial year. For example, annual coverage for the 2022–2023 reporting year is represented by March 2023.</p>
-          </div>
-
-          <hr class="nhsuk-section-break nhsuk-section-break--l nhsuk-section-break--visible">
-        </div>
+        <p class="nhsuk-body">Annual immunisation coverage is calculated and reported by financial year (1 April to 31 March). In time series data, coverage statistics for a given year are tied to the end of respective financial year. For example, annual coverage for the 2022–2023 reporting year is represented by March 2023.</p>
       </div>
+
+      <hr class="nhsuk-section-break nhsuk-section-break--l nhsuk-section-break--visible">
 
       <div class="nhsuk-grid-row">
         <div class="nhsuk-grid-column-one-third nhsuk-u-margin-bottom-6">
@@ -660,8 +654,7 @@
         </div>
       </div>
 
-      <div class="nhsuk-grid-row">
-        <div class="nhsuk-grid-column-two-thirds">
+      <div class="nhsuk-u-reading-width">
 
           {{ heading({
             text: "Coverage by vaccine type between 2013 – 2025",
@@ -673,7 +666,6 @@
             level: 3
           }) }}
 
-        </div>
       </div>
 
       <div class="nhsuk-grid-row">
@@ -877,8 +869,7 @@
         </div>
       </div>
 
-      <div class="nhsuk-grid-row">
-        <div class="nhsuk-grid-column-full nhsuk-u-margin-bottom-7">
+      <div class="nhsuk-u-reading-width">
           {{ heading({
             text: "Vaccine schedule changes",
             size: "m",
@@ -886,221 +877,220 @@
           }) }}
 
           <p class="nhsuk-body">In Q2 2020–2021 the vaccine schedule changed for the pneumococcal vaccine. Coverage for this reporting year cannot be calculated. This may also affect comparability with previous years.</p>
+      </div>
 
-          {{ table({
-            id: "vaccination-coverage-pneumococcal",
-            caption: {
-              text: "Pneumococcal (12 months)",
-              size: "s"
+        {{ table({
+          id: "vaccination-coverage-pneumococcal",
+          caption: {
+            text: "Pneumococcal (12 months)",
+            size: "s"
+          },
+          firstCellIsHeader: true,
+          scroll: true,
+          head: [
+            {
+              text: "Nation"
             },
-            firstCellIsHeader: true,
-            scroll: true,
-            head: [
+            {
+              text: "March 2014",
+              format: "numeric"
+            },
+            {
+              text: "March 2015",
+              format: "numeric"
+            },
+            {
+              text: "March 2016",
+              format: "numeric"
+            },
+            {
+              text: "March 2017",
+              format: "numeric"
+            },
+            {
+              text: "March 2018",
+              format: "numeric"
+            },
+            {
+              text: "March 2019",
+              format: "numeric"
+            },
+            {
+              text: "March 2020",
+              format: "numeric"
+            },
+            {
+              text: "March 2022",
+              format: "numeric"
+            },
+            {
+              text: "March 2023",
+              format: "numeric"
+            },
+            {
+              text: "March 2024",
+              format: "numeric"
+            },
+            {
+              text: "March 2025",
+              format: "numeric"
+            }
+          ],
+          rows: [
+            [
               {
-                text: "Nation"
+                text: "England"
               },
               {
-                text: "March 2014",
-                format: "numeric"
+                text: "94.07%"
               },
               {
-                text: "March 2015",
-                format: "numeric"
+                text: "93.88%"
               },
               {
-                text: "March 2016",
-                format: "numeric"
+                text: "93.45%"
               },
               {
-                text: "March 2017",
-                format: "numeric"
+                text: "93.51%"
               },
               {
-                text: "March 2018",
-                format: "numeric"
+                text: "93.35%"
               },
               {
-                text: "March 2019",
-                format: "numeric"
+                text: "92.75%"
               },
               {
-                text: "March 2020",
-                format: "numeric"
+                text: "93.18%"
               },
               {
-                text: "March 2022",
-                format: "numeric"
+                text: "93.80%"
               },
               {
-                text: "March 2023",
-                format: "numeric"
+                text: "93.68%"
               },
               {
-                text: "March 2024",
-                format: "numeric"
+                text: "93.23%"
               },
               {
-                text: "March 2025",
-                format: "numeric"
+                text: "93.10%"
               }
             ],
-            rows: [
-              [
-                {
-                  text: "England"
-                },
-                {
-                  text: "94.07%"
-                },
-                {
-                  text: "93.88%"
-                },
-                {
-                  text: "93.45%"
-                },
-                {
-                  text: "93.51%"
-                },
-                {
-                  text: "93.35%"
-                },
-                {
-                  text: "92.75%"
-                },
-                {
-                  text: "93.18%"
-                },
-                {
-                  text: "93.80%"
-                },
-                {
-                  text: "93.68%"
-                },
-                {
-                  text: "93.23%"
-                },
-                {
-                  text: "93.10%"
-                }
-              ],
-              [
-                {
-                  text: "Northern Ireland"
-                },
-                {
-                  text: "97.36%"
-                },
-                {
-                  text: "96.61%"
-                },
-                {
-                  text: "97.12%"
-                },
-                {
-                  text: "97.00%"
-                },
-                {
-                  text: "96.42%"
-                },
-                {
-                  text: "94.79%"
-                },
-                {
-                  text: "94.96%"
-                },
-                {
-                  text: "95.25%"
-                },
-                {
-                  text: "95.32%"
-                },
-                {
-                  text: "94.25%"
-                },
-                {
-                  text: "93.70%"
-                }
-              ],
-              [
-                {
-                  text: "Scotland"
-                },
-                {
-                  text: "97.51%"
-                },
-                {
-                  text: "97.40%"
-                },
-                {
-                  text: "97.09%"
-                },
-                {
-                  text: "96.83%"
-                },
-                {
-                  text: "96.77%"
-                },
-                {
-                  text: "96.26%"
-                },
-                {
-                  text: "96.58%"
-                },
-                {
-                  text: "96.38%"
-                },
-                {
-                  text: "95.45%"
-                },
-                {
-                  text: "95.04%"
-                },
-                {
-                  text: "95.40%"
-                }
-              ],
-              [
-                {
-                  text: "Wales"
-                },
-                {
-                  text: "96.22%"
-                },
-                {
-                  text: "96.26%"
-                },
-                {
-                  text: "96.39%"
-                },
-                {
-                  text: "96.23%"
-                },
-                {
-                  text: "95.88%"
-                },
-                {
-                  text: "95.49%"
-                },
-                {
-                  text: "95.93%"
-                },
-                {
-                  text: "96.62%"
-                },
-                {
-                  text: "95.89%"
-                },
-                {
-                  text: "95.97%"
-                },
-                {
-                  text: "95.70%"
-                }
-              ]
+            [
+              {
+                text: "Northern Ireland"
+              },
+              {
+                text: "97.36%"
+              },
+              {
+                text: "96.61%"
+              },
+              {
+                text: "97.12%"
+              },
+              {
+                text: "97.00%"
+              },
+              {
+                text: "96.42%"
+              },
+              {
+                text: "94.79%"
+              },
+              {
+                text: "94.96%"
+              },
+              {
+                text: "95.25%"
+              },
+              {
+                text: "95.32%"
+              },
+              {
+                text: "94.25%"
+              },
+              {
+                text: "93.70%"
+              }
+            ],
+            [
+              {
+                text: "Scotland"
+              },
+              {
+                text: "97.51%"
+              },
+              {
+                text: "97.40%"
+              },
+              {
+                text: "97.09%"
+              },
+              {
+                text: "96.83%"
+              },
+              {
+                text: "96.77%"
+              },
+              {
+                text: "96.26%"
+              },
+              {
+                text: "96.58%"
+              },
+              {
+                text: "96.38%"
+              },
+              {
+                text: "95.45%"
+              },
+              {
+                text: "95.04%"
+              },
+              {
+                text: "95.40%"
+              }
+            ],
+            [
+              {
+                text: "Wales"
+              },
+              {
+                text: "96.22%"
+              },
+              {
+                text: "96.26%"
+              },
+              {
+                text: "96.39%"
+              },
+              {
+                text: "96.23%"
+              },
+              {
+                text: "95.88%"
+              },
+              {
+                text: "95.49%"
+              },
+              {
+                text: "95.93%"
+              },
+              {
+                text: "96.62%"
+              },
+              {
+                text: "95.89%"
+              },
+              {
+                text: "95.97%"
+              },
+              {
+                text: "95.70%"
+              }
             ]
-          }) }}
-        </div>
-      </div>
+          ]
+        }) }}
 
     </div>
   </section>
@@ -1108,231 +1098,229 @@
   <section class="nhsuk-main-wrapper app-wrapper app-wrapper--background-blue">
     <div class="nhsuk-width-container">
 
-      <div class="nhsuk-grid-row">
-        <div class="nhsuk-grid-column-full nhsuk-u-margin-bottom-7">
-          {{ heading({
-            text: "Vaccine schedule changes",
-            size: "m",
-            level: 3
-          }) }}
+      <div class="nhsuk-u-reading-width">
+        {{ heading({
+          text: "Vaccine schedule changes",
+          size: "m",
+          level: 3
+        }) }}
 
-          <p class="nhsuk-body">In Q2 2020–2021 the vaccine schedule changed for the pneumococcal vaccine. Coverage for this reporting year cannot be calculated. This may also affect comparability with previous years.</p>
-
-          {{ table({
-            id: "vaccination-coverage-pneumococcal-reverse",
-            caption: {
-              text: "Pneumococcal (12 months)",
-              size: "s"
-            },
-            firstCellIsHeader: true,
-            scroll: true,
-            variant: "reverse",
-            head: [
-              {
-                text: "Nation"
-              },
-              {
-                text: "March 2014",
-                format: "numeric"
-              },
-              {
-                text: "March 2015",
-                format: "numeric"
-              },
-              {
-                text: "March 2016",
-                format: "numeric"
-              },
-              {
-                text: "March 2017",
-                format: "numeric"
-              },
-              {
-                text: "March 2018",
-                format: "numeric"
-              },
-              {
-                text: "March 2019",
-                format: "numeric"
-              },
-              {
-                text: "March 2020",
-                format: "numeric"
-              },
-              {
-                text: "March 2022",
-                format: "numeric"
-              },
-              {
-                text: "March 2023",
-                format: "numeric"
-              },
-              {
-                text: "March 2024",
-                format: "numeric"
-              },
-              {
-                text: "March 2025",
-                format: "numeric"
-              }
-            ],
-            rows: [
-              [
-                {
-                  text: "England"
-                },
-                {
-                  text: "94.07%"
-                },
-                {
-                  text: "93.88%"
-                },
-                {
-                  text: "93.45%"
-                },
-                {
-                  text: "93.51%"
-                },
-                {
-                  text: "93.35%"
-                },
-                {
-                  text: "92.75%"
-                },
-                {
-                  text: "93.18%"
-                },
-                {
-                  text: "93.80%"
-                },
-                {
-                  text: "93.68%"
-                },
-                {
-                  text: "93.23%"
-                },
-                {
-                  text: "93.10%"
-                }
-              ],
-              [
-                {
-                  text: "Northern Ireland"
-                },
-                {
-                  text: "97.36%"
-                },
-                {
-                  text: "96.61%"
-                },
-                {
-                  text: "97.12%"
-                },
-                {
-                  text: "97.00%"
-                },
-                {
-                  text: "96.42%"
-                },
-                {
-                  text: "94.79%"
-                },
-                {
-                  text: "94.96%"
-                },
-                {
-                  text: "95.25%"
-                },
-                {
-                  text: "95.32%"
-                },
-                {
-                  text: "94.25%"
-                },
-                {
-                  text: "93.70%"
-                }
-              ],
-              [
-                {
-                  text: "Scotland"
-                },
-                {
-                  text: "97.51%"
-                },
-                {
-                  text: "97.40%"
-                },
-                {
-                  text: "97.09%"
-                },
-                {
-                  text: "96.83%"
-                },
-                {
-                  text: "96.77%"
-                },
-                {
-                  text: "96.26%"
-                },
-                {
-                  text: "96.58%"
-                },
-                {
-                  text: "96.38%"
-                },
-                {
-                  text: "95.45%"
-                },
-                {
-                  text: "95.04%"
-                },
-                {
-                  text: "95.40%"
-                }
-              ],
-              [
-                {
-                  text: "Wales"
-                },
-                {
-                  text: "96.22%"
-                },
-                {
-                  text: "96.26%"
-                },
-                {
-                  text: "96.39%"
-                },
-                {
-                  text: "96.23%"
-                },
-                {
-                  text: "95.88%"
-                },
-                {
-                  text: "95.49%"
-                },
-                {
-                  text: "95.93%"
-                },
-                {
-                  text: "96.62%"
-                },
-                {
-                  text: "95.89%"
-                },
-                {
-                  text: "95.97%"
-                },
-                {
-                  text: "95.70%"
-                }
-              ]
-            ]
-          }) }}
-        </div>
+        <p class="nhsuk-body">In Q2 2020–2021 the vaccine schedule changed for the pneumococcal vaccine. Coverage for this reporting year cannot be calculated. This may also affect comparability with previous years.</p>
       </div>
+
+      {{ table({
+        id: "vaccination-coverage-pneumococcal-reverse",
+        caption: {
+          text: "Pneumococcal (12 months)",
+          size: "s"
+        },
+        firstCellIsHeader: true,
+        scroll: true,
+        variant: "reverse",
+        head: [
+          {
+            text: "Nation"
+          },
+          {
+            text: "March 2014",
+            format: "numeric"
+          },
+          {
+            text: "March 2015",
+            format: "numeric"
+          },
+          {
+            text: "March 2016",
+            format: "numeric"
+          },
+          {
+            text: "March 2017",
+            format: "numeric"
+          },
+          {
+            text: "March 2018",
+            format: "numeric"
+          },
+          {
+            text: "March 2019",
+            format: "numeric"
+          },
+          {
+            text: "March 2020",
+            format: "numeric"
+          },
+          {
+            text: "March 2022",
+            format: "numeric"
+          },
+          {
+            text: "March 2023",
+            format: "numeric"
+          },
+          {
+            text: "March 2024",
+            format: "numeric"
+          },
+          {
+            text: "March 2025",
+            format: "numeric"
+          }
+        ],
+        rows: [
+          [
+            {
+              text: "England"
+            },
+            {
+              text: "94.07%"
+            },
+            {
+              text: "93.88%"
+            },
+            {
+              text: "93.45%"
+            },
+            {
+              text: "93.51%"
+            },
+            {
+              text: "93.35%"
+            },
+            {
+              text: "92.75%"
+            },
+            {
+              text: "93.18%"
+            },
+            {
+              text: "93.80%"
+            },
+            {
+              text: "93.68%"
+            },
+            {
+              text: "93.23%"
+            },
+            {
+              text: "93.10%"
+            }
+          ],
+          [
+            {
+              text: "Northern Ireland"
+            },
+            {
+              text: "97.36%"
+            },
+            {
+              text: "96.61%"
+            },
+            {
+              text: "97.12%"
+            },
+            {
+              text: "97.00%"
+            },
+            {
+              text: "96.42%"
+            },
+            {
+              text: "94.79%"
+            },
+            {
+              text: "94.96%"
+            },
+            {
+              text: "95.25%"
+            },
+            {
+              text: "95.32%"
+            },
+            {
+              text: "94.25%"
+            },
+            {
+              text: "93.70%"
+            }
+          ],
+          [
+            {
+              text: "Scotland"
+            },
+            {
+              text: "97.51%"
+            },
+            {
+              text: "97.40%"
+            },
+            {
+              text: "97.09%"
+            },
+            {
+              text: "96.83%"
+            },
+            {
+              text: "96.77%"
+            },
+            {
+              text: "96.26%"
+            },
+            {
+              text: "96.58%"
+            },
+            {
+              text: "96.38%"
+            },
+            {
+              text: "95.45%"
+            },
+            {
+              text: "95.04%"
+            },
+            {
+              text: "95.40%"
+            }
+          ],
+          [
+            {
+              text: "Wales"
+            },
+            {
+              text: "96.22%"
+            },
+            {
+              text: "96.26%"
+            },
+            {
+              text: "96.39%"
+            },
+            {
+              text: "96.23%"
+            },
+            {
+              text: "95.88%"
+            },
+            {
+              text: "95.49%"
+            },
+            {
+              text: "95.93%"
+            },
+            {
+              text: "96.62%"
+            },
+            {
+              text: "95.89%"
+            },
+            {
+              text: "95.97%"
+            },
+            {
+              text: "95.70%"
+            }
+          ]
+        ]
+      }) }}
 
     </div>
   </section>

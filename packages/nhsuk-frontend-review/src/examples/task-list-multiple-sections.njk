@@ -21,130 +21,128 @@
 {% endblock %}
 
 {% block content %}
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
-      {{ heading({
-        text: title,
-        caption: {
-          text: caption,
-          placement: "end"
+  <div class="nhsuk-u-reading-width">
+    {{ heading({
+      text: title,
+      caption: {
+        text: caption,
+        placement: "end"
+      },
+      size: "xl"
+    }) }}
+
+    {{ heading({
+      text: "Your service",
+      size: "l",
+      level: 2
+    }) }}
+
+    {{ heading({
+      text: "Check before you start",
+      size: "m",
+      level: 3
+    }) }}
+
+    {{ taskList({
+      idPrefix: "before-you-start",
+      items: [
+        {
+          title: {
+            text: "Check eligibility"
+          },
+          href: "#",
+          status: {
+            text: "Completed",
+            variant: "completed"
+          }
         },
-        size: "xl"
-      }) }}
-
-      {{ heading({
-        text: "Your service",
-        size: "l",
-        level: 2
-      }) }}
-
-      {{ heading({
-        text: "Check before you start",
-        size: "m",
-        level: 3
-      }) }}
-
-      {{ taskList({
-        idPrefix: "before-you-start",
-        items: [
-          {
-            title: {
-              text: "Check eligibility"
-            },
-            href: "#",
-            status: {
-              text: "Completed",
-              variant: "completed"
-            }
+        {
+          title: {
+            text: "Read declaration"
           },
-          {
-            title: {
-              text: "Read declaration"
-            },
-            href: "#",
-            status: {
-              tag: {
-                text: "Incomplete",
-                classes: "nhsuk-tag--blue"
-              }
+          href: "#",
+          status: {
+            tag: {
+              text: "Incomplete",
+              classes: "nhsuk-tag--blue"
             }
           }
-        ]
-      }) }}
+        }
+      ]
+    }) }}
 
-      {{ heading({
-        text: "Prepare application",
-        size: "m",
-        level: 3
-      }) }}
+    {{ heading({
+      text: "Prepare application",
+      size: "m",
+      level: 3
+    }) }}
 
-      {{ taskList({
-        idPrefix: "your-health",
-        items: [
-          {
-            title: {
-              text: "Exercise"
-            },
-            href: "#",
-            status: {
-              text: "Completed",
-              variant: "completed"
-            }
+    {{ taskList({
+      idPrefix: "your-health",
+      items: [
+        {
+          title: {
+            text: "Exercise"
           },
-          {
-            title: {
-              text: "Personal health"
-            },
-            href: "#",
-            status: {
-              text: "Completed",
-              variant: "completed"
-            }
+          href: "#",
+          status: {
+            text: "Completed",
+            variant: "completed"
+          }
+        },
+        {
+          title: {
+            text: "Personal health"
           },
-          {
-            title: {
-              text: "Family health history"
-            },
-            hint: {
-              text: "Details of your parents, brothers and sisters"
-            },
-            href: "#",
-            status: {
-              tag: {
-                text: "Incomplete",
-                classes: "nhsuk-tag--blue"
-              }
-            }
+          href: "#",
+          status: {
+            text: "Completed",
+            variant: "completed"
+          }
+        },
+        {
+          title: {
+            text: "Family health history"
           },
-          {
-            title: {
-              text: "Smoking history"
-            },
-            href: "#",
-            status: {
-              tag: {
-                text: "Incomplete",
-                classes: "nhsuk-tag--blue"
-              }
-            }
+          hint: {
+            text: "Details of your parents, brothers and sisters"
           },
-          {
-            title: {
-              text: "Blood test"
-            },
-            status: {
-              text: "Cannot start yet",
-              variant: "cannot-start-yet"
+          href: "#",
+          status: {
+            tag: {
+              text: "Incomplete",
+              classes: "nhsuk-tag--blue"
             }
           }
-        ]
-      }) }}
+        },
+        {
+          title: {
+            text: "Smoking history"
+          },
+          href: "#",
+          status: {
+            tag: {
+              text: "Incomplete",
+              classes: "nhsuk-tag--blue"
+            }
+          }
+        },
+        {
+          title: {
+            text: "Blood test"
+          },
+          status: {
+            text: "Cannot start yet",
+            variant: "cannot-start-yet"
+          }
+        }
+      ]
+    }) }}
 
-      <div class="nhsuk-button-group">
-        {{ button({
-          text: "Continue"
-        }) }}
-      </div>
+    <div class="nhsuk-button-group">
+      {{ button({
+        text: "Continue"
+      }) }}
     </div>
   </div>
 {% endblock %}

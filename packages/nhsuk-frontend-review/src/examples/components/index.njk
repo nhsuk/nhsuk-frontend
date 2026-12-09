@@ -34,63 +34,59 @@
 {% endblock %}
 
 {% block content %}
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
-      <h1 class="nhsuk-heading-xl">{{ pageHeading }}</h1>
-    </div>
+  <div class="nhsuk-u-reading-width">
+
+    <h1 class="nhsuk-heading-xl">{{ pageHeading }}</h1>
+
+    {{ errorSummary({
+      heading: {
+        text: "There is a problem"
+      },
+      description: {
+        text: "Describe the errors and how to correct them"
+      },
+      errorList: [
+        {
+          text: "Enter your NHS number",
+          href: "#nhs-number-error"
+        }
+      ]
+    }) }}
+
+    {% call notificationBanner() %}
+      <p class="nhsuk-notification-banner__heading">
+        You have 7 days left to send your application.
+        <a class="nhsuk-notification-banner__link" href="#">View application</a>.
+      </p>
+    {% endcall %}
+
+    {{ contentsList({
+      items: [
+        {
+          href: "#",
+          text: "What is AMD?",
+          current: true
+        },
+        {
+          href: "#",
+          text: "Symptoms"
+        },
+        {
+          href: "#",
+          text: "Getting diagnosed"
+        },
+        {
+          href: "#",
+          text: "Treatments"
+        },
+        {
+          href: "#",
+          text: "Living with AMD"
+        }
+      ]
+    }) }}
   </div>
 
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
-      {{ errorSummary({
-        heading: {
-          text: "There is a problem"
-        },
-        description: {
-          text: "Describe the errors and how to correct them"
-        },
-        errorList: [
-          {
-            text: "Enter your NHS number",
-            href: "#nhs-number-error"
-          }
-        ]
-      }) }}
-
-      {% call notificationBanner() %}
-        <p class="nhsuk-notification-banner__heading">
-          You have 7 days left to send your application.
-          <a class="nhsuk-notification-banner__link" href="#">View application</a>.
-        </p>
-      {% endcall %}
-
-      {{ contentsList({
-        items: [
-          {
-            href: "#",
-            text: "What is AMD?",
-            current: true
-          },
-          {
-            href: "#",
-            text: "Symptoms"
-          },
-          {
-            href: "#",
-            text: "Getting diagnosed"
-          },
-          {
-            href: "#",
-            text: "Treatments"
-          },
-          {
-            href: "#",
-            text: "Living with AMD"
-          }
-        ]
-      }) }}
-    </div>
-  </div>
   <ul class="nhsuk-grid-row nhsuk-card-group">
     <li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
       {{ card({
@@ -208,559 +204,479 @@
       }) }}
     </li>
   </ul>
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
 
-      {% call card({
-        heading: {
-          text: "If you need help now, but it's not an emergency",
-          level: 3
-        }
-      }) %}
-        <p class="nhsuk-card__description">Go to <a href="#">NHS 111 online</a> or <a href="#">call 111</a>.</p>
-      {% endcall %}
+  <div class="nhsuk-u-reading-width">
+    {% call card({
+      heading: {
+        text: "If you need help now, but it's not an emergency",
+        level: 3
+      }
+    }) %}
+      <p class="nhsuk-card__description">Go to <a href="#">NHS 111 online</a> or <a href="#">call 111</a>.</p>
+    {% endcall %}
 
-      {{ card({
-        href: "#",
-        clickable: true,
-        heading: {
-          text: "Introduction to care and support",
-          size: "m"
-        },
-        description: "A quick guide for people who have care and support needs and their carers."
+    {{ card({
+      href: "#",
+      clickable: true,
+      heading: {
+        text: "Introduction to care and support",
+        size: "m"
+      },
+      description: "A quick guide for people who have care and support needs and their carers."
+    }) }}
+
+    {{ card({
+      image: {
+        src: "/nhsuk-frontend/assets/example-image-exercise.jpg"
+      },
+      href: "#",
+      clickable: true,
+      heading: {
+        text: "Exercise",
+        size: "m"
+      },
+      description: "Programmes, workouts and tips to get you moving and improve your fitness and wellbeing."
+    }) }}
+
+    {{ card({
+      feature: true,
+      heading: {
+        text: "Feature card heading",
+        size: "m"
+      },
+      description: "Feature card description"
+    }) }}
+
+    <p>The single-direction margin declarations have been changed to the bottom. All text elements use margin-bottom (24px desktop, 16px mobile).</p>
+
+    <h2>Heading level two</h2>
+
+    <p>Body paragraph. If you have a high temperature or do not feel well enough to do your normal activities, try to stay at home and avoid contact with other people until you feel better.</p>
+
+    <h3>Heading level three</h3>
+
+    <p>Body paragraph. Do not use other cough and cold medicines if you're also taking paracetamol and ibuprofen tablets as you may take more medicine than you should.</p>
+
+    <h4>Heading level four</h4>
+
+    <p>Body paragraph. You can buy nasal sprays without a prescription, but they should not be used for more than a week as this can make your symptoms worse.</p>
+    <p>A second paragraph of text with a <a href="#">text link</a> inside, to show you what one looks like.</p>
+
+    <h2>Heading level two</h2>
+
+    <p>Body paragraph. There's little evidence that supplements such as vitamin C, echinacea or garlic prevent colds or help you get better more quickly.</p>
+
+    {% call insetText() %}
+      <p>If you drive you must tell the <a href="https://www.gov.uk/contact-the-dvla" title="External website">DVLA</a> about your vertigo. Visit the GOV.UK website for more information on <a href="https://www.gov.uk/dizziness-and-driving" title="External website">driving with vertigo</a></p>
+    {% endcall %}
+
+    {{ warningCallout({
+      heading: {
+        text: "Important"
+      },
+      text: "For safety, tell your doctor or pharmacist if you're taking any other medicines, including herbal medicines, vitamins or supplements."
+    }) }}
+
+    {{ warningCallout({
+      heading: {
+        text: "School, nursery or work"
+      },
+      text: "Stay away from school, nursery or work until all the spots have crusted over. This is usually 5 days after the spots first appeared."
+    }) }}
+
+    {% call card({
+      heading: {
+        text: "Speak to a GP if:",
+        level: 3
+      },
+      variant: "non-urgent"
+    }) %}
+      <ul>
+        <li>you're not sure it's chickenpox</li>
+        <li>the skin around the blisters is red, hot or painful (signs of infection)</li>
+        <li>your child is <a href="https://www.nhs.uk/conditions/dehydration">dehydrated</a></li>
+        <li>you're concerned about your child or they get worse</li>
+      </ul>
+      <p>Tell the receptionist you think it's chickenpox before going in. They may recommend a special appointment time if other patients are at risk.</p>
+    {% endcall %}
+
+    {% call card({
+      heading: {
+        text: "Ask for an urgent GP appointment if:",
+        level: 3
+      },
+      variant: "urgent"
+    }) %}
+      <ul>
+        <li>you're an adult and have chickenpox</li>
+        <li>you're pregnant and haven't had chickenpox before and you've been near someone with it</li>
+        <li>you have a weakened immune system and you've been near someone with chickenpox</li>
+        <li>you think your newborn baby has chickenpox</li>
+      </ul>
+      <p>In these situations, your GP can prescribe medicine to prevent complications. You need to take it within 24 hours of the spots coming out.</p>
+    {% endcall %}
+
+    {% call card({
+      heading: {
+        text: "Call 999 if you have sudden chest pain that:",
+        level: 3
+      },
+      variant: "emergency"
+    }) %}
+      <ul>
+        <li>spreads to your arms, back, neck or jaw</li>
+        <li>makes your chest feel tight or heavy</li>
+        <li>also started with shortness of breath, sweating and feeling or being sick</li>
+      </ul>
+      <p>You could be having a heart attack. Call 999 immediately as you need immediate treatment in hospital.</p>
+    {% endcall %}
+
+    {{ image({
+      src: "/nhsuk-frontend/assets/example-image-stretch-marks-1000w.jpg",
+      alt: "Close-up of a person's tummy showing a number of creases in the skin under their belly button. Shown on light brown skin.",
+      width: "one-half",
+      caption: {
+        text: "Stretch marks can be pink, red, brown, black, silver or purple. They usually start off darker and fade over time."
+      }
+    }) }}
+
+    {{ image({
+      src: "/nhsuk-frontend/assets/example-image-stretch-marks-1000w.jpg",
+      alt: "Close-up of a person's tummy showing a number of creases in the skin under their belly button. Shown on light brown skin.",
+      width: "two-thirds",
+      caption: {
+        text: "Stretch marks can be pink, red, brown, black, silver or purple. They usually start off darker and fade over time."
+      }
+    }) }}
+
+    {{ image({
+      src: "/nhsuk-frontend/assets/example-image-stretch-marks-1000w.jpg",
+      alt: "Close-up of a person's tummy showing a number of creases in the skin under their belly button. Shown on light brown skin.",
+      width: "three-quarters",
+      caption: {
+        text: "Stretch marks can be pink, red, brown, black, silver or purple. They usually start off darker and fade over time."
+      }
+    }) }}
+
+    {{ actionLink({
+      text: "Find your nearest A&E",
+      href: "#"
+    }) }}
+
+    {% call details({
+      summary: "How to find your NHS number"
+    }) %}
+      <p>An NHS number is a 10 digit number, like <span class="nhsuk-u-nowrap">999 123 4567</span>.</p>
+      <p>You can find your NHS number by logging in to the NHS App or on any document the NHS has sent you, such as your:</p>
+      <ul>
+        <li>prescriptions</li>
+        <li>test results</li>
+        <li>hospital referral letters</li>
+        <li>appointment letters</li>
+      </ul>
+      <p>Ask your GP surgery for help if you cannot find your NHS number.</p>
+    {% endcall %}
+
+    {% call details({
+      summary: "Opening times",
+      classes: "nhsuk-expander"
+    }) %}
+      {{ table({
+        firstCellIsHeader: true,
+        head: [
+          {
+            text: "Day of the week"
+          },
+          {
+            text: "Opening hours"
+          }
+        ],
+        rows: [
+          [
+            {
+              text: "Monday"
+            },
+            {
+              text: "9am to 6pm"
+            }
+          ],
+          [
+            {
+              text: "Tuesday"
+            },
+            {
+              text: "9am to 6pm"
+            }
+          ],
+          [
+            {
+              text: "Wednesday"
+            },
+            {
+              text: "9am to 6pm"
+            }
+          ],
+          [
+            {
+              text: "Thursday"
+            },
+            {
+              text: "9am to 6pm"
+            }
+          ],
+          [
+            {
+              text: "Friday"
+            },
+            {
+              text: "9am to 6pm"
+            }
+          ],
+          [
+            {
+              text: "Saturday"
+            },
+            {
+              text: "9am to 1pm"
+            }
+          ],
+          [
+            {
+              text: "Sunday"
+            },
+            {
+              text: "Closed"
+            }
+          ]
+        ]
       }) }}
+    {% endcall %}
 
-      {{ card({
-        image: {
-          src: "/nhsuk-frontend/assets/example-image-exercise.jpg"
-        },
-        href: "#",
-        clickable: true,
-        heading: {
-          text: "Exercise",
-          size: "m"
-        },
-        description: "Programmes, workouts and tips to get you moving and improve your fitness and wellbeing."
-      }) }}
-
-      {{ card({
-        feature: true,
-        heading: {
-          text: "Feature card heading",
-          size: "m"
-        },
-        description: "Feature card description"
-      }) }}
-
-      <p>The single-direction margin declarations have been changed to the bottom. All text elements use margin-bottom (24px desktop, 16px mobile).</p>
-
-      <h2>Heading level two</h2>
-
-      <p>Body paragraph. If you have a high temperature or do not feel well enough to do your normal activities, try to stay at home and avoid contact with other people until you feel better.</p>
-
-      <h3>Heading level three</h3>
-
-      <p>Body paragraph. Do not use other cough and cold medicines if you're also taking paracetamol and ibuprofen tablets as you may take more medicine than you should.</p>
-
-      <h4>Heading level four</h4>
-
-      <p>Body paragraph. You can buy nasal sprays without a prescription, but they should not be used for more than a week as this can make your symptoms worse.</p>
-      <p>A second paragraph of text with a <a href="#">text link</a> inside, to show you what one looks like.</p>
-
-      <h2>Heading level two</h2>
-
-      <p>Body paragraph. There's little evidence that supplements such as vitamin C, echinacea or garlic prevent colds or help you get better more quickly.</p>
-
-      {% call insetText() %}
-        <p>If you drive you must tell the <a href="https://www.gov.uk/contact-the-dvla" title="External website">DVLA</a> about your vertigo. Visit the GOV.UK website for more information on <a href="https://www.gov.uk/dizziness-and-driving" title="External website">driving with vertigo</a></p>
-      {% endcall %}
-
-      {{ warningCallout({
-        heading: {
-          text: "Important"
-        },
-        text: "For safety, tell your doctor or pharmacist if you're taking any other medicines, including herbal medicines, vitamins or supplements."
-      }) }}
-
-      {{ warningCallout({
-        heading: {
-          text: "School, nursery or work"
-        },
-        text: "Stay away from school, nursery or work until all the spots have crusted over. This is usually 5 days after the spots first appeared."
-      }) }}
-
-      {% call card({
-        heading: {
-          text: "Speak to a GP if:",
-          level: 3
-        },
-        variant: "non-urgent"
-      }) %}
-        <ul>
-          <li>you're not sure it's chickenpox</li>
-          <li>the skin around the blisters is red, hot or painful (signs of infection)</li>
-          <li>your child is <a href="https://www.nhs.uk/conditions/dehydration">dehydrated</a></li>
-          <li>you're concerned about your child or they get worse</li>
-        </ul>
-        <p>Tell the receptionist you think it's chickenpox before going in. They may recommend a special appointment time if other patients are at risk.</p>
-      {% endcall %}
-
-      {% call card({
-        heading: {
-          text: "Ask for an urgent GP appointment if:",
-          level: 3
-        },
-        variant: "urgent"
-      }) %}
-        <ul>
-          <li>you're an adult and have chickenpox</li>
-          <li>you're pregnant and haven't had chickenpox before and you've been near someone with it</li>
-          <li>you have a weakened immune system and you've been near someone with chickenpox</li>
-          <li>you think your newborn baby has chickenpox</li>
-        </ul>
-        <p>In these situations, your GP can prescribe medicine to prevent complications. You need to take it within 24 hours of the spots coming out.</p>
-      {% endcall %}
-
-      {% call card({
-        heading: {
-          text: "Call 999 if you have sudden chest pain that:",
-          level: 3
-        },
-        variant: "emergency"
-      }) %}
-        <ul>
-          <li>spreads to your arms, back, neck or jaw</li>
-          <li>makes your chest feel tight or heavy</li>
-          <li>also started with shortness of breath, sweating and feeling or being sick</li>
-        </ul>
-        <p>You could be having a heart attack. Call 999 immediately as you need immediate treatment in hospital.</p>
-      {% endcall %}
-
-      {{ image({
-        src: "/nhsuk-frontend/assets/example-image-stretch-marks-1000w.jpg",
-        alt: "Close-up of a person's tummy showing a number of creases in the skin under their belly button. Shown on light brown skin.",
-        width: "one-half",
-        caption: {
-          text: "Stretch marks can be pink, red, brown, black, silver or purple. They usually start off darker and fade over time."
-        }
-      }) }}
-
-      {{ image({
-        src: "/nhsuk-frontend/assets/example-image-stretch-marks-1000w.jpg",
-        alt: "Close-up of a person's tummy showing a number of creases in the skin under their belly button. Shown on light brown skin.",
-        width: "two-thirds",
-        caption: {
-          text: "Stretch marks can be pink, red, brown, black, silver or purple. They usually start off darker and fade over time."
-        }
-      }) }}
-
-      {{ image({
-        src: "/nhsuk-frontend/assets/example-image-stretch-marks-1000w.jpg",
-        alt: "Close-up of a person's tummy showing a number of creases in the skin under their belly button. Shown on light brown skin.",
-        width: "three-quarters",
-        caption: {
-          text: "Stretch marks can be pink, red, brown, black, silver or purple. They usually start off darker and fade over time."
-        }
-      }) }}
-
-      {{ actionLink({
-        text: "Find your nearest A&E",
-        href: "#"
-      }) }}
-
+    <div class="nhsuk-expander-group">
       {% call details({
-        summary: "How to find your NHS number"
-      }) %}
-        <p>An NHS number is a 10 digit number, like <span class="nhsuk-u-nowrap">999 123 4567</span>.</p>
-        <p>You can find your NHS number by logging in to the NHS App or on any document the NHS has sent you, such as your:</p>
-        <ul>
-          <li>prescriptions</li>
-          <li>test results</li>
-          <li>hospital referral letters</li>
-          <li>appointment letters</li>
-        </ul>
-        <p>Ask your GP surgery for help if you cannot find your NHS number.</p>
-      {% endcall %}
-
-      {% call details({
-        summary: "Opening times",
+        summary: "How to measure your blood glucose levels",
         classes: "nhsuk-expander"
       }) %}
-        {{ table({
-          firstCellIsHeader: true,
-          head: [
-            {
-              text: "Day of the week"
-            },
-            {
-              text: "Opening hours"
-            }
-          ],
-          rows: [
-            [
-              {
-                text: "Monday"
-              },
-              {
-                text: "9am to 6pm"
-              }
-            ],
-            [
-              {
-                text: "Tuesday"
-              },
-              {
-                text: "9am to 6pm"
-              }
-            ],
-            [
-              {
-                text: "Wednesday"
-              },
-              {
-                text: "9am to 6pm"
-              }
-            ],
-            [
-              {
-                text: "Thursday"
-              },
-              {
-                text: "9am to 6pm"
-              }
-            ],
-            [
-              {
-                text: "Friday"
-              },
-              {
-                text: "9am to 6pm"
-              }
-            ],
-            [
-              {
-                text: "Saturday"
-              },
-              {
-                text: "9am to 1pm"
-              }
-            ],
-            [
-              {
-                text: "Sunday"
-              },
-              {
-                text: "Closed"
-              }
-            ]
-          ]
-        }) }}
+        <p>Testing your blood at home is quick and easy, although it can be uncomfortable. It does get better.</p>
+        <p>You would have been given:</p>
+        <ul>
+          <li>a blood glucose metre</li>
+          <li>small needles called lancets</li>
+          <li>a plastic pen to hold the lancest</li>
+          <li>small test strips</li>
+        </ul>
       {% endcall %}
 
-      <div class="nhsuk-expander-group">
-        {% call details({
-          summary: "How to measure your blood glucose levels",
-          classes: "nhsuk-expander"
-        }) %}
-          <p>Testing your blood at home is quick and easy, although it can be uncomfortable. It does get better.</p>
-          <p>You would have been given:</p>
-          <ul>
-            <li>a blood glucose metre</li>
-            <li>small needles called lancets</li>
-            <li>a plastic pen to hold the lancest</li>
-            <li>small test strips</li>
-          </ul>
-        {% endcall %}
+      {% call details({
+        summary: "When to check your blood glucose level",
+        classes: "nhsuk-expander"
+      }) %}
+        <p>Try to check your blood:</p>
+        <ul>
+          <li>before meals</li>
+          <li>2 to 3 hours after meals</li>
+          <li>before, during (take a break) and after exercise</li>
+        </ul>
+        <p>This helps you understand your blood glucose levels and how they're affected by meals and exercise. It should help you have more stable blood glucose levels.</p>
+      {% endcall %}
+    </div>
 
-        {% call details({
-          summary: "When to check your blood glucose level",
-          classes: "nhsuk-expander"
-        }) %}
-          <p>Try to check your blood:</p>
-          <ul>
-            <li>before meals</li>
-            <li>2 to 3 hours after meals</li>
-            <li>before, during (take a break) and after exercise</li>
-          </ul>
-          <p>This helps you understand your blood glucose levels and how they're affected by meals and exercise. It should help you have more stable blood glucose levels.</p>
-        {% endcall %}
-      </div>
+    {{ pagination({
+      previous: {
+        label: "Treatments",
+        href: "#"
+      },
+      next: {
+        label: "Symptoms",
+        href: "#"
+      }
+    }) }}
 
-      {{ pagination({
-        previous: {
-          label: "Treatments",
+    {{ pagination({
+      previous: {
+        href: "#"
+      },
+      next: {
+        href: "#"
+      },
+      items: [
+        {
+          number: 1,
           href: "#"
         },
-        next: {
-          label: "Symptoms",
+        {
+          ellipsis: true
+        },
+        {
+          number: 8,
+          href: "#"
+        },
+        {
+          number: 9,
+          href: "#"
+        },
+        {
+          number: 10,
+          href: "#",
+          current: true
+        },
+        {
+          number: 11,
+          href: "#"
+        },
+        {
+          number: 12,
+          href: "#"
+        },
+        {
+          ellipsis: true
+        },
+        {
+          number: 42,
           href: "#"
         }
-      }) }}
+      ]
+    }) }}
 
-      {{ pagination({
-        previous: {
-          href: "#"
+    {{ list({
+      title: "Do",
+      icon: "tick",
+      items: [
+        {
+          text: "cover blisters that are likely to burst with a soft plaster or dressing"
         },
-        next: {
-          href: "#"
+        {
+          text: "wash your hands before touching a burst blister"
         },
-        items: [
-          {
-            number: 1,
-            href: "#"
-          },
-          {
-            ellipsis: true
-          },
-          {
-            number: 8,
-            href: "#"
-          },
-          {
-            number: 9,
-            href: "#"
-          },
-          {
-            number: 10,
-            href: "#",
-            current: true
-          },
-          {
-            number: 11,
-            href: "#"
-          },
-          {
-            number: 12,
-            href: "#"
-          },
-          {
-            ellipsis: true
-          },
-          {
-            number: 42,
-            href: "#"
-          }
-        ]
-      }) }}
+        {
+          text: "allow the fluid in a burst blister to drain before covering it with a plaster or dressing"
+        }
+      ]
+    }) }}
 
-      {{ list({
-        title: "Do",
-        icon: "tick",
-        items: [
-          {
-            text: "cover blisters that are likely to burst with a soft plaster or dressing"
-          },
-          {
-            text: "wash your hands before touching a burst blister"
-          },
-          {
-            text: "allow the fluid in a burst blister to drain before covering it with a plaster or dressing"
-          }
-        ]
-      }) }}
-
-      {{ list({
-        title: "Don't",
-        icon: "cross",
-        items: [
-          {
-            text: "burst a blister yourself"
-          },
-          {
-            text: "peel the skin off a burst blister"
-          },
-          {
-            text: "pick at the edges of the remaining skin"
-          },
-          {
-            text: "wear the shoes or use the equipment that caused your blister until it heals"
-          }
-        ]
-      }) }}
-
-      {{ table({
-        card: {
-          heading: {
-            text: "Other conditions like impetigo",
-            size: "m"
-          },
-          variant: "feature"
+    {{ list({
+      title: "Don't",
+      icon: "cross",
+      items: [
+        {
+          text: "burst a blister yourself"
         },
-        caption: {
-          text: "Impetigo can look similar to other skin conditions",
-          size: "s"
+        {
+          text: "peel the skin off a burst blister"
         },
-        firstCellIsHeader: true,
-        lastRowBorder: false,
-        head: [
+        {
+          text: "pick at the edges of the remaining skin"
+        },
+        {
+          text: "wear the shoes or use the equipment that caused your blister until it heals"
+        }
+      ]
+    }) }}
+
+    {{ table({
+      card: {
+        heading: {
+          text: "Other conditions like impetigo",
+          size: "m"
+        },
+        variant: "feature"
+      },
+      caption: {
+        text: "Impetigo can look similar to other skin conditions",
+        size: "s"
+      },
+      firstCellIsHeader: true,
+      lastRowBorder: false,
+      head: [
+        {
+          text: "Skin symptoms"
+        },
+        {
+          text: "Possible cause"
+        }
+      ],
+      rows: [
+        [
           {
-            text: "Skin symptoms"
+            text: "Blisters on lips or around the mouth"
           },
           {
-            text: "Possible cause"
+            text: "cold sores"
           }
         ],
-        rows: [
-          [
-            {
-              text: "Blisters on lips or around the mouth"
-            },
-            {
-              text: "cold sores"
-            }
-          ],
-          [
-            {
-              text: "Itchy, dry, cracked, sore"
-            },
-            {
-              text: "eczema"
-            }
-          ],
-          [
-            {
-              text: "Itchy blisters"
-            },
-            {
-              text: "shingles, chickenpox"
-            }
-          ]
-        ]
-      }) }}
-
-      {{ table({
-        card: {
-          heading: {
-            text: "Other conditions like impetigo",
-            size: "m"
-          },
-          variant: "feature"
-        },
-        caption: {
-          text: "Impetigo can look similar to other skin conditions",
-          size: "s"
-        },
-        firstCellIsHeader: true,
-        lastRowBorder: false,
-        head: [
+        [
           {
-            text: "Skin symptoms"
+            text: "Itchy, dry, cracked, sore"
           },
           {
-            text: "Possible cause"
+            text: "eczema"
           }
         ],
-        rows: [
-          [
-            {
-              text: "Blisters on lips or around the mouth"
-            },
-            {
-              text: "cold sores"
-            }
-          ],
-          [
-            {
-              text: "Itchy, dry, cracked, sore"
-            },
-            {
-              text: "eczema"
-            }
-          ],
-          [
-            {
-              text: "Itchy blisters"
-            },
-            {
-              text: "shingles, chickenpox"
-            }
-          ]
-        ]
-      }) }}
-
-      {{ summaryList({
-        lastRowBorder: false,
-        rows: [
+        [
           {
-            key: {
-              text: "Name"
-            },
-            value: {
-              text: "Sarah Philips"
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "name"
-                }
-              ]
-            }
+            text: "Itchy blisters"
           },
           {
-            key: {
-              text: "Date of birth"
-            },
-            value: {
-              text: "5 January 1978"
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "date of birth"
-                }
-              ]
-            }
-          },
-          {
-            key: {
-              text: "Contact information"
-            },
-            value: {
-              html: "72 Guild Street<br>London<br>SE23 6FH"
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "contact information"
-                }
-              ]
-            }
-          },
-          {
-            key: {
-              text: "Contact details"
-            },
-            value: {
-              html: "<p>07700 900457</p><p>sarah.philips@example.com</p>"
-            },
-            actions: {
-              items: [
-                {
-                  href: "#",
-                  text: "Add",
-                  visuallyHiddenText: "new contact details"
-                },
-                {
-                  href: "#",
-                  text: "Change",
-                  visuallyHiddenText: "contact details"
-                }
-              ]
-            }
+            text: "shingles, chickenpox"
           }
         ]
-      }) }}
+      ]
+    }) }}
 
-      {% call summaryList({
-        lastRowBorder: false
-      }) %}
-        {{ summaryListRow({
+    {{ table({
+      card: {
+        heading: {
+          text: "Other conditions like impetigo",
+          size: "m"
+        },
+        variant: "feature"
+      },
+      caption: {
+        text: "Impetigo can look similar to other skin conditions",
+        size: "s"
+      },
+      firstCellIsHeader: true,
+      lastRowBorder: false,
+      head: [
+        {
+          text: "Skin symptoms"
+        },
+        {
+          text: "Possible cause"
+        }
+      ],
+      rows: [
+        [
+          {
+            text: "Blisters on lips or around the mouth"
+          },
+          {
+            text: "cold sores"
+          }
+        ],
+        [
+          {
+            text: "Itchy, dry, cracked, sore"
+          },
+          {
+            text: "eczema"
+          }
+        ],
+        [
+          {
+            text: "Itchy blisters"
+          },
+          {
+            text: "shingles, chickenpox"
+          }
+        ]
+      ]
+    }) }}
+
+    {{ summaryList({
+      lastRowBorder: false,
+      rows: [
+        {
           key: {
             text: "Name"
           },
@@ -776,9 +692,8 @@
               }
             ]
           }
-        }) }}
-
-        {{ summaryListRow({
+        },
+        {
           key: {
             text: "Date of birth"
           },
@@ -794,287 +709,366 @@
               }
             ]
           }
-        }) }}
+        },
+        {
+          key: {
+            text: "Contact information"
+          },
+          value: {
+            html: "72 Guild Street<br>London<br>SE23 6FH"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "contact information"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Contact details"
+          },
+          value: {
+            html: "<p>07700 900457</p><p>sarah.philips@example.com</p>"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Add",
+                visuallyHiddenText: "new contact details"
+              },
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "contact details"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
 
-        {{ summaryListRow({
+    {% call summaryList({
+      lastRowBorder: false
+    }) %}
+      {{ summaryListRow({
+        key: {
+          text: "Name"
+        },
+        value: {
+          text: "Sarah Philips"
+        },
+        actions: {
+          items: [
+            {
+              href: "#",
+              text: "Change",
+              visuallyHiddenText: "name"
+            }
+          ]
+        }
+      }) }}
+
+      {{ summaryListRow({
+        key: {
+          text: "Date of birth"
+        },
+        value: {
+          text: "5 January 1978"
+        },
+        actions: {
+          items: [
+            {
+              href: "#",
+              text: "Change",
+              visuallyHiddenText: "date of birth"
+            }
+          ]
+        }
+      }) }}
+
+      {{ summaryListRow({
+        key: {
+          text: "Contact information"
+        },
+        value: {
+          html: "72 Guild Street<br>London<br>SE23 6FH"
+        }
+      }) }}
+
+      {{ summaryListRow({
+        key: {
+          text: "Contact details"
+        },
+        value: {
+          html: "<p>07700 900457</p><p>sarah.philips@example.com</p>"
+        }
+      }) }}
+    {% endcall %}
+
+    {{ summaryList({
+      border: false,
+      rows: [
+        {
+          key: {
+            text: "Name"
+          },
+          value: {
+            text: "Sarah Philips"
+          }
+        },
+        {
+          key: {
+            text: "Date of birth"
+          },
+          value: {
+            text: "5 January 1978"
+          }
+        },
+        {
           key: {
             text: "Contact information"
           },
           value: {
             html: "72 Guild Street<br>London<br>SE23 6FH"
           }
-        }) }}
-
-        {{ summaryListRow({
+        },
+        {
           key: {
             text: "Contact details"
           },
           value: {
             html: "<p>07700 900457</p><p>sarah.philips@example.com</p>"
           }
-        }) }}
-      {% endcall %}
-
-      {{ summaryList({
-        border: false,
-        rows: [
-          {
-            key: {
-              text: "Name"
-            },
-            value: {
-              text: "Sarah Philips"
-            }
-          },
-          {
-            key: {
-              text: "Date of birth"
-            },
-            value: {
-              text: "5 January 1978"
-            }
-          },
-          {
-            key: {
-              text: "Contact information"
-            },
-            value: {
-              html: "72 Guild Street<br>London<br>SE23 6FH"
-            }
-          },
-          {
-            key: {
-              text: "Contact details"
-            },
-            value: {
-              html: "<p>07700 900457</p><p>sarah.philips@example.com</p>"
-            }
-          }
-        ]
-      }) }}
-
-      {{ input({
-        label: {
-          text: "NHS number"
-        },
-        name: "nhs-number",
-        width: 10,
-        code: true,
-        inputmode: "numeric",
-        spellcheck: false
-      }) }}
-
-      {{ input({
-        label: {
-          text: "NHS number"
-        },
-        hint: {
-          html: 'This is a 10 digit number (like <span class="nhsuk-u-nowrap">999 123 4567</span>) that you can find on an NHS letter, prescription or in the NHS App'
-        },
-        errorMessage: {
-          text: "Enter your NHS number"
-        },
-        name: "nhs-number-error",
-        width: 10,
-        code: true,
-        inputmode: "numeric",
-        spellcheck: false
-      }) }}
-
-      {{ fileUpload({
-        label: {
-          text: "Upload a file"
-        },
-        name: "file"
-      }) }}
-
-      {{ fileUpload({
-        label: {
-          text: "Upload a file"
-        },
-        hint: {
-          text: "Upload a CSV or Excel file"
-        },
-        errorMessage: {
-          text: "The CSV must be smaller than 2MB"
-        },
-        name: "fileHint",
-        id: "file-hint"
-      }) }}
-
-      <form method="post" novalidate>
-        {{ checkboxes({
-          fieldset: {
-            legend: {
-              text: "What is your nationality?"
-            }
-          },
-          hint: {
-            text: "If you have more than 1 nationality, select all options that are relevant to you"
-          },
-          name: "nationality",
-          values: ["british"],
-          items: [
-            {
-              value: "british",
-              text: "British"
-            },
-            {
-              value: "irish",
-              text: "Irish"
-            },
-            {
-              value: "other",
-              text: "citizen of another country"
-            }
-          ]
-        }) }}
-      </form>
-
-      {{ radios({
-        fieldset: {
-          legend: {
-            text: "Have you changed your name?"
-          }
-        },
-        hint: {
-          text: "This includes changing your last name or spelling your name differently"
-        },
-        name: "example",
-        value: "no",
-        inline: true,
-        items: [
-          {
-            value: "yes",
-            text: "Yes"
-          },
-          {
-            value: "no",
-            text: "No"
-          }
-        ]
-      }) }}
-
-      {{ dateInput({
-        id: "dob",
-        namePrefix: "dob",
-        fieldset: {
-          legend: {
-            text: "What is your date of birth?"
-          }
-        },
-        hint: {
-          text: "For example, 31 3 1980"
-        },
-        items: [
-          {
-            name: "day",
-            width: 2
-          },
-          {
-            name: "month",
-            width: 2
-          },
-          {
-            name: "year",
-            width: 4
-          }
-        ]
-      }) }}
-
-      {{ textarea({
-        name: "more-detail-textarea",
-        label: {
-          text: "Can you provide more detail?"
-        },
-        hint: {
-          text: "Do not include personal information like your name, date of birth or NHS number"
         }
-      }) }}
+      ]
+    }) }}
 
-      {{ characterCount({
-        label: {
-          text: "Can you provide more detail?"
+    {{ input({
+      label: {
+        text: "NHS number"
+      },
+      name: "nhs-number",
+      width: 10,
+      code: true,
+      inputmode: "numeric",
+      spellcheck: false
+    }) }}
+
+    {{ input({
+      label: {
+        text: "NHS number"
+      },
+      hint: {
+        html: 'This is a 10 digit number (like <span class="nhsuk-u-nowrap">999 123 4567</span>) that you can find on an NHS letter, prescription or in the NHS App'
+      },
+      errorMessage: {
+        text: "Enter your NHS number"
+      },
+      name: "nhs-number-error",
+      width: 10,
+      code: true,
+      inputmode: "numeric",
+      spellcheck: false
+    }) }}
+
+    {{ fileUpload({
+      label: {
+        text: "Upload a file"
+      },
+      name: "file"
+    }) }}
+
+    {{ fileUpload({
+      label: {
+        text: "Upload a file"
+      },
+      hint: {
+        text: "Upload a CSV or Excel file"
+      },
+      errorMessage: {
+        text: "The CSV must be smaller than 2MB"
+      },
+      name: "fileHint",
+      id: "file-hint"
+    }) }}
+
+    <form method="post" novalidate>
+      {{ checkboxes({
+        fieldset: {
+          legend: {
+            text: "What is your nationality?"
+          }
         },
         hint: {
-          text: "Do not include personal information like your name, date of birth or NHS number"
+          text: "If you have more than 1 nationality, select all options that are relevant to you"
         },
-        name: "more-detail-character-count",
-        maxlength: 200
-      }) }}
-
-      {{ select({
-        label: {
-          text: "Sort by"
-        },
-        name: "sort",
-        value: "updated",
+        name: "nationality",
+        values: ["british"],
         items: [
           {
-            value: "published",
-            text: "Recently published"
+            value: "british",
+            text: "British"
           },
           {
-            value: "updated",
-            text: "Recently updated"
+            value: "irish",
+            text: "Irish"
           },
           {
-            value: "views",
-            text: "Most views"
-          },
-          {
-            value: "comments",
-            text: "Most comments"
+            value: "other",
+            text: "citizen of another country"
           }
         ]
       }) }}
+    </form>
 
-      <div class="nhsuk-button-group">
-        {{ button({
-          text: "Save and continue"
-        }) }}
+    {{ radios({
+      fieldset: {
+        legend: {
+          text: "Have you changed your name?"
+        }
+      },
+      hint: {
+        text: "This includes changing your last name or spelling your name differently"
+      },
+      name: "example",
+      value: "no",
+      inline: true,
+      items: [
+        {
+          value: "yes",
+          text: "Yes"
+        },
+        {
+          value: "no",
+          text: "No"
+        }
+      ]
+    }) }}
 
-        {{ button({
-          text: "Yes, delete this vaccine",
-          variant: "warning"
-        }) }}
+    {{ dateInput({
+      id: "dob",
+      namePrefix: "dob",
+      fieldset: {
+        legend: {
+          text: "What is your date of birth?"
+        }
+      },
+      hint: {
+        text: "For example, 31 3 1980"
+      },
+      items: [
+        {
+          name: "day",
+          width: 2
+        },
+        {
+          name: "month",
+          width: 2
+        },
+        {
+          name: "year",
+          width: 4
+        }
+      ]
+    }) }}
 
-        {{ button({
-          text: "Continue to NHS login",
-          variant: "login"
-        }) }}
+    {{ textarea({
+      name: "more-detail-textarea",
+      label: {
+        text: "Can you provide more detail?"
+      },
+      hint: {
+        text: "Do not include personal information like your name, date of birth or NHS number"
+      }
+    }) }}
 
-        {{ button({
-          text: "Find my location",
-          variant: "secondary"
-        }) }}
-      </div>
+    {{ characterCount({
+      label: {
+        text: "Can you provide more detail?"
+      },
+      hint: {
+        text: "Do not include personal information like your name, date of birth or NHS number"
+      },
+      name: "more-detail-character-count",
+      maxlength: 200
+    }) }}
 
-      {{ tabs({
-        items: [
-          {
-            label: "Tab 1",
-            id: "tab-1",
-            panel: {
-              html: tab1Html
-            }
-          },
-          {
-            label: "Tab 2",
-            id: "tab-2",
-            panel: {
-              html: tab2Html
-            }
-          },
-          {
-            label: "Tab 3",
-            id: "tab-3",
-            panel: {
-              html: tab3Html
-            }
-          }
-        ]
+    {{ select({
+      label: {
+        text: "Sort by"
+      },
+      name: "sort",
+      value: "updated",
+      items: [
+        {
+          value: "published",
+          text: "Recently published"
+        },
+        {
+          value: "updated",
+          text: "Recently updated"
+        },
+        {
+          value: "views",
+          text: "Most views"
+        },
+        {
+          value: "comments",
+          text: "Most comments"
+        }
+      ]
+    }) }}
+
+    <div class="nhsuk-button-group">
+      {{ button({
+        text: "Save and continue"
+      }) }}
+
+      {{ button({
+        text: "Yes, delete this vaccine",
+        variant: "warning"
+      }) }}
+
+      {{ button({
+        text: "Continue to NHS login",
+        variant: "login"
+      }) }}
+
+      {{ button({
+        text: "Find my location",
+        variant: "secondary"
       }) }}
     </div>
+
+    {{ tabs({
+      items: [
+        {
+          label: "Tab 1",
+          id: "tab-1",
+          panel: {
+            html: tab1Html
+          }
+        },
+        {
+          label: "Tab 2",
+          id: "tab-2",
+          panel: {
+            html: tab2Html
+          }
+        },
+        {
+          label: "Tab 3",
+          id: "tab-3",
+          panel: {
+            html: tab3Html
+          }
+        }
+      ]
+    }) }}
   </div>
 {% endblock %}

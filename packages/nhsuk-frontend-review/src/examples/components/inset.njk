@@ -34,151 +34,147 @@
 {% endblock %}
 
 {% block content %}
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
+  <div class="nhsuk-u-reading-width">
       <h1 class="nhsuk-heading-xl">{{ pageHeading }}</h1>
-    </div>
   </div>
 
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
-      {{ errorSummary({
-        heading: {
-          text: "There is a problem"
+  <div class="nhsuk-u-reading-width">
+    {{ errorSummary({
+      heading: {
+        text: "There is a problem"
+      },
+      description: {
+        text: "Describe the errors and how to correct them"
+      },
+      errorList: [
+        {
+          text: "Enter your NHS number",
+          href: "#nhs-number-error"
+        }
+      ]
+    }) }}
+
+    {% call notificationBanner() %}
+      <p class="nhsuk-notification-banner__heading">
+        You have 7 days left to send your application.
+        <a class="nhsuk-notification-banner__link" href="#">View application</a>.
+      </p>
+    {% endcall %}
+
+    {{ contentsList({
+      items: [
+        {
+          href: "#",
+          text: "What is AMD?",
+          current: true
         },
-        description: {
-          text: "Describe the errors and how to correct them"
+        {
+          href: "#",
+          text: "Symptoms"
         },
-        errorList: [
+        {
+          href: "#",
+          text: "Getting diagnosed"
+        },
+        {
+          href: "#",
+          text: "Treatments"
+        },
+        {
+          href: "#",
+          text: "Living with AMD"
+        }
+      ]
+    }) }}
+
+    {% call details({
+      summary: "How to find your NHS number"
+    }) %}
+      <p>An NHS number is a 10 digit number, like <span class="nhsuk-u-nowrap">999 123 4567</span>.</p>
+      <p>You can find your NHS number by logging in to the NHS App or on any document the NHS has sent you, such as your:</p>
+      <ul>
+        <li>prescriptions</li>
+        <li>test results</li>
+        <li>hospital referral letters</li>
+        <li>appointment letters</li>
+      </ul>
+      <p>Ask your GP surgery for help if you cannot find your NHS number.</p>
+    {% endcall %}
+
+    {% call details({
+      summary: "Opening times",
+      classes: "nhsuk-expander"
+    }) %}
+      {{ table({
+        firstCellIsHeader: true,
+        head: [
           {
-            text: "Enter your NHS number",
-            href: "#nhs-number-error"
+            text: "Day of the week"
+          },
+          {
+            text: "Opening hours"
           }
-        ]
-      }) }}
-
-      {% call notificationBanner() %}
-        <p class="nhsuk-notification-banner__heading">
-          You have 7 days left to send your application.
-          <a class="nhsuk-notification-banner__link" href="#">View application</a>.
-        </p>
-      {% endcall %}
-
-      {{ contentsList({
-        items: [
-          {
-            href: "#",
-            text: "What is AMD?",
-            current: true
-          },
-          {
-            href: "#",
-            text: "Symptoms"
-          },
-          {
-            href: "#",
-            text: "Getting diagnosed"
-          },
-          {
-            href: "#",
-            text: "Treatments"
-          },
-          {
-            href: "#",
-            text: "Living with AMD"
-          }
-        ]
-      }) }}
-
-      {% call details({
-        summary: "How to find your NHS number"
-      }) %}
-        <p>An NHS number is a 10 digit number, like <span class="nhsuk-u-nowrap">999 123 4567</span>.</p>
-        <p>You can find your NHS number by logging in to the NHS App or on any document the NHS has sent you, such as your:</p>
-        <ul>
-          <li>prescriptions</li>
-          <li>test results</li>
-          <li>hospital referral letters</li>
-          <li>appointment letters</li>
-        </ul>
-        <p>Ask your GP surgery for help if you cannot find your NHS number.</p>
-      {% endcall %}
-
-      {% call details({
-        summary: "Opening times",
-        classes: "nhsuk-expander"
-      }) %}
-        {{ table({
-          firstCellIsHeader: true,
-          head: [
+        ],
+        rows: [
+          [
             {
-              text: "Day of the week"
+              text: "Monday"
             },
             {
-              text: "Opening hours"
+              text: "9am to 6pm"
             }
           ],
-          rows: [
-            [
-              {
-                text: "Monday"
-              },
-              {
-                text: "9am to 6pm"
-              }
-            ],
-            [
-              {
-                text: "Tuesday"
-              },
-              {
-                text: "9am to 6pm"
-              }
-            ],
-            [
-              {
-                text: "Wednesday"
-              },
-              {
-                text: "9am to 6pm"
-              }
-            ],
-            [
-              {
-                text: "Thursday"
-              },
-              {
-                text: "9am to 6pm"
-              }
-            ],
-            [
-              {
-                text: "Friday"
-              },
-              {
-                text: "9am to 6pm"
-              }
-            ],
-            [
-              {
-                text: "Saturday"
-              },
-              {
-                text: "9am to 1pm"
-              }
-            ],
-            [
-              {
-                text: "Sunday"
-              },
-              {
-                text: "Closed"
-              }
-            ]
+          [
+            {
+              text: "Tuesday"
+            },
+            {
+              text: "9am to 6pm"
+            }
+          ],
+          [
+            {
+              text: "Wednesday"
+            },
+            {
+              text: "9am to 6pm"
+            }
+          ],
+          [
+            {
+              text: "Thursday"
+            },
+            {
+              text: "9am to 6pm"
+            }
+          ],
+          [
+            {
+              text: "Friday"
+            },
+            {
+              text: "9am to 6pm"
+            }
+          ],
+          [
+            {
+              text: "Saturday"
+            },
+            {
+              text: "9am to 1pm"
+            }
+          ],
+          [
+            {
+              text: "Sunday"
+            },
+            {
+              text: "Closed"
+            }
           ]
-        }) }}
-      {% endcall %}
-    </div>
+        ]
+      }) }}
+    {% endcall %}
   </div>
 
   <ul class="nhsuk-grid-row nhsuk-card-group">
@@ -251,292 +247,289 @@
       }) }}
     </li>
   </ul>
-  <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
+  <div class="nhsuk-u-reading-width">
+    {% call card({
+      heading: {
+        text: "If you need help now, but it's not an emergency",
+        level: 3
+      }
+    }) %}
+      <p class="nhsuk-card__description">Go to <a href="#">NHS 111 online</a> or <a href="#">call 111</a>.</p>
+    {% endcall %}
 
-      {% call card({
-        heading: {
-          text: "If you need help now, but it's not an emergency",
-          level: 3
+    {{ card({
+      href: "#",
+      clickable: true,
+      heading: {
+        text: "Introduction to care and support",
+        size: "m"
+      },
+      description: "A quick guide for people who have care and support needs and their carers."
+    }) }}
+
+    {{ card({
+      image: {
+        src: "/nhsuk-frontend/assets/example-image-exercise.jpg"
+      },
+      href: "#",
+      clickable: true,
+      heading: {
+        text: "Exercise",
+        size: "m"
+      },
+      description: "Programmes, workouts and tips to get you moving and improve your fitness and wellbeing."
+    }) }}
+
+    {{ card({
+      feature: true,
+      heading: {
+        text: "Feature card heading",
+        size: "m"
+      },
+      description: "Feature card description"
+    }) }}
+
+    {% call card({
+      heading: {
+        text: "Speak to a GP if:",
+        level: 3
+      },
+      variant: "non-urgent"
+    }) %}
+      <ul>
+        <li>you're not sure it's chickenpox</li>
+        <li>the skin around the blisters is red, hot or painful (signs of infection)</li>
+        <li>your child is <a href="https://www.nhs.uk/conditions/dehydration">dehydrated</a></li>
+        <li>you're concerned about your child or they get worse</li>
+      </ul>
+      <p>Tell the receptionist you think it's chickenpox before going in. They may recommend a special appointment time if other patients are at risk.</p>
+    {% endcall %}
+
+    {% call card({
+      heading: {
+        text: "Ask for an urgent GP appointment if:",
+        level: 3
+      },
+      variant: "urgent"
+    }) %}
+      <ul>
+        <li>you're an adult and have chickenpox</li>
+        <li>you're pregnant and haven't had chickenpox before and you've been near someone with it</li>
+        <li>you have a weakened immune system and you've been near someone with chickenpox</li>
+        <li>you think your newborn baby has chickenpox</li>
+      </ul>
+      <p>In these situations, your GP can prescribe medicine to prevent complications. You need to take it within 24 hours of the spots coming out.</p>
+    {% endcall %}
+
+    {% call card({
+      heading: {
+        text: "Call 999 if you have sudden chest pain that:",
+        level: 3
+      },
+      variant: "emergency"
+    }) %}
+      <ul>
+        <li>spreads to your arms, back, neck or jaw</li>
+        <li>makes your chest feel tight or heavy</li>
+        <li>also started with shortness of breath, sweating and feeling or being sick</li>
+      </ul>
+      <p>You could be having a heart attack. Call 999 immediately as you need immediate treatment in hospital.</p>
+    {% endcall %}
+
+    {{ list({
+      title: "Do",
+      icon: "tick",
+      items: [
+        {
+          text: "cover blisters that are likely to burst with a soft plaster or dressing"
+        },
+        {
+          text: "wash your hands before touching a burst blister"
+        },
+        {
+          text: "allow the fluid in a burst blister to drain before covering it with a plaster or dressing"
         }
-      }) %}
-        <p class="nhsuk-card__description">Go to <a href="#">NHS 111 online</a> or <a href="#">call 111</a>.</p>
-      {% endcall %}
+      ]
+    }) }}
 
-      {{ card({
-        href: "#",
-        clickable: true,
+    {{ list({
+      title: "Don't",
+      icon: "cross",
+      items: [
+        {
+          text: "burst a blister yourself"
+        },
+        {
+          text: "peel the skin off a burst blister"
+        },
+        {
+          text: "pick at the edges of the remaining skin"
+        },
+        {
+          text: "wear the shoes or use the equipment that caused your blister until it heals"
+        }
+      ]
+    }) }}
+
+    {{ table({
+      card: {
         heading: {
-          text: "Introduction to care and support",
+          text: "Other conditions like impetigo",
           size: "m"
         },
-        description: "A quick guide for people who have care and support needs and their carers."
-      }) }}
-
-      {{ card({
-        image: {
-          src: "/nhsuk-frontend/assets/example-image-exercise.jpg"
+        variant: "feature"
+      },
+      caption: {
+        text: "Impetigo can look similar to other skin conditions",
+        size: "s"
+      },
+      firstCellIsHeader: true,
+      lastRowBorder: false,
+      head: [
+        {
+          text: "Skin symptoms"
         },
-        href: "#",
-        clickable: true,
-        heading: {
-          text: "Exercise",
-          size: "m"
-        },
-        description: "Programmes, workouts and tips to get you moving and improve your fitness and wellbeing."
-      }) }}
-
-      {{ card({
-        feature: true,
-        heading: {
-          text: "Feature card heading",
-          size: "m"
-        },
-        description: "Feature card description"
-      }) }}
-
-      {% call card({
-        heading: {
-          text: "Speak to a GP if:",
-          level: 3
-        },
-        variant: "non-urgent"
-      }) %}
-        <ul>
-          <li>you're not sure it's chickenpox</li>
-          <li>the skin around the blisters is red, hot or painful (signs of infection)</li>
-          <li>your child is <a href="https://www.nhs.uk/conditions/dehydration">dehydrated</a></li>
-          <li>you're concerned about your child or they get worse</li>
-        </ul>
-        <p>Tell the receptionist you think it's chickenpox before going in. They may recommend a special appointment time if other patients are at risk.</p>
-      {% endcall %}
-
-      {% call card({
-        heading: {
-          text: "Ask for an urgent GP appointment if:",
-          level: 3
-        },
-        variant: "urgent"
-      }) %}
-        <ul>
-          <li>you're an adult and have chickenpox</li>
-          <li>you're pregnant and haven't had chickenpox before and you've been near someone with it</li>
-          <li>you have a weakened immune system and you've been near someone with chickenpox</li>
-          <li>you think your newborn baby has chickenpox</li>
-        </ul>
-        <p>In these situations, your GP can prescribe medicine to prevent complications. You need to take it within 24 hours of the spots coming out.</p>
-      {% endcall %}
-
-      {% call card({
-        heading: {
-          text: "Call 999 if you have sudden chest pain that:",
-          level: 3
-        },
-        variant: "emergency"
-      }) %}
-        <ul>
-          <li>spreads to your arms, back, neck or jaw</li>
-          <li>makes your chest feel tight or heavy</li>
-          <li>also started with shortness of breath, sweating and feeling or being sick</li>
-        </ul>
-        <p>You could be having a heart attack. Call 999 immediately as you need immediate treatment in hospital.</p>
-      {% endcall %}
-
-      {{ list({
-        title: "Do",
-        icon: "tick",
-        items: [
+        {
+          text: "Possible cause"
+        }
+      ],
+      rows: [
+        [
           {
-            text: "cover blisters that are likely to burst with a soft plaster or dressing"
+            text: "Blisters on lips or around the mouth"
           },
           {
-            text: "wash your hands before touching a burst blister"
-          },
-          {
-            text: "allow the fluid in a burst blister to drain before covering it with a plaster or dressing"
-          }
-        ]
-      }) }}
-
-      {{ list({
-        title: "Don't",
-        icon: "cross",
-        items: [
-          {
-            text: "burst a blister yourself"
-          },
-          {
-            text: "peel the skin off a burst blister"
-          },
-          {
-            text: "pick at the edges of the remaining skin"
-          },
-          {
-            text: "wear the shoes or use the equipment that caused your blister until it heals"
-          }
-        ]
-      }) }}
-
-      {{ table({
-        card: {
-          heading: {
-            text: "Other conditions like impetigo",
-            size: "m"
-          },
-          variant: "feature"
-        },
-        caption: {
-          text: "Impetigo can look similar to other skin conditions",
-          size: "s"
-        },
-        firstCellIsHeader: true,
-        lastRowBorder: false,
-        head: [
-          {
-            text: "Skin symptoms"
-          },
-          {
-            text: "Possible cause"
+            text: "cold sores"
           }
         ],
-        rows: [
-          [
-            {
-              text: "Blisters on lips or around the mouth"
-            },
-            {
-              text: "cold sores"
-            }
-          ],
-          [
-            {
-              text: "Itchy, dry, cracked, sore"
-            },
-            {
-              text: "eczema"
-            }
-          ],
-          [
-            {
-              text: "Itchy blisters"
-            },
-            {
-              text: "shingles, chickenpox"
-            }
-          ]
-        ]
-      }) }}
-
-      {{ warningCallout({
-        heading: {
-          text: "School, nursery or work"
-        },
-        text: "Stay away from school, nursery or work until all the spots have crusted over. This is usually 5 days after the spots first appeared."
-      }) }}
-
-      {{ tabs({
-        items: [
+        [
           {
-            label: "Tab 1",
-            id: "tab-1",
-            panel: {
-              html: tab1Html
-            }
+            text: "Itchy, dry, cracked, sore"
           },
           {
-            label: "Tab 2",
-            id: "tab-2",
-            panel: {
-              html: tab2Html
-            }
+            text: "eczema"
+          }
+        ],
+        [
+          {
+            text: "Itchy blisters"
           },
           {
-            label: "Tab 3",
-            id: "tab-3",
-            panel: {
-              html: tab3Html
-            }
+            text: "shingles, chickenpox"
           }
         ]
-      }) }}
+      ]
+    }) }}
 
-      {% call insetText() %}
-        <p>If you drive you must tell the <a href="https://www.gov.uk/contact-the-dvla" title="External website">DVLA</a> about your vertigo. Visit the GOV.UK website for more information on <a href="https://www.gov.uk/dizziness-and-driving" title="External website">driving with vertigo</a></p>
-      {% endcall %}
+    {{ warningCallout({
+      heading: {
+        text: "School, nursery or work"
+      },
+      text: "Stay away from school, nursery or work until all the spots have crusted over. This is usually 5 days after the spots first appeared."
+    }) }}
 
-      {{ input({
-        label: {
-          text: "NHS number"
+    {{ tabs({
+      items: [
+        {
+          label: "Tab 1",
+          id: "tab-1",
+          panel: {
+            html: tab1Html
+          }
         },
-        hint: {
-          html: 'This is a 10 digit number (like <span class="nhsuk-u-nowrap">999 123 4567</span>) that you can find on an NHS letter, prescription or in the NHS App'
+        {
+          label: "Tab 2",
+          id: "tab-2",
+          panel: {
+            html: tab2Html
+          }
         },
-        errorMessage: {
-          text: "Enter your NHS number"
-        },
-        name: "nhs-number-error",
-        width: 10,
-        code: true,
-        inputmode: "numeric",
-        spellcheck: false
-      }) }}
+        {
+          label: "Tab 3",
+          id: "tab-3",
+          panel: {
+            html: tab3Html
+          }
+        }
+      ]
+    }) }}
 
-      {{ pagination({
-        previous: {
-          label: "Treatments",
+    {% call insetText() %}
+      <p>If you drive you must tell the <a href="https://www.gov.uk/contact-the-dvla" title="External website">DVLA</a> about your vertigo. Visit the GOV.UK website for more information on <a href="https://www.gov.uk/dizziness-and-driving" title="External website">driving with vertigo</a></p>
+    {% endcall %}
+
+    {{ input({
+      label: {
+        text: "NHS number"
+      },
+      hint: {
+        html: 'This is a 10 digit number (like <span class="nhsuk-u-nowrap">999 123 4567</span>) that you can find on an NHS letter, prescription or in the NHS App'
+      },
+      errorMessage: {
+        text: "Enter your NHS number"
+      },
+      name: "nhs-number-error",
+      width: 10,
+      code: true,
+      inputmode: "numeric",
+      spellcheck: false
+    }) }}
+
+    {{ pagination({
+      previous: {
+        label: "Treatments",
+        href: "#"
+      },
+      next: {
+        label: "Symptoms",
+        href: "#"
+      }
+    }) }}
+
+    {{ pagination({
+      previous: {
+        href: "#"
+      },
+      next: {
+        href: "#"
+      },
+      items: [
+        {
+          number: 1,
           href: "#"
         },
-        next: {
-          label: "Symptoms",
+        {
+          ellipsis: true
+        },
+        {
+          number: 8,
+          href: "#"
+        },
+        {
+          number: 9,
+          href: "#"
+        },
+        {
+          number: 10,
+          href: "#",
+          current: true
+        },
+        {
+          number: 11,
+          href: "#"
+        },
+        {
+          number: 12,
+          href: "#"
+        },
+        {
+          ellipsis: true
+        },
+        {
+          number: 42,
           href: "#"
         }
-      }) }}
-
-      {{ pagination({
-        previous: {
-          href: "#"
-        },
-        next: {
-          href: "#"
-        },
-        items: [
-          {
-            number: 1,
-            href: "#"
-          },
-          {
-            ellipsis: true
-          },
-          {
-            number: 8,
-            href: "#"
-          },
-          {
-            number: 9,
-            href: "#"
-          },
-          {
-            number: 10,
-            href: "#",
-            current: true
-          },
-          {
-            number: 11,
-            href: "#"
-          },
-          {
-            number: 12,
-            href: "#"
-          },
-          {
-            ellipsis: true
-          },
-          {
-            number: 42,
-            href: "#"
-          }
-        ]
-      }) }}
-    </div>
+      ]
+    }) }}
   </div>
 {% endblock %}
