@@ -38,14 +38,14 @@
     overflow: visible;
 
     @include nhsuk-responsive-margin(-5, ("left", "right"));
+  }
 
-    &:first-child {
-      margin-top: -$nhsuk-gutter-half;
-    }
+  .nhsuk-card__content .nhsuk-scroll:first-child {
+    margin-top: -$nhsuk-gutter-half;
+  }
 
-    &:last-child {
-      @include nhsuk-responsive-margin(-5, "bottom");
-    }
+  .nhsuk-card__content .nhsuk-scroll:last-child {
+    @include nhsuk-responsive-margin(-5, "bottom");
   }
 
   .nhsuk-scroll__content,
@@ -69,39 +69,39 @@
 
   .nhsuk-scroll__content {
     container: scroll-content / inline-size scroll-state;
+  }
 
-    &:focus-visible {
-      outline: $nhsuk-focus-width solid transparent;
-    }
+  .nhsuk-scroll__content:focus-visible {
+    outline: $nhsuk-focus-width solid transparent;
+  }
 
-    &:focus-visible::before,
-    &:focus-visible::after {
-      display: none;
-      width: auto;
-      height: auto;
-      // stylelint-disable-next-line declaration-no-important
-      opacity: 1 !important;
-      // stylelint-disable-next-line declaration-no-important
-      background: none !important;
-    }
+  .nhsuk-scroll__content:focus-visible::before,
+  .nhsuk-scroll__content:focus-visible::after {
+    display: none;
+    width: auto;
+    height: auto;
+    // stylelint-disable-next-line declaration-no-important
+    opacity: 1 !important;
+    // stylelint-disable-next-line declaration-no-important
+    background: none !important;
+  }
 
-    &:focus-visible::after {
-      content: "";
+  .nhsuk-scroll__content:focus-visible::after {
+    content: "";
 
-      display: block;
+    display: block;
 
-      position: absolute;
-      top: $nhsuk-focus-width * 2;
-      right: $nhsuk-focus-width * 2;
-      bottom: $nhsuk-focus-width * 2;
-      left: $nhsuk-focus-width * 2;
+    position: absolute;
+    top: $nhsuk-focus-width * 2;
+    right: $nhsuk-focus-width * 2;
+    bottom: $nhsuk-focus-width * 2;
+    left: $nhsuk-focus-width * 2;
 
-      @include nhsuk-focused-box;
+    @include nhsuk-focused-box;
 
-      @media #{nhsuk-from-breakpoint(desktop)} {
-        right: 0;
-        left: 0;
-      }
+    @media #{nhsuk-from-breakpoint(desktop)} {
+      right: 0;
+      left: 0;
     }
   }
 
@@ -170,7 +170,7 @@
     left: 0;
     background-image: linear-gradient(to right, $_shadow-colours...);
 
-    .nhsuk-card__content .nhsuk-scroll & {
+    .nhsuk-card__content & {
       background-image: linear-gradient(to right, $_shadow-colours-card...);
     }
 
@@ -196,7 +196,7 @@
     right: 0;
     background-image: linear-gradient(to left, $_shadow-colours...);
 
-    .nhsuk-card__content .nhsuk-scroll & {
+    .nhsuk-card__content & {
       background-image: linear-gradient(to left, $_shadow-colours-card...);
     }
 
@@ -222,11 +222,11 @@
     padding-left: 0;
 
     @include nhsuk-responsive-padding(5, "bottom");
+  }
 
-    &:focus-visible::after {
-      right: 0;
-      bottom: 0;
-      left: 0;
-    }
+  .nhsuk-card__content .nhsuk-scroll__content:focus-visible::after {
+    right: 0;
+    bottom: 0;
+    left: 0;
   }
 }
