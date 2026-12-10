@@ -283,6 +283,10 @@
       .nhsuk-table__body .nhsuk-table__row:last-child .nhsuk-table__header:not(:last-child),
       .nhsuk-table__body .nhsuk-table__row:last-child .nhsuk-table__cell:not(:last-child) {
         border-color: $nhsuk-border-colour;
+
+        @media screen and (forced-colors: active), (-ms-high-contrast: active) {
+          border-color: CanvasText;
+        }
       }
     }
   }
@@ -479,6 +483,10 @@
     .nhsuk-table__body .nhsuk-table__header,
     .nhsuk-table__body .nhsuk-table__cell {
       border-color: transparent;
+
+      @media screen and (forced-colors: active), (-ms-high-contrast: active) {
+        border-color: Canvas;
+      }
     }
   }
 
@@ -487,6 +495,10 @@
     .nhsuk-table__body .nhsuk-table__row:last-child .nhsuk-table__header,
     .nhsuk-table__body .nhsuk-table__row:last-child .nhsuk-table__cell {
       border-color: transparent;
+
+      @media screen and (forced-colors: active), (-ms-high-contrast: active) {
+        border-color: Canvas;
+      }
     }
   }
 
