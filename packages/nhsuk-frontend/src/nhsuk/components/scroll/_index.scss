@@ -161,6 +161,10 @@
 
     background-color: $nhsuk-scroll-shadow-colour;
 
+    @media screen and (forced-colors: active), (-ms-high-contrast: active) {
+      border-color: CanvasText;
+    }
+
     @include nhsuk-frontend-not-supported {
       display: block;
 
@@ -201,6 +205,11 @@
         transition-duration: 0.05s;
         opacity: 1;
       }
+    }
+
+    @media screen and (forced-colors: active), (-ms-high-contrast: active) {
+      border-right-width: $nhsuk-border-table-header-width;
+      border-right-style: dashed;
     }
 
     .nhsuk-scroll--scrollable-left & {
@@ -256,6 +265,11 @@
         transition-duration: 0.05s;
         opacity: 1;
       }
+    }
+
+    @media screen and (forced-colors: active), (-ms-high-contrast: active) {
+      border-left-width: $nhsuk-border-table-header-width;
+      border-left-style: dashed;
     }
 
     .nhsuk-scroll--scrollable-right & {
