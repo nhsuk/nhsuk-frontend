@@ -65,6 +65,10 @@
     .nhsuk-table__header,
     .nhsuk-table__cell {
       border-color: $nhsuk-reverse-border-colour;
+
+      @media screen and (forced-colors: active), (-ms-high-contrast: active) {
+        border-color: CanvasText;
+      }
     }
   }
 
