@@ -48,12 +48,12 @@
   }
 
   .nhsuk-table--striped {
-    .nhsuk-table__row:nth-child(odd) {
-      background-color: rgba($nhsuk-target-hover-colour, 0.5);
-    }
-
     .nhsuk-table__head .nhsuk-table__row {
       background-color: transparent;
+    }
+
+    .nhsuk-table__body .nhsuk-table__row:nth-child(odd) {
+      background-color: rgba($nhsuk-target-hover-colour, 0.5);
     }
   }
 
