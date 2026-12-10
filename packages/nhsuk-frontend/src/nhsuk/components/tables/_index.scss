@@ -66,11 +66,11 @@
     .nhsuk-table__cell {
       border-color: $nhsuk-reverse-border-colour;
     }
+  }
 
-    &.nhsuk-table--striped {
-      .nhsuk-table__body .nhsuk-table__row:nth-child(odd) {
-        background-color: rgba($nhsuk-reverse-target-hover-colour, 0.5);
-      }
+  .nhsuk-table--reverse.nhsuk-table--striped {
+    .nhsuk-table__body .nhsuk-table__row:nth-child(odd) {
+      background-color: rgba($nhsuk-reverse-target-hover-colour, 0.5);
     }
   }
 
@@ -264,21 +264,21 @@
         display: none; // [8]
       }
     }
+  }
 
-    &.nhsuk-table--striped {
-      @media #{nhsuk-until-breakpoint(desktop)} {
-        .nhsuk-table__body .nhsuk-table__row:nth-child(odd) {
-          background-color: transparent;
-        }
+  .nhsuk-table--responsive.nhsuk-table--striped {
+    @media #{nhsuk-until-breakpoint(desktop)} {
+      .nhsuk-table__body .nhsuk-table__row:nth-child(odd) {
+        background-color: transparent;
       }
     }
+  }
 
-    &.nhsuk-table--no-last-row-border {
-      @media #{nhsuk-until-breakpoint(desktop)} {
-        .nhsuk-table__body .nhsuk-table__row:last-child .nhsuk-table__header:not(:last-child),
-        .nhsuk-table__body .nhsuk-table__row:last-child .nhsuk-table__cell:not(:last-child) {
-          border-color: $nhsuk-border-colour;
-        }
+  .nhsuk-table--responsive.nhsuk-table--no-last-row-border {
+    @media #{nhsuk-until-breakpoint(desktop)} {
+      .nhsuk-table__body .nhsuk-table__row:last-child .nhsuk-table__header:not(:last-child),
+      .nhsuk-table__body .nhsuk-table__row:last-child .nhsuk-table__cell:not(:last-child) {
+        border-color: $nhsuk-border-colour;
       }
     }
   }
