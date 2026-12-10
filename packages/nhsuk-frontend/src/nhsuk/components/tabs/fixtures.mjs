@@ -273,6 +273,118 @@ const fixtures = {
       ]
     }
   },
+  "with responsive scrolling tables": {
+    context: {
+      idPrefix: "example",
+      items: [
+        {
+          label: {
+            text: "6-in-1"
+          },
+          panel: {
+            html: components.render(
+              "tables",
+              tableExamples["example vaccination coverage: 6-in-1 (responsive)"]
+            )
+          }
+        },
+        {
+          label: {
+            text: "MenB"
+          },
+          panel: {
+            html: components.render(
+              "tables",
+              tableExamples["example vaccination coverage: MenB (responsive)"]
+            )
+          }
+        },
+        {
+          label: {
+            text: "Pneumococcal"
+          },
+          panel: {
+            html: components.render(
+              "tables",
+              tableExamples[
+                "example vaccination coverage: Pneumococcal (responsive)"
+              ]
+            )
+          }
+        },
+        {
+          label: {
+            text: "Rotavirus"
+          },
+          panel: {
+            html: components.render(
+              "tables",
+              tableExamples[
+                "example vaccination coverage: Rotavirus (responsive)"
+              ]
+            )
+          }
+        }
+      ]
+    },
+    options: {
+      width: "full"
+    }
+  },
+  "with scrolling tables": {
+    context: {
+      idPrefix: "example",
+      items: [
+        {
+          label: {
+            text: "6-in-1"
+          },
+          panel: {
+            html: components.render(
+              "tables",
+              tableExamples["example vaccination coverage: 6-in-1"]
+            )
+          }
+        },
+        {
+          label: {
+            text: "MenB"
+          },
+          panel: {
+            html: components.render(
+              "tables",
+              tableExamples["example vaccination coverage: MenB"]
+            )
+          }
+        },
+        {
+          label: {
+            text: "Pneumococcal"
+          },
+          panel: {
+            html: components.render(
+              "tables",
+              tableExamples["example vaccination coverage: Pneumococcal"]
+            )
+          }
+        },
+        {
+          label: {
+            text: "Rotavirus"
+          },
+          panel: {
+            html: components.render(
+              "tables",
+              tableExamples["example vaccination coverage: Rotavirus"]
+            )
+          }
+        }
+      ]
+    },
+    options: {
+      width: "full"
+    }
+  },
   "with visually hidden text": {
     context: {
       idPrefix: "visually-hidden",

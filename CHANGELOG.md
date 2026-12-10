@@ -4,6 +4,14 @@
 
 Note: This release was created from the `support/10.x` branch.
 
+### :recycle: **Changes**
+
+#### Adjusted padding for tabs
+
+We've changed the tabs component to have the same padding as the card component. Spacing between tab links has been reduced.
+
+This change was introduced in [pull request #2245: Adjust spacing for scrolling tables in cards and tab panels](https://github.com/nhsuk/nhsuk-frontend/pull/2245).
+
 ### :wrench: **Fixes**
 
 In [pull request #2217: Fix responsive table headings and empty rows](https://github.com/nhsuk/nhsuk-frontend/pull/2217) we've fixed various table component issues:
@@ -16,6 +24,7 @@ In [pull request #2217: Fix responsive table headings and empty rows](https://gi
 We've made fixes to NHS.UK frontend in the following pull requests:
 
 - [#2216: Review global `hidden` attribute styling](https://github.com/nhsuk/nhsuk-frontend/pull/2216)
+- [#2245: Adjust spacing for scrolling tables in cards and tab panels](https://github.com/nhsuk/nhsuk-frontend/pull/2245)
 
 ## 10.7.2 - 9 November 2026
 

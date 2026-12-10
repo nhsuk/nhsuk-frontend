@@ -11,6 +11,15 @@ describe('Tabs', () => {
   /** @type {ElementHandle<HTMLElement>} */
   let $component
 
+  /** @type {ElementHandle<HTMLElement>[]} */
+  let $listItems
+
+  /** @type {ElementHandle<HTMLAnchorElement>[]} */
+  let $tabs
+
+  /** @type {ElementHandle<HTMLElement>[]} */
+  let $panels
+
   /**
    * @template {object} HandlerContext
    * @param {keyof typeof examples} example
@@ -21,6 +30,18 @@ describe('Tabs', () => {
 
     $component = /** @type {ElementHandle<HTMLElement>} */ (
       await page.$(`[data-module="${Tabs.moduleName}"]`)
+    )
+
+    $tabs = /** @type {ElementHandle<HTMLAnchorElement>[]} */ (
+      await $component.$$('.nhsuk-tabs__tab')
+    )
+
+    $listItems = /** @type {ElementHandle<HTMLElement>[]} */ (
+      await $component.$$('.nhsuk-tabs__list-item')
+    )
+
+    $panels = /** @type {ElementHandle<HTMLElement>[]} */ (
+      await $component.$$('.nhsuk-tabs__panel')
     )
   }
 
@@ -34,10 +55,8 @@ describe('Tabs', () => {
       await page.setJavaScriptEnabled(true)
     })
 
-    it('falls back to making all tab containers visible', async () => {
-      const $firstPanel = await $component.$('.nhsuk-tabs__panel')
-
-      expect(await isVisible($firstPanel)).toBe(true)
+    it('falls back to making all tab panels visible', async () => {
+      expect(await isVisible($panels[0])).toBe(true)
     })
   })
 
@@ -47,10 +66,8 @@ describe('Tabs', () => {
     })
 
     it('should indicate the open state of the first tab', async () => {
-      const $firstItem = await $component.$(
-        '.nhsuk-tabs__list-item:first-child'
-      )
-      const $firstTab = await $firstItem?.$('.nhsuk-tabs__tab')
+      const $firstTab = $tabs[0]
+      const $firstItem = $listItems[0]
 
       expect(await getAttribute($firstTab, 'aria-selected')).toBe('true')
       expect(await getAttribute($firstItem, 'class')).toContain(
@@ -59,7 +76,7 @@ describe('Tabs', () => {
     })
 
     it('should display the first tab panel', async () => {
-      const $firstPanel = await $component.$('.nhsuk-tabs__panel')
+      const $firstPanel = $panels[0]
 
       expect(await getAttribute($firstPanel, 'class')).not.toContain(
         'nhsuk-tabs__panel--hidden'
@@ -67,9 +84,8 @@ describe('Tabs', () => {
     })
 
     it('should hide all the tab panels except for the first one', async () => {
-      const $otherPanels = await $component.$$(
-        '.nhsuk-tabs__panel ~ .nhsuk-tabs__panel'
-      )
+      const $currentPanel = $panels[0]
+      const $otherPanels = $panels.filter(($panel) => $panel !== $currentPanel)
 
       expect($otherPanels).toHaveLength(3)
 
@@ -81,38 +97,30 @@ describe('Tabs', () => {
     })
   })
 
-  describe('when a tab is pressed', () => {
+  describe('when a tab is clicked', () => {
     beforeEach(async () => {
       await initExample('default')
     })
 
-    it('should indicate the open state of the pressed tab', async () => {
-      const $secondListItem = await $component.$(
-        '.nhsuk-tabs__list-item:nth-child(2)'
-      )
-
-      const $secondTab = await $secondListItem?.$('.nhsuk-tabs__tab')
+    it('should indicate the open state of the clicked tab', async () => {
+      const $secondTab = $tabs[1]
+      const $secondItem = $listItems[1]
 
       // Click the second tab
-      await $secondTab?.click()
+      await $secondTab.click()
 
       expect(await getAttribute($secondTab, 'aria-selected')).toBe('true')
-      expect(await getAttribute($secondListItem, 'class')).toContain(
+      expect(await getAttribute($secondItem, 'class')).toContain(
         'nhsuk-tabs__list-item--selected'
       )
     })
 
     it('should display the tab panel associated with the selected tab', async () => {
-      const $secondTab = await $component.$(
-        '.nhsuk-tabs__list-item:nth-child(2) .nhsuk-tabs__tab'
-      )
-
-      const $secondPanel = await $component.$(
-        '.nhsuk-tabs__panel:nth-of-type(2)'
-      )
+      const $secondTab = $tabs[1]
+      const $secondPanel = $panels[1]
 
       // Click the second tab
-      await $secondTab?.click()
+      await $secondTab.click()
 
       expect(await getAttribute($secondPanel, 'id')).toBe(
         await getAttribute($secondTab, 'aria-controls')
@@ -129,20 +137,16 @@ describe('Tabs', () => {
       })
 
       it('should display the tab panel associated with the selected tab', async () => {
-        const $secondTab = await $component.$(
-          '.nhsuk-tabs__list-item:nth-child(2) .nhsuk-tabs__tab'
-        )
+        const $secondTab = $tabs[1]
+        const $secondPanel = $panels[1]
 
         // Replace contents of second tab with a DOM element
-        $secondTab?.evaluate(($el) => {
+        await $secondTab.evaluate(($el) => {
           $el.innerHTML = '<span>Past week</span>'
         })
 
-        const secondPanelId = await getAttribute($secondTab, 'aria-controls')
-        const $secondPanel = await $component.$(`#${secondPanelId}`)
-
         // Click the DOM element inside the second tab
-        await $secondTab?.$('span').then(($el) => $el?.click())
+        await $secondTab.$('span').then(($el) => $el?.click())
 
         expect(await getAttribute($secondPanel, 'id')).toBe('example-2')
         expect(await getAttribute($secondPanel, 'class')).not.toContain(
@@ -158,42 +162,27 @@ describe('Tabs', () => {
     })
 
     it('should indicate the open state of the next tab', async () => {
-      const $firstListItem = await $component.$(
-        '.nhsuk-tabs__list-item:first-child'
-      )
-
-      const $secondListItem = await $component.$(
-        '.nhsuk-tabs__list-item:nth-child(2)'
-      )
-
-      const $firstTab = await $firstListItem?.$('.nhsuk-tabs__tab')
-      const $secondTab = await $secondListItem?.$('.nhsuk-tabs__tab')
+      const $firstTab = $tabs[0]
+      const $secondTab = $tabs[1]
+      const $secondItem = $listItems[1]
 
       // Press right arrow when focused on the first tab
-      await $firstTab?.focus()
+      await $firstTab.focus()
       await page.keyboard.press('ArrowRight')
 
       expect(await getAttribute($secondTab, 'aria-selected')).toBe('true')
-      expect(await getAttribute($secondListItem, 'class')).toContain(
+      expect(await getAttribute($secondItem, 'class')).toContain(
         'nhsuk-tabs__list-item--selected'
       )
     })
 
     it('should display the tab panel associated with the selected tab', async () => {
-      const $firstTab = await $component.$(
-        '.nhsuk-tabs__list-item:first-child .nhsuk-tabs__tab'
-      )
-
-      const $secondTab = await $component.$(
-        '.nhsuk-tabs__list-item:nth-child(2) .nhsuk-tabs__tab'
-      )
-
-      const secondPanelId = await getAttribute($secondTab, 'aria-controls')
-      const $secondPanel = await $component.$(`#${secondPanelId}`)
+      const $firstTab = $tabs[0]
+      const $secondPanel = $panels[1]
 
       // Press right arrow
-      await $firstTab?.focus()
-      await page.keyboard.down('ArrowRight')
+      await $firstTab.focus()
+      await page.keyboard.press('ArrowRight')
 
       expect(await getAttribute($secondPanel, 'id')).toBe('example-2')
       expect(await getAttribute($secondPanel, 'class')).not.toContain(
@@ -210,15 +199,9 @@ describe('Tabs', () => {
         window.location.hash = '#example-2'
       })
 
-      const $currentTab = await $component.$(
-        '.nhsuk-tabs__tab[href="#example-2"]'
-      )
-      const $currentItem = await $component.$(
-        '.nhsuk-tabs__list-item:has(.nhsuk-tabs__tab[href="#example-2"])'
-      )
-
-      const currentPanelId = await getAttribute($currentTab, 'aria-controls')
-      const $currentPanel = await $component.$(`#${currentPanelId}`)
+      const $currentTab = $tabs[1]
+      const $currentItem = $listItems[1]
+      const $currentPanel = $panels[1]
 
       expect(await getAttribute($currentTab, 'aria-selected')).toBe('true')
       expect(await getAttribute($currentItem, 'class')).toContain(
@@ -231,7 +214,80 @@ describe('Tabs', () => {
       )
     })
 
-    it('should only update based on hashes that are tabs', async () => {
+    it('should change the tab panel when another tab is clicked', async () => {
+      await initExample('default', {
+        beforeInitialisation() {
+          window.location.hash = '#example-2'
+        }
+      })
+
+      // Click the first tab
+      await $tabs[0].click()
+
+      expect(await getAttribute($tabs[0], 'aria-selected')).toBe('true')
+      expect(await getAttribute($panels[0], 'class')).not.toContain(
+        'nhsuk-tabs__panel--hidden'
+      )
+    })
+
+    it('should change the tab panel when the URL hash changes', async () => {
+      await initExample('default', {
+        beforeInitialisation() {
+          window.location.hash = '#example-2'
+        }
+      })
+
+      await page.evaluate(() => {
+        window.location.hash = '#example-3'
+      })
+
+      expect(await getAttribute($tabs[2], 'aria-selected')).toBe('true')
+      expect(await getAttribute($panels[2], 'class')).not.toContain(
+        'nhsuk-tabs__panel--hidden'
+      )
+    })
+
+    it('should change the tab panel when the URL hash changes (after click on another tab)', async () => {
+      await initExample('default', {
+        beforeInitialisation() {
+          window.location.hash = '#example-2'
+        }
+      })
+
+      // Click the first tab
+      await $tabs[0].click()
+
+      await page.evaluate(() => {
+        window.location.hash = '#example-3'
+      })
+
+      expect(await getAttribute($tabs[2], 'aria-selected')).toBe('true')
+      expect(await getAttribute($panels[2], 'class')).not.toContain(
+        'nhsuk-tabs__panel--hidden'
+      )
+    })
+
+    it('should change the tab panel when the URL hash changes (after click on same tab)', async () => {
+      await initExample('default', {
+        beforeInitialisation() {
+          window.location.hash = '#example-2'
+        }
+      })
+
+      // Click the second tab
+      await $tabs[1].click()
+
+      await page.evaluate(() => {
+        window.location.hash = '#example-3'
+      })
+
+      expect(await getAttribute($tabs[2], 'aria-selected')).toBe('true')
+      expect(await getAttribute($panels[2], 'class')).not.toContain(
+        'nhsuk-tabs__panel--hidden'
+      )
+    })
+
+    it('should only change the tab panel based on hashes that are tabs', async () => {
       await initExample('with anchor in panel')
 
       await page.click('[href="#anchor"]')
@@ -241,11 +297,16 @@ describe('Tabs', () => {
       )
 
       expect(activeElementId).toBe('anchor')
+
+      expect(await getAttribute($tabs[0], 'aria-selected')).toBe('true')
+      expect(await getAttribute($panels[0], 'class')).not.toContain(
+        'nhsuk-tabs__panel--hidden'
+      )
     })
   })
 
   describe('when rendered on a small device', () => {
-    it('falls back to making the all tab containers visible', async () => {
+    it('falls back to making the all tab panels visible', async () => {
       await page.setViewport({
         width: 320,
         height: 480
@@ -253,9 +314,7 @@ describe('Tabs', () => {
 
       await initExample('default')
 
-      const $firstPanel = await $component.$('.nhsuk-tabs__panel')
-
-      expect(await isVisible($firstPanel)).toBe(true)
+      expect(await isVisible($panels[0])).toBe(true)
     })
   })
 
