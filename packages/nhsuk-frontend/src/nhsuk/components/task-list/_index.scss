@@ -11,10 +11,11 @@
 ////
 
 $nhsuk-task-list-hover-colour: $nhsuk-target-hover-colour;
-$nhsuk-task-list-hover-border-colour: nhsuk-colour("grey-3");
+$nhsuk-task-list-border-hover-colour: nhsuk-colour("grey-3");
 
 // @deprecated To be removed in v11.0
 $nhsuk-task-list-hover-color: $nhsuk-task-list-hover-colour;
+$nhsuk-task-list-hover-border-colour: $nhsuk-task-list-border-hover-colour;
 
 @include nhsuk-exports("nhsuk/components/task-list") {
   .nhsuk-task-list {
