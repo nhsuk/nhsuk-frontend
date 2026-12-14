@@ -4,6 +4,7 @@
 @use "../settings/globals" as *;
 @use "../settings/warnings" as *;
 @use "mixins" as *;
+@use "px-to-value" as *;
 @use "sass-mq" as *;
 
 ////
@@ -16,16 +17,17 @@
 /// Grid width percentage
 ///
 /// @param {String | Number} $key - Name of grid width or length (e.g. two-thirds, 50%, 200px)
+/// @param {Number} $adjustment [null] - Offset to adjust breakpoint value by
 /// @return {Number} Grid width
 /// @throw if `$key` is not a valid grid width
 
-@function nhsuk-grid-width($key) {
+@function nhsuk-grid-width($key, $adjustment: null) {
   @if meta.type-of($key) == "string" and map.has-key($nhsuk-grid-widths, $key) {
-    @return map.get($nhsuk-grid-widths, $key);
+    @return nhsuk-value(map.get($nhsuk-grid-widths, $key), "%", $adjustment);
   }
 
   @if meta.type-of($key) == "number" {
-    @return nhsuk-value($key);
+    @return nhsuk-value($key, null, $adjustment);
   }
 
   @error "Unknown grid width `#{$key}`";
@@ -49,10 +51,12 @@
 ///
 /// @param {String} $width [full] - Name of grid width (e.g. two-thirds)
 /// @param {String} $float [left] - Float direction
+/// @param {Number} $adjustment [null] - Offset to adjust breakpoint value by
 
-@mixin nhsuk-grid-column-width($width: full, $float: left) {
-  width: nhsuk-grid-width($width);
+@mixin nhsuk-grid-column-width($width: full, $float: left, $adjustment: null) {
+  width: nhsuk-grid-width($width, $adjustment);
   float: $float;
+  @content;
 }
 
 /// Generate grid column styles
@@ -69,6 +73,7 @@
 /// @param {String} $float [left] - left | right
 /// @param {String} $from [desktop] - mobile | tablet | desktop | any custom breakpoint
 /// @param {String} $at [null] - Deprecated
+/// @param {Number} $adjustment [null] - Offset to adjust breakpoint value by
 ///
 /// @example scss - Default
 ///   .nhsuk-grid-column-two-thirds {
@@ -87,7 +92,7 @@
 ///
 /// @link https://github.com/alphagov/govuk-frontend Original code taken from GDS (Government Digital Service)
 
-@mixin nhsuk-grid-column($width: full, $float: left, $from: desktop, $at: null) {
+@mixin nhsuk-grid-column($width: full, $float: left, $from: desktop, $at: null, $adjustment: null) {
   @if $at {
     @include nhsuk-warning(
       "nhsuk-grid-column-at",
@@ -101,10 +106,15 @@
     @include nhsuk-grid-column-common;
 
     @media #{nhsuk-from-breakpoint($from)} {
-      @include nhsuk-grid-column-width($width, $float);
+      @include nhsuk-grid-column-width($width, $float, $adjustment) {
+        @content;
+      }
     }
   } @else {
     @include nhsuk-grid-column-common($width: false);
-    @include nhsuk-grid-column-width($width, $float);
+
+    @include nhsuk-grid-column-width($width, $float, $adjustment) {
+      @content;
+    }
   }
 }
