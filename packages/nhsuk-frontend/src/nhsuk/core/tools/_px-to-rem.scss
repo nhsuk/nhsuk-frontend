@@ -1,6 +1,7 @@
 @use "sass:math";
 
 @use "../settings/globals" as *;
+@use "../settings/warnings" as *;
 
 ////
 /// @group tools
@@ -15,10 +16,10 @@
 /// @return {Number} Length in rems
 ///
 /// @example scss
-///   nhsuk-px-to-rem(20px);
+///   nhsuk-rem(20px);
 ///
 
-@function nhsuk-px-to-rem($value) {
+@function nhsuk-rem($value) {
   @if math.is-unitless($value) {
     $value: $value * 1px;
   }
@@ -28,4 +29,17 @@
   }
 
   @return math.div($value, $nhsuk-root-font-size) * 1rem;
+}
+
+/// Convert pixels to rem (deprecated)
+///
+/// @alias nhsuk-rem
+/// @deprecated To be removed in v11.0, replaced by nhsuk-rem
+
+@function nhsuk-px-to-rem($args...) {
+  @if nhsuk-should-warn("nhsuk-px-to-rem") {
+    @warn nhsuk-warning-text("nhsuk-px-to-rem", "nhsuk-px-to-rem is deprecated. Use nhsuk-rem instead.");
+  }
+
+  @return nhsuk-rem($args...);
 }
