@@ -50,7 +50,7 @@
   }
 
   .nhsuk-code__container {
-    min-height: nhsuk-px-to-rem(64px);
+    min-height: nhsuk-rem(64px);
     margin: 0;
     border: 1px solid $nhsuk-border-colour;
     background-color: $nhsuk-card-background-colour;
@@ -121,7 +121,7 @@
     right: nhsuk-spacing(3);
 
     width: auto;
-    min-width: nhsuk-px-to-rem(125px);
+    min-width: nhsuk-rem(125px);
     margin-bottom: $nhsuk-button-shadow-size;
 
     &:active,

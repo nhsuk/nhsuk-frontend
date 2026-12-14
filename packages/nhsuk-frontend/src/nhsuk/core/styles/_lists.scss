@@ -43,7 +43,7 @@
 }
 
 %nhsuk-list--bullet {
-  padding-left: nhsuk-px-to-rem(20px); // [1]
+  padding-left: nhsuk-rem(20px); // [1]
   list-style-type: disc;
 }
 
@@ -52,7 +52,7 @@
 }
 
 %nhsuk-list--number {
-  padding-left: nhsuk-px-to-rem(20px); // [1]
+  padding-left: nhsuk-rem(20px); // [1]
   list-style-type: decimal;
 }
 
@@ -110,9 +110,9 @@ ol {
 
   .nhsuk-icon {
     position: absolute;
-    left: nhsuk-px-to-rem(-4px); // [3]
-    width: nhsuk-px-to-rem($nhsuk-icon-size-large);
-    height: nhsuk-px-to-rem($nhsuk-icon-size-large);
-    margin-top: nhsuk-px-to-rem(-4px); // [3]
+    left: nhsuk-rem(-4px); // [3]
+    width: nhsuk-rem($nhsuk-icon-size-large);
+    height: nhsuk-rem($nhsuk-icon-size-large);
+    margin-top: nhsuk-rem(-4px); // [3]
   }
 }

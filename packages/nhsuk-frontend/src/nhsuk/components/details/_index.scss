@@ -328,10 +328,10 @@
         }
 
         .nhsuk-details__summary-text::before {
-          top: calc(50% - nhsuk-px-to-rem(math.div($nhsuk-expander-icon-size, 2)));
+          top: calc(50% - nhsuk-rem(math.div($nhsuk-expander-icon-size, 2)));
 
-          width: nhsuk-px-to-rem($nhsuk-expander-icon-size);
-          height: nhsuk-px-to-rem($nhsuk-expander-icon-size);
+          width: nhsuk-rem($nhsuk-expander-icon-size);
+          height: nhsuk-rem($nhsuk-expander-icon-size);
 
           clip-path: shape(
             from 50% 3.7%,

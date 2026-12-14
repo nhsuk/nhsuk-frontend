@@ -12,7 +12,7 @@
 
   // CSS custom property for each breakpoint
   @each $name, $value in $nhsuk-breakpoints {
-    --nhsuk-breakpoint-#{$name}: #{nhsuk-px-to-rem($value)};
+    --nhsuk-breakpoint-#{$name}: #{nhsuk-rem($value)};
   }
 
   $nhsuk-colours-properties: ();

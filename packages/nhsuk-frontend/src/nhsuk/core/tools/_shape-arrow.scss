@@ -49,7 +49,7 @@
   border-style: solid;
   border-color: transparent; // 1
 
-  $base: nhsuk-px-to-rem($base);
+  $base: nhsuk-rem($base);
   $perpendicular: math.div($base, 2);
 
   @if not $height {

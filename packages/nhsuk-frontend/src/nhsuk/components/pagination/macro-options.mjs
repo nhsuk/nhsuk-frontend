@@ -22,7 +22,7 @@ const options = {
         type: 'string',
         required: false,
         description:
-          'The pagination item text – usually a page number.  Required unless the item is an ellipsis.',
+          'The pagination item text – usually a page number. Required unless the item is an ellipsis.',
         released: '10.1.0'
       },
       visuallyHiddenText: {
