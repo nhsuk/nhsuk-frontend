@@ -35,7 +35,7 @@
     overflow: visible;
 
     border: $nhsuk-border-width-form-element solid transparent;
-    border-radius: nhsuk-px-to-rem($nhsuk-button-border-radius);
+    border-radius: nhsuk-rem($nhsuk-button-border-radius);
 
     text-align: center;
     vertical-align: top;
@@ -112,7 +112,7 @@
       bottom: -$nhsuk-border-width-form-element;
       left: -$nhsuk-border-width-form-element;
 
-      border-radius: nhsuk-px-to-rem($nhsuk-button-border-radius);
+      border-radius: nhsuk-rem($nhsuk-button-border-radius);
     }
 
     // Use a pseudo element to expand the click target area to include the
@@ -262,19 +262,19 @@
 
     // Offset icon to the left when at the end, towards text
     &:not(:only-child):last-child {
-      margin-right: nhsuk-px-to-rem(-6px);
-      margin-left: nhsuk-px-to-rem(-$nhsuk-icon-size + 6px);
+      margin-right: nhsuk-rem(-6px);
+      margin-left: nhsuk-rem(-$nhsuk-icon-size + 6px);
     }
 
     // Offset icon to the right when at the start, towards text
     &:not(:only-child):first-child {
-      margin-right: nhsuk-px-to-rem(-$nhsuk-icon-size + 6px);
-      margin-left: nhsuk-px-to-rem(-6px);
+      margin-right: nhsuk-rem(-$nhsuk-icon-size + 6px);
+      margin-left: nhsuk-rem(-6px);
     }
 
     &:only-child {
-      margin-right: nhsuk-px-to-rem(-6px);
-      margin-left: nhsuk-px-to-rem(-6px);
+      margin-right: nhsuk-rem(-6px);
+      margin-left: nhsuk-rem(-6px);
     }
 
     @media #{nhsuk-from-breakpoint(tablet)} {
@@ -283,13 +283,13 @@
       left: $nhsuk-button-padding-left-right;
 
       // Offset icon vertically (from top: 50%) into the centre
-      margin-top: nhsuk-px-to-rem(math.div($nhsuk-icon-size, -2));
+      margin-top: nhsuk-rem(math.div($nhsuk-icon-size, -2));
 
       // Offset icon to the left when at the end, towards text
       &:not(:only-child):last-child {
         right: $nhsuk-button-padding-left-right;
         left: auto;
-        margin-right: nhsuk-px-to-rem(-6px);
+        margin-right: nhsuk-rem(-6px);
         margin-left: 0;
       }
 
@@ -297,13 +297,13 @@
       &:not(:only-child):first-child {
         left: $nhsuk-button-padding-left-right;
         margin-right: 0;
-        margin-left: nhsuk-px-to-rem(-6px);
+        margin-left: nhsuk-rem(-6px);
       }
 
       &:only-child {
         left: 50%;
         margin-right: 0;
-        margin-left: nhsuk-px-to-rem(math.div($nhsuk-icon-size, -2));
+        margin-left: nhsuk-rem(math.div($nhsuk-icon-size, -2));
       }
     }
   }
@@ -311,26 +311,26 @@
   // Increase icon size (tablet), excluding small buttons
   .nhsuk-button:not(.nhsuk-button--small) .nhsuk-icon {
     @media #{nhsuk-from-breakpoint(tablet)} {
-      width: nhsuk-px-to-rem($nhsuk-icon-size-large);
-      height: nhsuk-px-to-rem($nhsuk-icon-size-large);
+      width: nhsuk-rem($nhsuk-icon-size-large);
+      height: nhsuk-rem($nhsuk-icon-size-large);
 
       // Offset icon vertically (from top: 50%) into the centre
-      margin-top: nhsuk-px-to-rem(math.div($nhsuk-icon-size-large, -2));
+      margin-top: nhsuk-rem(math.div($nhsuk-icon-size-large, -2));
 
       // Offset icon to the left when at the end, towards text
       &:not(:only-child):last-child {
-        margin-left: nhsuk-px-to-rem(-$nhsuk-icon-size-large + 6px);
+        margin-left: nhsuk-rem(-$nhsuk-icon-size-large + 6px);
       }
 
       // Offset icon to the right when at the start, towards text
       &:not(:only-child):first-child {
-        margin-right: nhsuk-px-to-rem(-$nhsuk-icon-size-large + 6px);
+        margin-right: nhsuk-rem(-$nhsuk-icon-size-large + 6px);
       }
 
       &:only-child {
         left: 50%;
         margin-right: 0;
-        margin-left: nhsuk-px-to-rem(math.div($nhsuk-icon-size-large, -2));
+        margin-left: nhsuk-rem(math.div($nhsuk-icon-size-large, -2));
       }
     }
   }
@@ -338,12 +338,12 @@
   // Increase icon size (tablet), search only
   .nhsuk-button:not(.nhsuk-button--small) .nhsuk-icon--search:only-child {
     @media #{nhsuk-from-breakpoint(tablet)} {
-      width: nhsuk-px-to-rem($nhsuk-button-search-icon-size-large);
-      height: nhsuk-px-to-rem($nhsuk-button-search-icon-size-large);
+      width: nhsuk-rem($nhsuk-button-search-icon-size-large);
+      height: nhsuk-rem($nhsuk-button-search-icon-size-large);
 
       // Offset icon vertically (from top: 50%) into the centre
-      margin-top: nhsuk-px-to-rem(math.div($nhsuk-button-search-icon-size-large, -2));
-      margin-left: nhsuk-px-to-rem(math.div($nhsuk-button-search-icon-size-large, -2));
+      margin-top: nhsuk-rem(math.div($nhsuk-button-search-icon-size-large, -2));
+      margin-left: nhsuk-rem(math.div($nhsuk-button-search-icon-size-large, -2));
     }
   }
 
@@ -351,8 +351,8 @@
   // overriding the core icon size increase back to default size again
   .nhsuk-button.nhsuk-button--small .nhsuk-icon {
     @media #{nhsuk-from-breakpoint(tablet)} {
-      width: nhsuk-px-to-rem($nhsuk-icon-size);
-      height: nhsuk-px-to-rem($nhsuk-icon-size);
+      width: nhsuk-rem($nhsuk-icon-size);
+      height: nhsuk-rem($nhsuk-icon-size);
 
       &:not(:only-child):last-child {
         right: $nhsuk-button-padding-left-right-small;
@@ -367,16 +367,16 @@
   // Increase icon size, search only
   .nhsuk-button .nhsuk-icon--search:only-child {
     @media #{nhsuk-from-breakpoint(mobile)} {
-      width: nhsuk-px-to-rem($nhsuk-button-search-icon-size);
-      height: nhsuk-px-to-rem($nhsuk-button-search-icon-size);
+      width: nhsuk-rem($nhsuk-button-search-icon-size);
+      height: nhsuk-rem($nhsuk-button-search-icon-size);
     }
   }
 
   .nhsuk-button.nhsuk-button--small .nhsuk-icon--search:only-child {
     @media #{nhsuk-from-breakpoint(tablet)} {
       // Offset icon vertically (from top: 50%) into the centre
-      margin-top: nhsuk-px-to-rem(math.div($nhsuk-button-search-icon-size, -2));
-      margin-left: nhsuk-px-to-rem(math.div($nhsuk-button-search-icon-size, -2));
+      margin-top: nhsuk-rem(math.div($nhsuk-button-search-icon-size, -2));
+      margin-left: nhsuk-rem(math.div($nhsuk-button-search-icon-size, -2));
     }
   }
 
@@ -384,13 +384,13 @@
     display: block;
 
     // Preserve space for icon (small) at the end
-    padding-right: nhsuk-px-to-rem($nhsuk-icon-size);
+    padding-right: nhsuk-rem($nhsuk-icon-size);
     padding-left: 0;
 
     // Preserve space for icon (small) at the start
     .nhsuk-icon + & {
       padding-right: 0;
-      padding-left: nhsuk-px-to-rem($nhsuk-icon-size);
+      padding-left: nhsuk-rem($nhsuk-icon-size);
     }
 
     // Move padding to content to better fit icon
@@ -407,13 +407,13 @@
     @media #{nhsuk-from-breakpoint(tablet)} {
       // Preserve space for icon (large) at the end
       .nhsuk-button:not(.nhsuk-button--small) & {
-        padding-right: nhsuk-px-to-rem($nhsuk-icon-size-large);
+        padding-right: nhsuk-rem($nhsuk-icon-size-large);
       }
 
       // Preserve space for icon (large) at the start
       .nhsuk-button:not(.nhsuk-button--small) .nhsuk-icon + & {
         padding-right: 0;
-        padding-left: nhsuk-px-to-rem($nhsuk-icon-size-large);
+        padding-left: nhsuk-rem($nhsuk-icon-size-large);
       }
     }
   }

@@ -313,13 +313,13 @@
 
     flex-shrink: 0;
 
-    width: nhsuk-px-to-rem($nhsuk-icon-size);
-    height: nhsuk-px-to-rem($nhsuk-icon-size);
-    margin-bottom: nhsuk-px-to-rem(2px);
-    margin-left: nhsuk-px-to-rem(6px);
+    width: nhsuk-rem($nhsuk-icon-size);
+    height: nhsuk-rem($nhsuk-icon-size);
+    margin-bottom: nhsuk-rem(2px);
+    margin-left: nhsuk-rem(6px);
 
     background: nhsuk-image-url("nhsuk-icon-arrow-up-down.svg") no-repeat;
-    background-size: nhsuk-px-to-rem($nhsuk-icon-size) nhsuk-px-to-rem($nhsuk-icon-size);
+    background-size: nhsuk-rem($nhsuk-icon-size) nhsuk-rem($nhsuk-icon-size);
 
     // Where possible use the cross as a mask instead. This lets us use
     // currentcolor, increasing the contrast of the image and matching the
@@ -331,7 +331,7 @@
       // stylelint-disable-next-line declaration-no-important
       background-image: none !important;
       mask-image: nhsuk-image-url("nhsuk-icon-arrow-up-down.svg");
-      mask-size: nhsuk-px-to-rem($nhsuk-icon-size) nhsuk-px-to-rem($nhsuk-icon-size);
+      mask-size: nhsuk-rem($nhsuk-icon-size) nhsuk-rem($nhsuk-icon-size);
 
       // currentcolor doesn't seem to be computed correctly in forced colors
       // mode so force the background color to match the system link color
@@ -342,13 +342,13 @@
     }
 
     @media #{nhsuk-until-breakpoint(tablet)} {
-      width: nhsuk-px-to-rem($nhsuk-icon-size-small);
-      height: nhsuk-px-to-rem($nhsuk-icon-size-small);
-      margin-left: nhsuk-px-to-rem(5px);
-      background-size: nhsuk-px-to-rem($nhsuk-icon-size-small) nhsuk-px-to-rem($nhsuk-icon-size-small);
+      width: nhsuk-rem($nhsuk-icon-size-small);
+      height: nhsuk-rem($nhsuk-icon-size-small);
+      margin-left: nhsuk-rem(5px);
+      background-size: nhsuk-rem($nhsuk-icon-size-small) nhsuk-rem($nhsuk-icon-size-small);
 
       @supports (mask-position: initial) {
-        mask-size: nhsuk-px-to-rem($nhsuk-icon-size-small) nhsuk-px-to-rem($nhsuk-icon-size-small);
+        mask-size: nhsuk-rem($nhsuk-icon-size-small) nhsuk-rem($nhsuk-icon-size-small);
       }
     }
   }
@@ -429,10 +429,10 @@
   }
 
   .nhsuk-table__header[data-sort]:not(:last-child) .nhsuk-link {
-    margin-right: nhsuk-px-to-rem(-6px);
+    margin-right: nhsuk-rem(-6px);
 
     @media #{nhsuk-until-breakpoint(tablet)} {
-      margin-right: nhsuk-px-to-rem(-5px);
+      margin-right: nhsuk-rem(-5px);
     }
   }
 

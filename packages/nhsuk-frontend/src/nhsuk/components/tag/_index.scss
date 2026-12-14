@@ -11,8 +11,8 @@
 ////
 
 @include nhsuk-exports("nhsuk/components/tag") {
-  $nhsuk-tag-max-width: nhsuk-px-to-rem(math.div(map.get($nhsuk-breakpoints, "mobile") or 320px, 2));
-  $nhsuk-tag-max-width-tablet: nhsuk-px-to-rem(map.get($nhsuk-breakpoints, "mobile") or 320px);
+  $nhsuk-tag-max-width: nhsuk-rem(math.div(map.get($nhsuk-breakpoints, "mobile") or 320px, 2));
+  $nhsuk-tag-max-width-tablet: nhsuk-rem(map.get($nhsuk-breakpoints, "mobile") or 320px);
 
   .nhsuk-tag {
     display: inline-block;

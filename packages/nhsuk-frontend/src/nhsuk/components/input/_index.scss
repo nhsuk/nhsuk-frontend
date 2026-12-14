@@ -100,8 +100,8 @@
   .nhsuk-input[type="search"]::-webkit-search-cancel-button {
     align-self: center;
 
-    width: nhsuk-px-to-rem($nhsuk-icon-size);
-    height: nhsuk-px-to-rem($nhsuk-icon-size);
+    width: nhsuk-rem($nhsuk-icon-size);
+    height: nhsuk-rem($nhsuk-icon-size);
     margin: 0;
 
     pointer-events: auto;
@@ -109,7 +109,7 @@
     opacity: 1;
 
     background: nhsuk-image-url("nhsuk-icon-cross.svg") no-repeat;
-    background-size: nhsuk-px-to-rem($nhsuk-icon-size) nhsuk-px-to-rem($nhsuk-icon-size);
+    background-size: nhsuk-rem($nhsuk-icon-size) nhsuk-rem($nhsuk-icon-size);
 
     cursor: pointer;
 
@@ -123,7 +123,7 @@
     @supports (mask-position: initial) {
       background: currentcolor;
       mask: nhsuk-image-url("nhsuk-icon-cross.svg") no-repeat;
-      mask-size: nhsuk-px-to-rem($nhsuk-icon-size) nhsuk-px-to-rem($nhsuk-icon-size);
+      mask-size: nhsuk-rem($nhsuk-icon-size) nhsuk-rem($nhsuk-icon-size);
 
       // currentcolor doesn't seem to be computed correctly in forced colors
       // mode so force the background color to match the system link color
@@ -162,12 +162,12 @@
   }
 
   .nhsuk-input--large[type="search"]::-webkit-search-cancel-button {
-    width: nhsuk-px-to-rem($nhsuk-icon-size-large);
-    height: nhsuk-px-to-rem($nhsuk-icon-size-large);
-    background-size: nhsuk-px-to-rem($nhsuk-icon-size-large) nhsuk-px-to-rem($nhsuk-icon-size-large);
+    width: nhsuk-rem($nhsuk-icon-size-large);
+    height: nhsuk-rem($nhsuk-icon-size-large);
+    background-size: nhsuk-rem($nhsuk-icon-size-large) nhsuk-rem($nhsuk-icon-size-large);
 
     @supports (mask-position: initial) {
-      mask-size: nhsuk-px-to-rem($nhsuk-icon-size-large) nhsuk-px-to-rem($nhsuk-icon-size-large);
+      mask-size: nhsuk-rem($nhsuk-icon-size-large) nhsuk-rem($nhsuk-icon-size-large);
     }
   }
 

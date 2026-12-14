@@ -240,7 +240,7 @@
 
   @each $breakpoint, $breakpoint-map in $font-map {
     $font-size: map.get($breakpoint-map, "font-size");
-    $font-size-rem: nhsuk-px-to-rem($font-size);
+    $font-size-rem: nhsuk-rem($font-size);
 
     // $calculated-line-height is a separate variable from $line-height,
     // as otherwise the value would get redefined with each loop and
