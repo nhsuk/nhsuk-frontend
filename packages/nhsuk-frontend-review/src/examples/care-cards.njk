@@ -28,6 +28,59 @@
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-two-thirds">
 
+      <h2 class="nhsuk-heading-l nhsuk-u-margin-bottom-6">With <code class="nhsuk-code--inline">aria-hidden</code> and <code class="nhsuk-code--inline">visually-hidden</code></h2>
+
+      {% call card({
+        heading: {
+          html: '<h3 class="nhsuk-card__heading"><span aria-hidden="true">See a GP if:</span> <span class="nhsuk-u-visually-hidden">Non-urgent advice: See a GP if:</span></h3>',
+          level: 3
+        },
+        variant: "non-urgent"
+      }) %}
+        <ul>
+          <li>you're not sure it's chickenpox</li>
+          <li>you're breastfeeding and have chickenpox symptoms</li>
+        </ul>
+        <p>Contact the GP surgery before you go in and tell the receptionist you think it might be chickenpox.</p>
+      {% endcall %}
+
+      {% call card({
+        heading: {
+          html: '<h3 class="nhsuk-card__heading"><span aria-hidden="true">Ask for an urgent GP appointment or get help from NHS 111 if you have:</span> <span class="nhsuk-u-visually-hidden">Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if you have:</span></h3>',
+          level: 3
+        },
+        variant: "urgent"
+      }) %}
+        <ul>
+          <li>pain in your eyes</li>
+          <li>changes to your vision, such as vision loss or blurred vision</li>
+          <li>very red eyes</li>
+        </ul>
+        <p>These can be signs of a more serious eye problem.</p>
+        <p>You can call 111 or <a href="#">get help from 111 online</a>.</p>
+      {% endcall %}
+
+      {% call card({
+        heading: {
+          text: "",
+          html: '<h3 class="nhsuk-card__heading"><span aria-hidden="true">Call 999 or go to A&E now if:</span> <span class="nhsuk-u-visually-hidden">Immediate action required: Call 999 or go to A&E now if:</span></h3>',
+          level: 3
+        },
+        variant: "emergency"
+      }) %}
+        <ul>
+          <li>you get sudden chest pain</li>
+          <li>you have severe difficulty breathing – you're gasping, choking or not able to get words out</li>
+          <li>you start coughing up blood</li>
+        </ul>
+
+        {{ actionLink({
+          text: "Find your nearest A&E",
+          href: "#",
+          variant: "reverse"
+        }) }}
+      {% endcall %}
+
       <h2 class="nhsuk-heading-l nhsuk-u-margin-bottom-6">With heading nested <code class="nhsuk-code--inline">role="text"</code></h2>
 
       {% call card({
