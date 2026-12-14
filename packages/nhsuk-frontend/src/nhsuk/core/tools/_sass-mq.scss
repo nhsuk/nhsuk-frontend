@@ -159,9 +159,9 @@
 
 /// Media query
 ///
-/// @param {String | Boolean} $from [false] - One of $breakpoints
-/// @param {String | Boolean} $until [false] - One of $breakpoints
-/// @param {String | Boolean} $and [false] - Additional media query parameters
+/// @param {String} $from [null] - One of $breakpoints
+/// @param {String} $until [null] - One of $breakpoints
+/// @param {String} $and [null] - Additional media query parameters
 /// @param {String} $media-type [all] - Override media type: screen, print…
 /// @param {Map} $breakpoints [$nhsuk-breakpoints] - Map of breakpoints to use
 ///
