@@ -138,7 +138,7 @@ export class FileUpload extends ConfigurableComponent {
 
     // Add a space so the button and instruction read correctly
     // when CSS is disabled
-    $dropButtonGroup.append(' ')
+    $dropButtonGroup.insertAdjacentText('beforeend', ' ')
 
     const $dropInstruction = document.createElement('span')
     $dropInstruction.classList.add('nhsuk-body', dropInstructionClass)
