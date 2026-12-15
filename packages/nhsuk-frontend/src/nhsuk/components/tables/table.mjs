@@ -257,9 +257,17 @@ export class Table extends ConfigurableComponent {
     }
 
     return i18n.t('sortAnnouncement', {
-      header: this.getHeader(index).innerText.trim(),
+      header: this.getText(index),
       direction: i18n.t(direction)
     })
+  }
+
+  /**
+   * @param {number} index
+   * @param {HTMLElement} [$row]
+   */
+  getData(index, $row) {
+    return $row?.querySelectorAll('td, th')[index] ?? this.getHeader(index)
   }
 
   /**
@@ -325,18 +333,35 @@ export class Table extends ConfigurableComponent {
   /**
    * @param {number} index
    * @param {HTMLElement} [$row]
+   */
+  getText(index, $row) {
+    const $cell = this.getData(index, $row)
+    const $clone = /** @type {HTMLElement} */ ($cell.cloneNode(true))
+
+    // Append spaces around elements unless known to be inline
+    for (const $element of Array.from($clone.querySelectorAll('*'))) {
+      if (!$element.matches('a, abbr, code, em, span, strong')) {
+        $element.insertAdjacentText('beforebegin', ' ')
+        $element.insertAdjacentText('afterend', ' ')
+      }
+    }
+
+    // Remove duplicate spaces
+    return $clone.textContent.replace(/\s+/g, ' ').trim()
+  }
+
+  /**
+   * @param {number} index
+   * @param {HTMLElement} [$row]
    * @returns {{ sort: string | undefined, text: string, format: 'numeric' | 'string' }}
    */
   getValue(index, $row) {
     const { cellClass, headerClass } = this.config
 
-    const $header = this.getHeader(index)
-    const $cell = $row?.querySelectorAll('td, th')[index] ?? $header
+    const $cell = this.getData(index, $row)
 
-    const innerText = $cell.innerText.trim()
     const sortValue = $cell.dataset.sortValue?.trim()
-
-    const value = normaliseString(sortValue ?? innerText)
+    const value = normaliseString(sortValue ?? this.getText(index, $row))
 
     const hasFormatNumeric =
       $cell.classList.contains(`${headerClass}--numeric`) ||
