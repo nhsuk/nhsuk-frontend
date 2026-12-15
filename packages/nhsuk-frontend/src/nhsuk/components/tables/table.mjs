@@ -22,6 +22,11 @@ export class Table extends ConfigurableComponent {
   $rows = []
 
   /**
+   * @type {WeakMap<Element, string>}
+   */
+  cache = new WeakMap()
+
+  /**
    * @param {Element | null} $root - HTML element to use for component
    * @param {Partial<TableConfig>} [config] - Sortable table config
    */
@@ -336,6 +341,12 @@ export class Table extends ConfigurableComponent {
    */
   getText(index, $row) {
     const $cell = this.getData(index, $row)
+
+    let text = this.cache.get($cell)
+    if (text !== undefined) {
+      return text
+    }
+
     const $clone = /** @type {HTMLElement} */ ($cell.cloneNode(true))
 
     // Append spaces around elements unless known to be inline
@@ -347,7 +358,10 @@ export class Table extends ConfigurableComponent {
     }
 
     // Remove duplicate spaces
-    return $clone.textContent.replace(/\s+/g, ' ').trim()
+    text = $clone.textContent.replace(/\s+/g, ' ').trim()
+    this.cache.set($cell, text)
+
+    return text
   }
 
   /**
