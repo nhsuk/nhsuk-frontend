@@ -132,6 +132,18 @@ export function generateFixture(data) {
       return collator.compare(nameA, nameB)
     })
 
+    // Name default variants by description
+    // e.g. 'blue' not 'blue default'
+    .map(({ name, description, ...fixture }) => {
+      const isDefault = name === 'default' && !!description
+
+      return {
+        name: isDefault ? description : name,
+        description: isDefault ? undefined : description,
+        ...fixture
+      }
+    })
+
   return {
     name,
     component,

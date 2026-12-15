@@ -298,13 +298,18 @@ export function getOptions(name, example) {
     ? variants.map((variant) => mergeExample(example, variant))
     : [example]
 
-  // Options for multiple variants
-  return examples.map(({ description, options }) => ({
-    name,
-    description,
-    title: `'${description ?? 'example'}'`,
-    example: options ?? {}
-  }))
+  // Name default variants by description
+  // e.g. 'blue' not 'blue default'
+  return examples.map(({ description, options }) => {
+    const isDefault = name === 'default' && !!description
+
+    return {
+      name: isDefault ? description : name,
+      description: isDefault ? undefined : description,
+      title: `'${description ?? 'example'}'`,
+      example: options ?? {}
+    }
+  })
 }
 
 /**
