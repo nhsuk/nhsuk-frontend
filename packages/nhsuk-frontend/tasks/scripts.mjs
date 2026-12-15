@@ -23,7 +23,6 @@ export const transform = task.name('scripts:transform', async () => {
       'nhsuk/components/*/fixtures.mjs',
       'nhsuk/components/*/macro-options.mjs',
       'nhsuk/lib/**/*.mjs',
-      'nhsuk/nhsuk.mjs',
       'nhsuk/index.mjs'
     ],
     {
