@@ -28,6 +28,7 @@ We've made fixes to NHS.UK frontend in the following pull requests:
 - [#2245: Adjust spacing for scrolling tables in cards and tab panels](https://github.com/nhsuk/nhsuk-frontend/pull/2245)
 - [#2251: Add high contrast styles for scrolling containers and others](https://github.com/nhsuk/nhsuk-frontend/pull/2251)
 - [#2255: Fix file upload and sortable tables in Edge 16](https://github.com/nhsuk/nhsuk-frontend/pull/2255)
+- [#2256: Improve table sorting with nested HTML content](https://github.com/nhsuk/nhsuk-frontend/pull/2256)
 
 ## 10.7.2 - 9 November 2026
 

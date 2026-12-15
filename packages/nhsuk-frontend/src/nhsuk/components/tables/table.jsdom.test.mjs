@@ -388,6 +388,43 @@ describe('Table', () => {
       )
     })
 
+    it.each([
+      {
+        description: 'line breaks',
+        html: '2025 to<br>2026',
+        visuallyHiddenText: 'cases',
+        expected: '2025 to 2026 cases'
+      },
+      {
+        description: 'paragraphs',
+        html: '<p>2025 to</p><p>2026</p>',
+        visuallyHiddenText: 'cases',
+        expected: '2025 to 2026 cases'
+      },
+      {
+        description: 'formatting',
+        html: '<strong>1</strong><em>2</em>',
+        expected: '12'
+      }
+    ])(
+      'should extract text from nested $description when sorting',
+      ({ html, visuallyHiddenText, expected }) => {
+        document.body.innerHTML = components.render('tables', {
+          context: {
+            head: [{ text: 'Year', sort: true }],
+            rows: [[{ html, visuallyHiddenText }]]
+          }
+        })
+
+        $root = /** @type {HTMLElement} */ (document.querySelector('table'))
+        $rows = Array.from($root.querySelectorAll('tbody tr'))
+
+        const component = new Table($root)
+
+        expect(component.getValue(0, $rows[0]).text).toBe(expected)
+      }
+    )
+
     it('should reorder column', () => {
       function getColumnText(number = 1) {
         const $cells = $root.querySelectorAll(`tr > :nth-child(${number})`)
