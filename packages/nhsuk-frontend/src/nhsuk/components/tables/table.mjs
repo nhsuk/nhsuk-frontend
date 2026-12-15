@@ -211,7 +211,7 @@ export class Table extends ConfigurableComponent {
     const $header = this.getHeader(index)
 
     for (const $row of $rows) {
-      $body.append($row)
+      $body.appendChild($row)
     }
 
     // Skip header updates unless direction has changed
