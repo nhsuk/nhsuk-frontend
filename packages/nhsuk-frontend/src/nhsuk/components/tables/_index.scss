@@ -2,6 +2,7 @@
 @use "../../core/tools" as *;
 @use "../../core/helpers" as *;
 @use "../scroll" as *;
+@use "../card/settings" as *;
 
 ////
 /// Table component
@@ -74,8 +75,10 @@
   }
 
   .nhsuk-table__caption {
+    box-sizing: border-box;
     display: table-caption;
     margin-bottom: nhsuk-spacing(3) - nhsuk-spacing(2);
+
     @include nhsuk-font($size: 22, $weight: bold);
 
     @media #{nhsuk-from-breakpoint(tablet)} {
@@ -84,24 +87,27 @@
   }
 
   // Prevent caption moving with scrolling container
-  .nhsuk-scroll .nhsuk-table__caption {
-    position: sticky;
-    left: -$nhsuk-border-table-header-width;
+  .nhsuk-scroll__content .nhsuk-table__caption {
+    @supports (position: sticky) {
+      @media #{nhsuk-until-breakpoint(desktop)} {
+        position: sticky;
+        left: -$nhsuk-border-table-header-width;
 
-    // Wrap at viewport width
-    max-width: calc(100vw - (($nhsuk-gutter-half * 2) + $nhsuk-border-table-header-width));
-    padding-right: 0;
-
-    // Wrap at container query width
-    @supports (container-type: inline-size) {
-      max-width: calc(100cqw - (($nhsuk-gutter-half * 2) + $nhsuk-border-table-header-width));
+        // Wrap at viewport width
+        max-width: calc(100vw - (($nhsuk-gutter-half * 2) + $nhsuk-border-table-header-width));
+        padding-right: 0;
+      }
     }
 
-    // Adjust for scroll offset removed from desktop
-    @media #{nhsuk-from-breakpoint(desktop)} {
-      max-width: 100vw;
+    @supports (container-type: inline-size) {
+      position: sticky;
+      left: -$nhsuk-border-table-header-width;
 
-      @supports (container-type: inline-size) {
+      // Wrap at container query width
+      max-width: calc(100cqw - (($nhsuk-gutter-half * 2) + $nhsuk-border-table-header-width));
+
+      // Adjust for scroll offset removed from desktop
+      @media #{nhsuk-from-breakpoint(desktop)} {
         max-width: 100cqw;
       }
     }
@@ -480,35 +486,96 @@
     }
   }
 
-  .nhsuk-card__content .nhsuk-scroll__content {
-    .nhsuk-table {
-      width: 100%;
-      margin-right: 0;
-      margin-left: 0;
+  .nhsuk-card__content .nhsuk-scroll__content .nhsuk-table {
+    width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  // Adjust caption for card padding
+  .nhsuk-card__content .nhsuk-scroll__content .nhsuk-table__caption {
+    left: 0;
+
+    @include nhsuk-responsive-padding(5, "left");
+
+    @media #{nhsuk-from-breakpoint(desktop)} {
+      padding-right: nhsuk-spacing(5);
     }
 
-    // Adjust caption for card padding
-    .nhsuk-table__caption {
-      left: 0;
+    // Wrap at card inner width in older browsers
+    @media #{nhsuk-until-breakpoint(desktop)} {
+      @supports (position: sticky) and (not (container-type: inline-size)) {
+        max-width: calc(
+          100vw - ((nhsuk-spacing(4) * 2) + ($nhsuk-card-border-width * 2) + $nhsuk-border-table-header-width)
+        );
+      }
+    }
+  }
+
+  // Extend table row borders from card left
+  .nhsuk-card__content .nhsuk-scroll__content .nhsuk-table__header:first-child,
+  .nhsuk-card__content .nhsuk-scroll__content .nhsuk-table__cell:first-child {
+    @include nhsuk-responsive-padding(5, "left");
+  }
+
+  // Extend table row borders from card right
+  .nhsuk-card__content .nhsuk-scroll__content .nhsuk-table__header:last-child,
+  .nhsuk-card__content .nhsuk-scroll__content .nhsuk-table__cell:last-child {
+    @include nhsuk-responsive-padding(5, "right");
+  }
+
+  .nhsuk-card__content .nhsuk-scroll__content .nhsuk-table--responsive .nhsuk-table__header,
+  .nhsuk-card__content .nhsuk-scroll__content .nhsuk-table--responsive .nhsuk-table__cell {
+    @media #{nhsuk-until-breakpoint(desktop)} {
       @include nhsuk-responsive-padding(5, ("left", "right"));
     }
+  }
 
-    // Extend table row borders from card left
-    .nhsuk-table__header:first-child,
-    .nhsuk-table__cell:first-child {
-      @include nhsuk-responsive-padding(5, "left");
-    }
+  @include nhsuk-frontend-supported {
+    @media #{nhsuk-from-breakpoint(tablet)} {
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table {
+        width: 100%;
+        margin-right: 0;
+        margin-left: 0;
+      }
 
-    // Extend table row borders from card right
-    .nhsuk-table__header:last-child,
-    .nhsuk-table__cell:last-child {
-      @include nhsuk-responsive-padding(5, "right");
-    }
+      // Adjust caption for tab panel padding
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table__caption {
+        left: 0;
+        padding-left: nhsuk-spacing(5);
 
-    .nhsuk-table--responsive .nhsuk-table__header,
-    .nhsuk-table--responsive .nhsuk-table__cell {
-      @media #{nhsuk-until-breakpoint(desktop)} {
-        @include nhsuk-responsive-padding(5, ("left", "right"));
+        @media #{nhsuk-from-breakpoint(desktop)} {
+          padding-right: nhsuk-spacing(5);
+        }
+
+        // Wrap at card inner width in older browsers
+        @media #{nhsuk-until-breakpoint(desktop)} {
+          @supports (position: sticky) and (not (container-type: inline-size)) {
+            max-width: calc(
+              100vw - ((nhsuk-spacing(4) * 2) + ($nhsuk-card-border-width * 2) + $nhsuk-border-table-header-width)
+            );
+          }
+        }
+      }
+
+      // Extend table row borders from tab panel left
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table__header:first-child,
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table__cell:first-child {
+        padding-left: nhsuk-spacing(5);
+      }
+
+      // Extend table row borders from tab panel right
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table__header:last-child,
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table__cell:last-child {
+        padding-right: nhsuk-spacing(5);
+      }
+
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table--responsive .nhsuk-table__header,
+      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table--responsive .nhsuk-table__cell {
+        @media #{nhsuk-until-breakpoint(desktop)} {
+          padding-right: nhsuk-spacing(5);
+          padding-left: nhsuk-spacing(5);
+        }
       }
     }
   }

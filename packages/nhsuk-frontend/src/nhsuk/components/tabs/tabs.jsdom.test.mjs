@@ -262,7 +262,7 @@ describe('Tabs', () => {
       }
     })
 
-    it.each(['#example1', '#example1', '#example1'])(
+    it.each(['#example1', '#example2', '#example3'])(
       'should be hidden except for first tab with unknown %s hash',
       (selector) => {
         window.location.hash = selector
