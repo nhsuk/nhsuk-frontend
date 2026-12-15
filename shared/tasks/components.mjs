@@ -109,11 +109,9 @@ export function generateFixture(data) {
       }))
     })
 
-    // Sort examples by name and description, default at top
-    .sort((fixtureA, fixtureB) => {
-      let nameA = `${fixtureA.description ?? ''} ${fixtureA.name}`.trim()
-      let nameB = `${fixtureB.description ?? ''} ${fixtureB.name}`.trim()
-
+    // Sort examples by name, default at top, keeping variants with their
+    // example in declared order, e.g. 'small disabled' as 'disabled'
+    .sort(({ name: nameA }, { name: nameB }) => {
       for (const [find, replace] of /** @type {const} */ ([
         // Sort without punctuation
         [/\p{P}/gu, ''],
