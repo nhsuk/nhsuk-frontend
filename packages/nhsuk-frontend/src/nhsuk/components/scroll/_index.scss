@@ -1,6 +1,7 @@
 @use "../../core/settings" as *;
 @use "../../core/tools" as *;
 @use "../../core/helpers" as *;
+@use "../card/settings" as *;
 @use "settings" as *;
 @forward "settings";
 
@@ -137,6 +138,8 @@
   .nhsuk-scroll__content::after {
     content: "";
 
+    box-sizing: border-box;
+
     display: none;
 
     position: absolute;
@@ -151,9 +154,16 @@
 
     transition: opacity 0.2s ease-out;
 
+    border: solid $nhsuk-scroll-shadow-border-colour;
+    border-width: 0 $nhsuk-border-width;
+
     opacity: 1;
 
-    background: no-repeat right / $nhsuk-scroll-shadow-width 100%;
+    background-color: $nhsuk-scroll-shadow-colour;
+
+    @media screen and (forced-colors: active), (-ms-high-contrast: active) {
+      border-color: CanvasText;
+    }
 
     @include nhsuk-frontend-not-supported {
       display: block;
@@ -167,52 +177,28 @@
       display: block;
       opacity: 0;
     }
-  }
-
-  $_shadow-colour: nhsuk-shade($nhsuk-brand-colour, 70%);
-  $_shadow-colour-reverse: nhsuk-tint($nhsuk-brand-colour, 70%);
-
-  $_shadow-colours: (
-    rgba($_shadow-colour, 0.2),
-    rgba($_shadow-colour, 0.2) $nhsuk-border-width,
-    rgba($_shadow-colour, 0.05) $nhsuk-border-width,
-    rgba($_shadow-colour, 0.05) 100%
-  );
-
-  $_shadow-colours-card: (
-    rgba($_shadow-colour, 0.15),
-    rgba($_shadow-colour, 0.15) $nhsuk-border-width - 1px,
-    rgba($_shadow-colour, 0.05) $nhsuk-border-width - 1px,
-    rgba($_shadow-colour, 0.05) 100%
-  );
-
-  $_shadow-colours-reverse: (
-    rgba($_shadow-colour-reverse, 0.4),
-    rgba($_shadow-colour-reverse, 0.4) $nhsuk-border-width,
-    rgba($_shadow-colour-reverse, 0.1) $nhsuk-border-width,
-    rgba($_shadow-colour-reverse, 0.1) 100%
-  );
-
-  // Left shadow
-  .nhsuk-scroll__content::before {
-    left: 0;
-    background-image: linear-gradient(to right, $_shadow-colours...);
-
-    .nhsuk-card__content & {
-      background-image: linear-gradient(to right, $_shadow-colours-card...);
-    }
 
     .nhsuk-scroll--reverse & {
-      background-image: linear-gradient(to right, $_shadow-colours-reverse...);
+      background-color: $nhsuk-scroll-reverse-shadow-colour;
+    }
+
+    .nhsuk-card__content & {
+      border-width: 0 $nhsuk-border-width - $nhsuk-card-border-width;
     }
 
     .nhsuk-tabs__panel & {
       @include nhsuk-frontend-supported {
         @media #{nhsuk-from-breakpoint(tablet)} {
-          background-image: linear-gradient(to right, $_shadow-colours-card...);
+          border-width: 0 $nhsuk-border-width - $nhsuk-card-border-width;
         }
       }
     }
+  }
+
+  // Left shadow
+  .nhsuk-scroll__content::before {
+    left: 0;
+    border-right-color: transparent;
 
     @include nhsuk-frontend-not-supported {
       @container scroll-state(scrollable: left) {
@@ -221,9 +207,30 @@
       }
     }
 
+    @media screen and (forced-colors: active), (-ms-high-contrast: active) {
+      border-right-width: $nhsuk-border-table-header-width;
+      border-right-style: dashed;
+    }
+
     .nhsuk-scroll--scrollable-left & {
       transition-duration: 0.05s;
       opacity: 1;
+    }
+
+    .nhsuk-scroll--reverse & {
+      border-left-color: $nhsuk-scroll-reverse-shadow-border-colour;
+    }
+
+    .nhsuk-tabs__panel & {
+      @include nhsuk-frontend-supported {
+        @media #{nhsuk-from-breakpoint(tablet)} {
+          border-left-color: $nhsuk-scroll-card-shadow-border-colour;
+        }
+      }
+    }
+
+    .nhsuk-card__content & {
+      border-left-color: $nhsuk-scroll-card-shadow-border-colour;
     }
   }
 
@@ -251,23 +258,7 @@
   // Right shadow
   .nhsuk-scroll__content::after {
     right: 0;
-    background-image: linear-gradient(to left, $_shadow-colours...);
-
-    .nhsuk-card__content & {
-      background-image: linear-gradient(to left, $_shadow-colours-card...);
-    }
-
-    .nhsuk-scroll--reverse & {
-      background-image: linear-gradient(to left, $_shadow-colours-reverse...);
-    }
-
-    .nhsuk-tabs__panel & {
-      @include nhsuk-frontend-supported {
-        @media #{nhsuk-from-breakpoint(tablet)} {
-          background-image: linear-gradient(to left, $_shadow-colours-card...);
-        }
-      }
-    }
+    border-left-color: transparent;
 
     @include nhsuk-frontend-not-supported {
       @container scroll-state(scrollable: right) {
@@ -276,9 +267,30 @@
       }
     }
 
+    @media screen and (forced-colors: active), (-ms-high-contrast: active) {
+      border-left-width: $nhsuk-border-table-header-width;
+      border-left-style: dashed;
+    }
+
     .nhsuk-scroll--scrollable-right & {
       transition-duration: 0.05s;
       opacity: 1;
+    }
+
+    .nhsuk-scroll--reverse & {
+      border-right-color: $nhsuk-scroll-reverse-shadow-border-colour;
+    }
+
+    .nhsuk-tabs__panel & {
+      @include nhsuk-frontend-supported {
+        @media #{nhsuk-from-breakpoint(tablet)} {
+          border-right-color: $nhsuk-scroll-card-shadow-border-colour;
+        }
+      }
+    }
+
+    .nhsuk-card__content & {
+      border-right-color: $nhsuk-scroll-card-shadow-border-colour;
     }
   }
 

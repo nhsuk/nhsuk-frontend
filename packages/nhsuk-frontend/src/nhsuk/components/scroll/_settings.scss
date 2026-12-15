@@ -1,3 +1,5 @@
+@use "../../core/settings/colours-applied" as *;
+@use "../../core/helpers/colour" as *;
 @use "../../core/tools/spacing" as *;
 
 ////
@@ -7,3 +9,11 @@
 ////
 
 $nhsuk-scroll-shadow-width: nhsuk-spacing(4);
+$nhsuk-scroll-shadow-colour: rgb(nhsuk-shade($nhsuk-brand-colour, 70%), 0.05);
+$nhsuk-scroll-shadow-border-colour: rgb(nhsuk-shade($nhsuk-brand-colour, 70%), 0.16);
+
+$nhsuk-scroll-reverse-shadow-colour: rgb(nhsuk-colour("white"), 0.05);
+$nhsuk-scroll-reverse-shadow-border-colour: rgb(nhsuk-colour("white"), 0.18);
+
+// Match card shadow border (translucent) with card border (solid)
+$nhsuk-scroll-card-shadow-border-colour: rgb(nhsuk-colour("grey-1"), 0.16);
