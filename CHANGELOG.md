@@ -24,6 +24,7 @@ In [pull request #2217: Fix responsive table headings and empty rows](https://gi
 We've made fixes to NHS.UK frontend in the following pull requests:
 
 - [#2216: Review global `hidden` attribute styling](https://github.com/nhsuk/nhsuk-frontend/pull/2216)
+- [#2232: Remove Nunjucks indent from components with form content](https://github.com/nhsuk/nhsuk-frontend/pull/2232)
 - [#2245: Adjust spacing for scrolling tables in cards and tab panels](https://github.com/nhsuk/nhsuk-frontend/pull/2245)
 - [#2251: Add high contrast styles for scrolling containers and others](https://github.com/nhsuk/nhsuk-frontend/pull/2251)
 

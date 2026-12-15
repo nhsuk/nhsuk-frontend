@@ -67,6 +67,203 @@ const fixtures = {
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
+  "with form fields in panel": {
+    context: {
+      idPrefix: "with-form-fields",
+      items: [
+        {
+          label: {
+            text: "East"
+          },
+          panel: {
+            html: outdent`
+              ${components.render("heading", {
+                context: {
+                  text: "Regional Manager",
+                  caption: "East region",
+                  size: "m",
+                  level: 2
+                }
+              })}
+              ${components.render("input", {
+                context: {
+                  label: {
+                    text: "Name",
+                    size: "s"
+                  },
+                  id: "east-name",
+                  name: "east[name]",
+                  value: "Karen Francis",
+                  autocomplete: "name",
+                  spellcheck: false,
+                  width: 10
+                }
+              })}
+              ${components.render("input", {
+                context: {
+                  label: {
+                    text: "Email address",
+                    size: "s"
+                  },
+                  type: "email",
+                  id: "east-email",
+                  name: "east[email]",
+                  value: "karen.francis@example.com",
+                  autocomplete: "email",
+                  spellcheck: false,
+                  width: 20
+                }
+              })}
+              ${components.render("date-input", {
+                context: {
+                  fieldset: {
+                    legend: {
+                      text: "Date of birth",
+                      size: "s"
+                    }
+                  },
+                  hint: "For example, 31 3 1980",
+                  id: "east-dob",
+                  namePrefix: "east[dob]",
+                  day: {
+                    value: "15",
+                    autocomplete: "bday-day"
+                  },
+                  month: {
+                    value: "3",
+                    autocomplete: "bday-month"
+                  },
+                  year: {
+                    value: "1984",
+                    autocomplete: "bday-year"
+                  }
+                }
+              })}
+              ${components.render("character-count", {
+                context: {
+                  label: {
+                    text: "Address",
+                    size: "s"
+                  },
+                  width: 30,
+                  maxlength: 350,
+                  threshold: 75,
+                  id: "east-address",
+                  name: "east[address]",
+                  value: outdent`
+                    73 Roman Rd
+                    Leeds
+                    LS2 5ZN
+                  `
+                }
+              })}
+              ${components.render("button", {
+                context: {
+                  text: "Save role",
+                  visuallyHiddenText: "East"
+                }
+              })}
+            `
+          }
+        },
+        {
+          label: {
+            text: "West"
+          },
+          panel: {
+            html: outdent`
+              ${components.render("heading", {
+                context: {
+                  text: "Regional Manager",
+                  caption: "West region",
+                  size: "m",
+                  level: 2
+                }
+              })}
+              ${components.render("input", {
+                context: {
+                  label: {
+                    text: "Name",
+                    size: "s"
+                  },
+                  id: "west-name",
+                  name: "west[name]",
+                  value: "Sarah Philips",
+                  autocomplete: "name",
+                  spellcheck: false,
+                  width: 10
+                }
+              })}
+              ${components.render("input", {
+                context: {
+                  label: {
+                    text: "Email address",
+                    size: "s"
+                  },
+                  type: "email",
+                  id: "west-email",
+                  name: "west[email]",
+                  value: "sarah.philips@example.com",
+                  autocomplete: "email",
+                  spellcheck: false,
+                  width: 20
+                }
+              })}
+              ${components.render("date-input", {
+                context: {
+                  fieldset: {
+                    legend: {
+                      text: "Date of birth",
+                      size: "s"
+                    }
+                  },
+                  hint: "For example, 31 3 1980",
+                  id: "west-dob",
+                  namePrefix: "west[dob]",
+                  day: {
+                    value: "5",
+                    autocomplete: "bday-day"
+                  },
+                  month: {
+                    value: "1",
+                    autocomplete: "bday-month"
+                  },
+                  year: {
+                    value: "1978",
+                    autocomplete: "bday-year"
+                  }
+                }
+              })}
+              ${components.render("character-count", {
+                context: {
+                  label: {
+                    text: "Address",
+                    size: "s"
+                  },
+                  width: 30,
+                  maxlength: 350,
+                  threshold: 75,
+                  id: "west-address",
+                  name: "west[address]",
+                  value: outdent`
+                    72 Guild Street
+                    London
+                    SE23 6FH
+                  `
+                }
+              })}
+              ${components.render("button", {
+                context: {
+                  text: "Save role",
+                  visuallyHiddenText: "West"
+                }
+              })}
+            `
+          }
+        }
+      ]
+    }
+  },
   "with anchor in panel": {
     context: {
       idPrefix: "with-anchor",

@@ -247,7 +247,7 @@ const fixtures = {
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
-  "with custom HTML": {
+  "with HTML": {
     context: {
       caption: "Nunjucks macro options",
       firstCellIsHeader: true,
