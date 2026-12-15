@@ -14,11 +14,15 @@
 {% block skipLink %}{% endblock %}
 
 {% block content %}
+  {% if classNamesColumn %}
   <div class="nhsuk-grid-row">
-    <div class="{{ classNamesColumn | default("nhsuk-grid-column-two-thirds", true) }}">
+  {% endif %}
+    <div class="{{ classNamesColumn | default("nhsuk-u-reading-width", true) }}">
       {% block example %}{% endblock %}
     </div>
+  {% if classNamesColumn %}
   </div>
+  {% endif %}
 {% endblock %}
 
 {% block bodyEnd %}

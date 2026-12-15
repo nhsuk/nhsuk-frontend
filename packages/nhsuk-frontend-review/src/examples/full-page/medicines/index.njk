@@ -63,16 +63,13 @@
 
 {% block content %}
   <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
-
-      <h1 class="nhsuk-heading-xl">{{ pageHeading }}</h1>
-      <p class="nhsuk-lede-text">Find out how your medicine works, how to take it and possible side effects.</p>
-
-    </div>
-  </div>
-  <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-full">
+      <div class="nhsuk-u-reading-width">
 
+          <h1 class="nhsuk-heading-xl">{{ pageHeading }}</h1>
+          <p class="nhsuk-lede-text">Find out how your medicine works, how to take it and possible side effects.</p>
+
+      </div>
       <nav class="nhsuk-u-margin-bottom-4 nhsuk-u-margin-top-4" id="nhsuk-nav-a-z" role="navigation" aria-label="A to Z Navigation">
         <ol class="nhsuk-list nhsuk-u-clear nhsuk-u-margin-0">
           <li class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1">
@@ -103,7 +100,7 @@
             <a class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block" href="#i">I</a>
           </li>
           <li class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1">
-            <a class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block" href="#j">J</a>
+            <span class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block">J</span>
           </li>
           <li class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1">
             <a class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block" href="#k">K</a>
@@ -145,10 +142,10 @@
             <a class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block" href="#w">W</a>
           </li>
           <li class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1">
-            <a class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block" href="#x">X</a>
+            <span class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block">X</span>
           </li>
           <li class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1">
-            <a class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block" href="#y">Y</a>
+            <span class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block">Y</span>
           </li>
           <li class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1">
             <a class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block" href="#z">Z</a>
@@ -750,7 +747,6 @@
           Back to top
         </a>
       </div>
-
     </div>
   </div>
 {% endblock %}

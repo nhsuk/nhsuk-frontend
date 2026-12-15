@@ -59,16 +59,13 @@
 
 {% block content %}
   <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
-
-      <h1 class="nhsuk-heading-xl">{{ pageHeading }}</h1>
-      <p class="nhsuk-lede-text">Find out about conditions, symptoms, medicines, tests and treatments, including what to do and when to get help.</p>
-
-    </div>
-  </div>
-  <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-full">
+      <div class="nhsuk-u-reading-width">
 
+        <h1 class="nhsuk-heading-xl">{{ pageHeading }}</h1>
+        <p class="nhsuk-lede-text">Find out about conditions, symptoms, medicines, tests and treatments, including what to do and when to get help.</p>
+
+      </div>
       <ul class="nhsuk-grid-row nhsuk-card-group">
         <li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
           {{ card({
