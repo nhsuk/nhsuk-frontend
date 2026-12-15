@@ -4,6 +4,25 @@
 
 Note: This release was created from the `support/10.x` branch.
 
+### :wastebasket: **Deprecated features**
+
+#### Rename Sass grid column `$at` parameter to `$from`
+
+We've renamed the `$at` parameter of the `nhsuk-grid-column` Sass mixin to `$from`.
+
+If you're using the `nhsuk-grid-column` Sass mixin to create custom grid classes, you should rename `$at` to `$from`:
+
+```patch
+  .app-grid-column-one-quarter-from-tablet {
+-   @include nhsuk-grid-column(one-quarter, $at: tablet);
++   @include nhsuk-grid-column(one-quarter, $from: tablet);
+  }
+```
+
+You can still use the `$at` parameter but we'll remove it in a future breaking release.
+
+This change was introduced in [pull request #2260: Rename Sass grid column `$at` parameter to `$from`](https://github.com/nhsuk/nhsuk-frontend/pull/2260).
+
 ### :recycle: **Changes**
 
 #### Adjusted padding for tabs
