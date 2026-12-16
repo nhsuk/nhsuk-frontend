@@ -215,6 +215,101 @@ describe('@function nhsuk-value', () => {
 
   it.each([
     {
+      value: '0',
+      expected: '0'
+    },
+    {
+      value: '-0',
+      expected: '0'
+    },
+    {
+      value: '0rem',
+      expected: '0'
+    },
+    {
+      value: '0em',
+      expected: '0'
+    },
+    {
+      value: '-0rem',
+      expected: '0'
+    },
+    {
+      value: '-0em',
+      expected: '0'
+    },
+    {
+      value: '0.5',
+      expected: '0.5px'
+    },
+    {
+      value: '-0.5',
+      expected: '-0.5px'
+    },
+    {
+      value: '-2',
+      expected: '-2px'
+    },
+    {
+      value: '-2em',
+      expected: '-2em'
+    },
+    {
+      value: '-2rem',
+      expected: '-2rem'
+    },
+    {
+      value: '2em',
+      expected: '2em'
+    },
+    {
+      value: '2rem',
+      expected: '2rem'
+    },
+    {
+      value: '32',
+      expected: '32px'
+    },
+    {
+      value: '32px',
+      expected: '32px'
+    },
+    {
+      value: '24pt',
+      expected: '24pt'
+    },
+    {
+      value: '1in',
+      expected: '1in'
+    },
+    {
+      value: '50%',
+      expected: '50%'
+    }
+  ])('returns value: $value with null unit', async ({ value, expected }) => {
+    const sass = outdent`
+      @use "core/tools/px-to-value" as *;
+
+      .foo {
+        width: nhsuk-value(${value}, null);
+      }
+    `
+
+    const results = compileStringAsync(sass, {
+      loadPaths: ['packages/nhsuk-frontend/src/nhsuk']
+    })
+
+    await expect(results).resolves.toMatchObject({
+      css: outdent`
+        .foo {
+          width: ${expected};
+        }
+      `
+    })
+  })
+
+  it.each([
+    {
       value: '20',
       unit: 'ml',
       error: 'Unknown unit `ml`'
