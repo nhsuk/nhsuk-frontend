@@ -1,5 +1,6 @@
 // stylelint-disable block-no-redundant-nested-style-rules
 // stylelint-disable declaration-no-important
+// stylelint-disable property-no-deprecated
 
 @use "sass:map";
 @use "sass:math";
@@ -9,6 +10,7 @@
 @use "../settings/typography" as *;
 @use "../settings/warnings" as *;
 @use "functions" as *;
+@use "if" as *;
 @use "sass-mq" as *;
 
 ////
@@ -50,11 +52,7 @@
 ///   `!important`. Generally Used to create override classes.
 
 @mixin nhsuk-font-weight-normal($important: false) {
-  @if $important == true {
-    font-weight: $nhsuk-font-weight-normal !important;
-  } @else {
-    font-weight: $nhsuk-font-weight-normal;
-  }
+  font-weight: $nhsuk-font-weight-normal nhsuk-if($important, !important);
 }
 
 /// Normal typography weight (deprecated)
@@ -76,11 +74,7 @@
 ///   `!important`. Generally Used to create override classes.
 
 @mixin nhsuk-font-weight-bold($important: false) {
-  @if $important == true {
-    font-weight: $nhsuk-font-weight-bold !important;
-  } @else {
-    font-weight: $nhsuk-font-weight-bold;
-  }
+  font-weight: $nhsuk-font-weight-bold nhsuk-if($important, !important);
 }
 
 /// Bold typography weight (deprecated)
@@ -115,13 +109,7 @@
 ///   `!important`. Generally used to create override classes.
 
 @mixin nhsuk-font-monospace($important: false) {
-  $font-family-value: $nhsuk-code-font;
-
-  @if $important == true {
-    $font-family-value: $font-family-value !important;
-  }
-
-  font-family: $font-family-value;
+  font-family: $nhsuk-code-font nhsuk-if($important, !important);
   font-size-adjust: 0.52;
 }
 
@@ -134,22 +122,11 @@
 ///   `!important`. Generally used to create override classes.
 
 @mixin nhsuk-text-break-word($important: false) {
-  $properties: (
-    // IE 11 and Edge 16–17 only support the non-standard `word-wrap` property
-    "word-wrap": break-word,
+  // IE 11 and Edge 16–17 only support the non-standard `word-wrap` property
+  word-wrap: break-word nhsuk-if($important, !important, null);
 
-    // All other browsers support `overflow-wrap`
-    "overflow-wrap": break-word
-  );
-
-  // Workaround to avoid deprecated `if()` function
-  @each $property, $value in $properties {
-    @if $important == true {
-      #{$property}: $value !important;
-    } @else {
-      #{$property}: $value;
-    }
-  }
+  // All other browsers support `overflow-wrap`
+  overflow-wrap: break-word nhsuk-if($important, !important, null);
 }
 
 /// Line height
@@ -268,10 +245,7 @@
     // $calculated-line-height is a separate variable from $line-height,
     // as otherwise the value would get redefined with each loop and
     // eventually break nhsuk-line-height.
-    $calculated-line-height: $line-height;
-    @if $line-height == false {
-      $calculated-line-height: map.get($breakpoint-map, "line-height");
-    }
+    $calculated-line-height: nhsuk-if($line-height, $line-height, map.get($breakpoint-map, "line-height"));
 
     // We continue to call the param $line-height to stay consistent with the
     // naming with nhsuk-font.
