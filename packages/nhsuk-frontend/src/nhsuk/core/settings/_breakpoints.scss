@@ -28,6 +28,6 @@ $nhsuk-show-breakpoints: () !default;
 @if meta.type-of($nhsuk-show-breakpoints) == "bool" {
   @include nhsuk-warning(
     "nhsuk-show-breakpoints",
-    "The `$nhsuk-show-breakpoints` variable is deprecated and is non-operational. It will be removed in the next major version. "
+    "The `$nhsuk-show-breakpoints` variable is deprecated and is non-operational. It will be removed in the next major version."
   );
 }
