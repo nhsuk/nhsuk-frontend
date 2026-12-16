@@ -143,6 +143,30 @@ describe('Grid system', () => {
       `)
     })
 
+    it('allows optional breakpoint to be removed using $from: null', async () => {
+      const sass = outdent`
+        ${sassModules}
+
+        .app-grid-column-one-half {
+          @include nhsuk-grid-column(one-half, $from: null);
+        }
+      `
+
+      const results = await compileStringAsync(sass, {
+        loadPaths: ['packages/nhsuk-frontend/src/nhsuk'],
+        logger
+      })
+
+      expect(results.css).toBe(outdent`
+        .app-grid-column-one-half {
+          box-sizing: border-box;
+          padding: 0 16px;
+          width: 50%;
+          float: left;
+        }
+      `)
+    })
+
     it('outputs a warning if a predefined breakpoints is specified using $at', async () => {
       const sass = outdent`
         ${sassModules}
