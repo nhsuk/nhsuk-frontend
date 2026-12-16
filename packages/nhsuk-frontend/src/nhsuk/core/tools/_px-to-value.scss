@@ -5,6 +5,7 @@
 
 @use "../settings/globals" as *;
 @use "../settings/units" as *;
+@use "if" as *;
 
 ////
 /// @group tools
@@ -37,6 +38,7 @@
     $context-font-size: $context-font-size * 1px;
   }
 
+  $unit: nhsuk-if($unit, $unit, math.unit($value));
   $value-unit: math.unit($value);
 
   @if not map.has-key($nhsuk-units, $value-unit) {
@@ -55,10 +57,6 @@
   $size: map.get($value-options, "size");
   $value: math.div($value, $length) * $size;
 
-  @if #{$value} == "0px" {
-    @return 0;
-  }
-
   // Convert to specified unit
   $length: map.get($options, "length");
   $size: map.get($options, "size");
@@ -67,6 +65,10 @@
   // Adjust for context font size if using ems
   @if $context-font-size and math.compatible($value, 1em) {
     $value: $value * math.div($size, $context-font-size);
+  }
+
+  @if #{$value} == "0#{$unit}" {
+    @return 0;
   }
 
   @return $value;
