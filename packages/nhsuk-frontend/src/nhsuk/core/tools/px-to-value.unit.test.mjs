@@ -343,6 +343,21 @@ describe('@function nhsuk-value', () => {
       value: '0',
       unit: 'vw',
       error: 'Unknown unit `vw`'
+    },
+    {
+      value: '""',
+      unit: 'px',
+      error: 'Expected a number (integer), but got a string'
+    },
+    {
+      value: 'null',
+      unit: 'px',
+      error: 'Expected a number (integer), but got a null'
+    },
+    {
+      value: 'false',
+      unit: 'px',
+      error: 'Expected a number (integer), but got a bool'
     }
   ])(
     'throws an error converting value: $value into $unit',
