@@ -1,0 +1,30 @@
+@use "sass:math";
+
+@use "globals" as *;
+
+$nhsuk-units: (
+  "%": (
+    length: 1%,
+    size: 1px
+  ),
+  "em": (
+    length: 1em,
+    size: $nhsuk-root-font-size
+  ),
+  "in": (
+    length: 1in,
+    size: 96px
+  ),
+  "pt": (
+    length: 1pt,
+    size: math.div(96, 72) * 1px
+  ),
+  "px": (
+    length: 1px,
+    size: 1px
+  ),
+  "rem": (
+    length: 1rem,
+    size: $nhsuk-root-font-size
+  )
+) !default;
