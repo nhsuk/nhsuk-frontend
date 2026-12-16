@@ -1,5 +1,6 @@
 @use "sass:map";
 @use "sass:math";
+@use "sass:meta";
 @use "../settings/globals" as *;
 @use "../settings/warnings" as *;
 @use "mixins" as *;
@@ -14,13 +15,17 @@
 
 /// Grid width percentage
 ///
-/// @param {String} $key - Name of grid width (e.g. two-thirds)
-/// @return {Number} Percentage width
+/// @param {String | Number} $key - Name of grid width or length (e.g. two-thirds, 50%, 200px)
+/// @return {Number} Grid width
 /// @throw if `$key` is not a valid grid width
 
 @function nhsuk-grid-width($key) {
-  @if map.has-key($nhsuk-grid-widths, $key) {
+  @if meta.type-of($key) == "string" and map.has-key($nhsuk-grid-widths, $key) {
     @return map.get($nhsuk-grid-widths, $key);
+  }
+
+  @if meta.type-of($key) == "number" {
+    @return nhsuk-value($key);
   }
 
   @error "Unknown grid width `#{$key}`";
