@@ -39,6 +39,68 @@ describe('Grid system', () => {
       )
     })
 
+    it('outputs a custom numeric value', async () => {
+      const sass = outdent`
+        ${sassModules}
+
+        .app-side-bar {
+          @include nhsuk-grid-column(200px);
+        }
+      `
+
+      const results = await compileStringAsync(sass, {
+        loadPaths: ['packages/nhsuk-frontend/src/nhsuk'],
+        logger
+      })
+
+      expect(results.css).toBe(
+        outdent`
+          .app-side-bar {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 0 16px;
+          }
+          @media (min-width: 48.0625em) {
+            .app-side-bar {
+              width: 200px;
+              float: left;
+            }
+          }
+        `
+      )
+    })
+
+    it('outputs a custom percentage value', async () => {
+      const sass = outdent`
+        ${sassModules}
+
+        .app-side-bar {
+          @include nhsuk-grid-column(50%);
+        }
+      `
+
+      const results = await compileStringAsync(sass, {
+        loadPaths: ['packages/nhsuk-frontend/src/nhsuk'],
+        logger
+      })
+
+      expect(results.css).toBe(
+        outdent`
+          .app-side-bar {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 0 16px;
+          }
+          @media (min-width: 48.0625em) {
+            .app-side-bar {
+              width: 50%;
+              float: left;
+            }
+          }
+        `
+      )
+    })
+
     it('throws an error that the specified key does not exist in the map of widths', async () => {
       const sass = outdent`
         ${sassModules}
