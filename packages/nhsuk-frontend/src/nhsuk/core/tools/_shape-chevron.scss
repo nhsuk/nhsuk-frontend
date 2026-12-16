@@ -2,6 +2,7 @@
 @use "sass:string";
 @use "../settings/globals" as *;
 @use "functions" as *;
+@use "px-to-em" as *;
 
 ////
 /// Shape chevron

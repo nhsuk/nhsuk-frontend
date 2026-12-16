@@ -5,7 +5,7 @@
 @use "sass:string";
 @use "../settings/breakpoints" as *;
 @use "../settings/warnings" as *;
-@use "functions" as *;
+@use "px-to-em" as *;
 
 ////
 /// @group tools

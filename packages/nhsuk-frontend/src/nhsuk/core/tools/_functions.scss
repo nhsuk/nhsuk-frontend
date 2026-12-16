@@ -1,3 +1,5 @@
+@forward "px-to-em" show nhsuk-em;
+
 @use "sass:math";
 @use "../settings/globals" as *;
 
@@ -6,33 +8,6 @@
 ///
 /// @group tools
 ////
-
-/// Convert pixels to em
-///
-/// @param {Number} $value - Length in pixels
-/// @param {Number} $context-font-size [$nhsuk-root-font-size] - Font size of element
-/// @return {Number} Length in ems
-///
-/// @example scss
-///   nhsuk-em(20px, $nhsuk-root-font-size);
-///
-/// @link https://github.com/alphagov/govuk-frontend Original code taken from GDS (Government Digital Service)
-
-@function nhsuk-em($value, $context-font-size: $nhsuk-root-font-size) {
-  @if math.is-unitless($value) {
-    $value: $value * 1px;
-  }
-
-  @if math.is-unitless($context-font-size) {
-    $context-font-size: $context-font-size * 1px;
-  }
-
-  @if math.compatible($value, 1rem) {
-    $value: math.div($value, 1rem) * $nhsuk-root-font-size;
-  }
-
-  @return math.div($value, $context-font-size) * 1em;
-}
 
 /// Convert pixels to rem
 ///
