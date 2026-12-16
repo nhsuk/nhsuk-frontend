@@ -27,10 +27,16 @@
 }
 
 /// Common grid column styles
+///
+/// @param {Boolean} $width [true] - Whether to include full width default
 
-@mixin nhsuk-grid-column-common {
+@mixin nhsuk-grid-column-common($width: true) {
   box-sizing: border-box;
-  width: 100%;
+
+  @if $width {
+    width: nhsuk-grid-width(full);
+  }
+
   padding: 0 $nhsuk-gutter-half;
 }
 
@@ -86,9 +92,14 @@
     $from: $at;
   }
 
-  @include nhsuk-grid-column-common;
+  @if $from {
+    @include nhsuk-grid-column-common;
 
-  @media #{nhsuk-from-breakpoint($from)} {
+    @media #{nhsuk-from-breakpoint($from)} {
+      @include nhsuk-grid-column-width($width, $float);
+    }
+  } @else {
+    @include nhsuk-grid-column-common($width: false);
     @include nhsuk-grid-column-width($width, $float);
   }
 }
