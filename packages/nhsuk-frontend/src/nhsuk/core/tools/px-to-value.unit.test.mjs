@@ -213,6 +213,85 @@ describe('@function nhsuk-value', () => {
     })
   })
 
+  it.each(
+    [
+      {
+        value: '2rem',
+        adjustment: '8px',
+        expected: {
+          '%': 'calc(32% + 8px)',
+          'em': 'calc(2em + 8px)',
+          'pt': '30pt',
+          'px': '40px',
+          'rem': 'calc(2rem + 8px)'
+        }
+      },
+      {
+        value: '2rem',
+        adjustment: '1rem',
+        expected: {
+          '%': 'calc(32% + 1rem)',
+          'em': 'calc(2em + 1rem)',
+          'pt': 'calc(24pt + 1rem)',
+          'px': 'calc(32px + 1rem)',
+          'rem': '3rem'
+        }
+      },
+      {
+        value: '32px',
+        adjustment: '8px',
+        expected: {
+          '%': 'calc(32% + 8px)',
+          'em': 'calc(2em + 8px)',
+          'pt': '30pt',
+          'px': '40px',
+          'rem': 'calc(2rem + 8px)'
+        }
+      },
+      {
+        value: '32px',
+        adjustment: '1rem',
+        expected: {
+          '%': 'calc(32% + 1rem)',
+          'em': 'calc(2em + 1rem)',
+          'pt': 'calc(24pt + 1rem)',
+          'px': 'calc(32px + 1rem)',
+          'rem': '3rem'
+        }
+      }
+    ].flatMap(({ value, adjustment, expected }) => {
+      return Object.entries(expected).map(([unit, expected]) => ({
+        value,
+        unit,
+        adjustment,
+        expected
+      }))
+    })
+  )(
+    'converts value: $value into $unit with $adjustment adjustment',
+    async ({ value, unit, adjustment, expected }) => {
+      const sass = outdent`
+      @use "core/tools/px-to-value" as *;
+
+      .foo {
+        width: nhsuk-value(${value}, ${unit}, ${adjustment});
+      }
+    `
+
+      const results = compileStringAsync(sass, {
+        loadPaths: ['packages/nhsuk-frontend/src/nhsuk']
+      })
+
+      await expect(results).resolves.toMatchObject({
+        css: outdent`
+        .foo {
+          width: ${expected};
+        }
+      `
+      })
+    }
+  )
+
   it.each([
     {
       value: '0',
