@@ -6,6 +6,7 @@
 @use "../settings/breakpoints" as *;
 @use "../settings/warnings" as *;
 @use "px-to-em" as *;
+@use "px-to-value" as *;
 
 ////
 /// @group tools
@@ -44,12 +45,7 @@
 @function nhsuk-breakpoint-value($value, $breakpoints: $nhsuk-breakpoints) {
   // If $value is a number
   @if meta.type-of($value) == "number" {
-    // If the number is unitless, coerce it into a pixel value
-    @if math.is-unitless($value) {
-      $value: $value * 1px;
-    }
-
-    @return $value;
+    @return nhsuk-value($value, null);
   }
 
   // If $value is a string and exists as a key in in $breakpoints,
@@ -98,9 +94,11 @@
 
 @function nhsuk-from-breakpoint($from, $breakpoints: $nhsuk-breakpoints) {
   $value: nhsuk-breakpoint-value($from, $breakpoints);
+  $unit: math.unit($value);
 
-  @if meta.type-of($value) == "number" and math.unit($value) == "px" {
-    $value: nhsuk-em($value);
+  @if meta.type-of($value) == "number" and $unit == "px" {
+    // If it's a pixel value, convert it to ems.
+    $value: nhsuk-value($value, "em");
   }
 
   @return "(min-width: #{$value})";
@@ -143,15 +141,17 @@
 
 @function nhsuk-until-breakpoint($until, $breakpoints: $nhsuk-breakpoints) {
   $value: nhsuk-breakpoint-value($until, $breakpoints);
+  $unit: math.unit($value);
 
-  @if meta.type-of($value) == "number" and math.unit($value) == "px" {
+  @if meta.type-of($value) == "number" and $unit == "px" {
     // If it's a pixel value, convert it to ems.
-    $value: nhsuk-em($value);
+    $value: nhsuk-value($value, "em");
+    $unit: "em";
   }
 
   // If $value derives from a named breakpoint, additionally subtract .01em
-  @if meta.type-of($until) != "number" and math.unit($value) == "em" {
-    $value: $value - 0.01em;
+  @if meta.type-of($until) != "number" and $unit == "em" {
+    $value: nhsuk-value($value, $unit, -0.01em);
   }
 
   @return "(max-width: #{$value})";

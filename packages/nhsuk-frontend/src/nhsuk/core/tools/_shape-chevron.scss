@@ -2,6 +2,7 @@
 @use "sass:string";
 @use "../settings/globals" as *;
 @use "px-to-em" as *;
+@use "px-to-value" as *;
 
 ////
 /// Shape chevron
@@ -17,9 +18,7 @@
 /// @return {String} Height of chevron in rems
 
 @function nhsuk-chevron-size($font-size: $nhsuk-root-font-size) {
-  @if math.is-unitless($font-size) {
-    $font-size: $font-size * 1px;
-  }
+  $font-size: nhsuk-value($font-size, "px");
 
   // Get unitless chevron border width
   $border: math.div($nhsuk-chevron-border, 1px);
