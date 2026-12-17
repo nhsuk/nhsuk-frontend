@@ -27,7 +27,7 @@ describe('Breakpoints settings', () => {
       // Expect our mocked @warn function to have been called once with a single
       // argument, which should be the deprecation notice
       expect(logger.warn).toHaveBeenCalledWith(
-        'The `$nhsuk-show-breakpoints` variable is deprecated and is non-operational. It will be removed in the next major version.  To silence this warning, update $nhsuk-suppressed-warnings with key: "nhsuk-show-breakpoints"',
+        'The `$nhsuk-show-breakpoints` variable is deprecated and is non-operational. It will be removed in the next major version. To silence this warning, update $nhsuk-suppressed-warnings with key: "nhsuk-show-breakpoints"',
         expect.anything()
       )
     })

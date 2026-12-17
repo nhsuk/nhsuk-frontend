@@ -141,14 +141,14 @@ describe('@function nhsuk-from-breakpoint', () => {
     'allows you to target min-width using a numeric value: $value',
     async ({ value, expected }) => {
       const sass = outdent`
-      ${sassBootstrap}
+        ${sassBootstrap}
 
-      .foo {
-        @media #{nhsuk-from-breakpoint(${value})} {
-          color: red;
+        .foo {
+          @media #{nhsuk-from-breakpoint(${value})} {
+            color: red;
+          }
         }
-      }
-    `
+      `
 
       const results = compileStringAsync(sass, {
         loadPaths: ['packages/nhsuk-frontend/src/nhsuk']

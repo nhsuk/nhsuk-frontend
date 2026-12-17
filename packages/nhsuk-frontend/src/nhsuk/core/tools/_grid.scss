@@ -26,6 +26,24 @@
   @error "Unknown grid width `#{$key}`";
 }
 
+/// Common grid column styles
+
+@mixin nhsuk-grid-column-common {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 $nhsuk-gutter-half;
+}
+
+/// Generate grid column width styles
+///
+/// @param {String} $width [full] - Name of grid width (e.g. two-thirds)
+/// @param {String} $float [left] - Float direction
+
+@mixin nhsuk-grid-column-width($width: full, $float: left) {
+  width: nhsuk-grid-width($width);
+  float: $float;
+}
+
 /// Generate grid column styles
 ///
 /// Creates a grid column with standard gutter between the columns.
@@ -68,16 +86,9 @@
     $from: $at;
   }
 
-  box-sizing: border-box;
-
-  @if $from != tablet {
-    width: 100%;
-  }
-
-  padding: 0 $nhsuk-gutter-half;
+  @include nhsuk-grid-column-common;
 
   @media #{nhsuk-from-breakpoint($from)} {
-    width: nhsuk-grid-width($width);
-    float: $float;
+    @include nhsuk-grid-column-width($width, $float);
   }
 }
