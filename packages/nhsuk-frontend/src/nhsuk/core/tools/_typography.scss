@@ -9,8 +9,8 @@
 @use "../settings/globals" as *;
 @use "../settings/typography" as *;
 @use "../settings/warnings" as *;
-@use "functions" as *;
 @use "if" as *;
+@use "px-to-rem" as *;
 @use "sass-mq" as *;
 
 ////
