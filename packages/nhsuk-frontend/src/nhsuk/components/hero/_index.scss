@@ -97,7 +97,7 @@
       margin-right: auto;
       margin-left: auto;
 
-      @media #{nhsuk-from-breakpoint(375px)} and #{nhsuk-until-breakpoint(tablet)} {
+      @media #{nhsuk-from-breakpoint(mobile, $adjustment: 55px)} and #{nhsuk-until-breakpoint(tablet)} {
         max-width: 85%; // [15]
       }
 
@@ -239,7 +239,7 @@
         color: $nhsuk-print-text-colour;
       }
 
-      @media #{nhsuk-from-breakpoint(375px)} and #{nhsuk-until-breakpoint(desktop)} {
+      @media #{nhsuk-from-breakpoint(mobile, $adjustment: 55px)} and #{nhsuk-until-breakpoint(desktop)} {
         width: 85%; // [15]
       }
 
