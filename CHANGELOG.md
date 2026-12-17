@@ -58,6 +58,7 @@ We've made fixes to NHS.UK frontend in the following pull requests:
 - [#2265: Improve Sass helpers when converting px, pt, ems, rems etc](https://github.com/nhsuk/nhsuk-frontend/pull/2265)
 - [#2266: Allow Sass grid columns in pixels or without breakpoints](https://github.com/nhsuk/nhsuk-frontend/pull/2266)
 - [#2267: Allow Sass media query adjustments](https://github.com/nhsuk/nhsuk-frontend/pull/2267)
+- [#2268: Fix missing width overrides when `$nhsuk-grid-widths` is changed](https://github.com/nhsuk/nhsuk-frontend/pull/2268)
 
 ## 10.7.2 - 9 November 2026
 
