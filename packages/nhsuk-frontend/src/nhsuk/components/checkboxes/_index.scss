@@ -16,11 +16,11 @@
 ////
 
 @include nhsuk-exports("nhsuk/components/checkboxes") {
-  $nhsuk-touch-target-gutter: nhsuk-px-to-rem(4px);
-  $nhsuk-touch-target-size: $nhsuk-checkboxes-size + nhsuk-px-to-rem($nhsuk-touch-target-gutter);
+  $nhsuk-touch-target-gutter: nhsuk-rem(4px);
+  $nhsuk-touch-target-size: $nhsuk-checkboxes-size + nhsuk-rem($nhsuk-touch-target-gutter);
 
   .nhsuk-checkboxes {
-    margin: -$nhsuk-checkboxes-offset nhsuk-px-to-rem(-$nhsuk-checkboxes-offset);
+    margin: -$nhsuk-checkboxes-offset nhsuk-rem(-$nhsuk-checkboxes-offset);
     margin-right: 0;
   }
 
@@ -119,10 +119,10 @@
   // The check mark is a box with a border on the left and bottom side (└──),
   // rotated 45 degrees
   .nhsuk-checkboxes__label::after {
-    $check-mark-width: nhsuk-px-to-rem(22px);
-    $check-mark-height: nhsuk-px-to-rem(10px);
-    $check-mark-offset-x: math.percentage(math.div(nhsuk-px-to-rem(-0.44px), $check-mark-width));
-    $check-mark-offset-y: math.percentage(math.div(nhsuk-px-to-rem(0.7px), $check-mark-height));
+    $check-mark-width: nhsuk-rem(22px);
+    $check-mark-height: nhsuk-rem(10px);
+    $check-mark-offset-x: math.percentage(math.div(nhsuk-rem(-0.44px), $check-mark-width));
+    $check-mark-offset-y: math.percentage(math.div(nhsuk-rem(0.7px), $check-mark-height));
 
     content: "";
 
@@ -142,7 +142,7 @@
     transform: rotate(-45deg) translate(-50% + $check-mark-offset-x, -50% + $check-mark-offset-y);
 
     border: solid;
-    border-width: 0 0 nhsuk-px-to-rem(4px) nhsuk-px-to-rem(4px);
+    border-width: 0 0 nhsuk-rem(4px) nhsuk-rem(4px);
     // Fix bug in IE11 caused by transform rotate (-45deg).
     // See: alphagov/nhsuk_elements/issues/518
     border-top-color: transparent;
@@ -217,7 +217,7 @@
 
   .nhsuk-checkboxes__divider {
     width: $nhsuk-checkboxes-size;
-    margin: nhsuk-spacing(2) - $nhsuk-checkboxes-offset nhsuk-px-to-rem($nhsuk-checkboxes-offset);
+    margin: nhsuk-spacing(2) - $nhsuk-checkboxes-offset nhsuk-rem($nhsuk-checkboxes-offset);
     text-align: center;
     @include nhsuk-text-colour;
     @include nhsuk-font($size: 19);
@@ -228,7 +228,7 @@
   // =========================================================
 
   // Calculate the amount of padding needed to keep the border centered against the checkbox.
-  $conditional-border-padding: math.div($nhsuk-touch-target-size, 2) - nhsuk-px-to-rem($nhsuk-border-width-form-element);
+  $conditional-border-padding: math.div($nhsuk-touch-target-size, 2) - nhsuk-rem($nhsuk-border-width-form-element);
   // Move the border centered with the checkbox
   $conditional-margin-left: $conditional-border-padding;
   // Move the contents of the conditional inline with the label
@@ -239,7 +239,7 @@
     margin-bottom: $nhsuk-checkboxes-offset;
     margin-left: $conditional-margin-left;
     padding-left: $conditional-padding-left;
-    border-left: nhsuk-px-to-rem($nhsuk-border-width) solid nhsuk-colour("grey-3");
+    border-left: nhsuk-rem($nhsuk-border-width) solid nhsuk-colour("grey-3");
   }
 
   .nhsuk-checkboxes__conditional--hidden {
@@ -294,7 +294,7 @@
     // touch target [2]
     .nhsuk-checkboxes__label::before {
       top: $input-offset; // 2
-      left: nhsuk-px-to-rem($nhsuk-checkboxes-offset);
+      left: nhsuk-rem($nhsuk-checkboxes-offset);
       width: $nhsuk-checkboxes-small-size; // 1
       height: $nhsuk-checkboxes-small-size; // 1
     }
@@ -303,13 +303,13 @@
     //
     // Reduce the size of the check mark and re-align within the checkbox
     .nhsuk-checkboxes__label::after {
-      $check-mark-width: nhsuk-px-to-rem(12px);
-      $check-mark-height: nhsuk-px-to-rem(6px);
-      $check-mark-offset-x: math.percentage(math.div(nhsuk-px-to-rem(0.36px), $check-mark-width));
-      $check-mark-offset-y: math.percentage(math.div(nhsuk-px-to-rem(0.36px), $check-mark-height));
+      $check-mark-width: nhsuk-rem(12px);
+      $check-mark-height: nhsuk-rem(6px);
+      $check-mark-offset-x: math.percentage(math.div(nhsuk-rem(0.36px), $check-mark-width));
+      $check-mark-offset-y: math.percentage(math.div(nhsuk-rem(0.36px), $check-mark-height));
 
       top: $check-mark-height + $input-offset;
-      left: $check-mark-width + nhsuk-px-to-rem($nhsuk-checkboxes-offset);
+      left: $check-mark-width + nhsuk-rem($nhsuk-checkboxes-offset);
 
       width: $check-mark-width;
       height: $check-mark-height;
@@ -317,7 +317,7 @@
       // Align check mark to centre (offset for visual alignment)
       transform: rotate(-45deg) translate(-50% + $check-mark-offset-x, -50% + $check-mark-offset-y);
 
-      border-width: 0 0 nhsuk-px-to-rem(3px) nhsuk-px-to-rem(3px);
+      border-width: 0 0 nhsuk-rem(3px) nhsuk-rem(3px);
     }
 
     // Fix position of hint with small checkboxes
@@ -327,14 +327,14 @@
 
     // Align conditional reveals with small checkboxes
     .nhsuk-checkboxes__conditional {
-      margin-left: $conditional-border-padding - $input-offset + nhsuk-px-to-rem($nhsuk-checkboxes-offset);
+      margin-left: $conditional-border-padding - $input-offset + nhsuk-rem($nhsuk-checkboxes-offset);
       padding-left: $conditional-border-padding + $nhsuk-checkboxes-label-padding-left-right -
-        $input-offset - nhsuk-px-to-rem($nhsuk-checkboxes-offset);
+        $input-offset - nhsuk-rem($nhsuk-checkboxes-offset);
     }
 
     .nhsuk-checkboxes__divider {
       width: $nhsuk-checkboxes-small-size;
-      margin: nhsuk-spacing(1) - $nhsuk-checkboxes-offset nhsuk-px-to-rem($nhsuk-checkboxes-offset);
+      margin: nhsuk-spacing(1) - $nhsuk-checkboxes-offset nhsuk-rem($nhsuk-checkboxes-offset);
     }
 
     // Hover state for small checkboxes.

@@ -128,14 +128,14 @@
   }
 
   .nhsuk-hero--image:not(.nhsuk-hero--image-description) {
-    min-height: nhsuk-px-to-rem(192px);
+    min-height: nhsuk-rem(192px);
 
     @media print {
       min-height: 0; // [4]
     }
 
     @media #{nhsuk-from-breakpoint(tablet)} {
-      min-height: nhsuk-px-to-rem(264px); // [5]
+      min-height: nhsuk-rem(264px); // [5]
     }
   }
 
@@ -149,11 +149,11 @@
     display: block;
 
     position: absolute;
-    bottom: nhsuk-px-to-rem(-10px); // [8]
-    left: nhsuk-px-to-rem(32px); // [9]
+    bottom: nhsuk-rem(-10px); // [8]
+    left: nhsuk-rem(32px); // [9]
 
-    width: nhsuk-px-to-rem(20px); // [8]
-    height: nhsuk-px-to-rem(20px); // [8]
+    width: nhsuk-rem(20px); // [8]
+    height: nhsuk-rem(20px); // [8]
 
     overflow: hidden;
 
@@ -173,7 +173,7 @@
 
       transform: rotate(45deg); // [10]
 
-      border: solid nhsuk-px-to-rem(32px) $nhsuk-brand-colour; // [8]
+      border: solid nhsuk-rem(32px) $nhsuk-brand-colour; // [8]
     }
 
     @media print {
@@ -181,7 +181,7 @@
     }
 
     @media #{nhsuk-from-breakpoint(tablet)} {
-      left: nhsuk-px-to-rem(32px); // [9]
+      left: nhsuk-rem(32px); // [9]
     }
 
     @media screen and (forced-colors: active), (-ms-high-contrast: active) {
@@ -208,10 +208,10 @@
   //  Hero component image description styles
 
   .nhsuk-hero--image-description {
-    margin-bottom: nhsuk-spacing(5, $adjustment: nhsuk-px-to-rem(24px)); // [16]
+    margin-bottom: nhsuk-spacing(5, $adjustment: nhsuk-rem(24px)); // [16]
 
     @media #{nhsuk-from-breakpoint(tablet)} {
-      margin-bottom: nhsuk-spacing(8, $adjustment: nhsuk-px-to-rem(24px)); // [16]
+      margin-bottom: nhsuk-spacing(8, $adjustment: nhsuk-rem(24px)); // [16]
     }
 
     .nhsuk-hero__content,
@@ -225,7 +225,7 @@
       bottom: nhsuk-spacing(-4);
 
       margin-top: nhsuk-spacing(5);
-      margin-bottom: nhsuk-px-to-rem(24px); // [8]
+      margin-bottom: nhsuk-rem(24px); // [8]
 
       color: $nhsuk-reverse-text-colour;
       background-color: $nhsuk-brand-colour;

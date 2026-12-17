@@ -26,11 +26,11 @@
 
   .nhsuk-icon {
     position: relative;
-    top: nhsuk-px-to-rem(-1px);
+    top: nhsuk-rem(-1px);
 
-    width: nhsuk-px-to-rem($nhsuk-icon-size-small);
-    height: nhsuk-px-to-rem($nhsuk-icon-size-small);
-    margin-right: nhsuk-px-to-rem(4px);
-    margin-left: nhsuk-px-to-rem(-4px);
+    width: nhsuk-rem($nhsuk-icon-size-small);
+    height: nhsuk-rem($nhsuk-icon-size-small);
+    margin-right: nhsuk-rem(4px);
+    margin-left: nhsuk-rem(-4px);
   }
 }

@@ -16,10 +16,10 @@
 ////
 
 @include nhsuk-exports("nhsuk/components/action-link") {
-  $_small-icon-size: nhsuk-px-to-rem($nhsuk-icon-size);
+  $_small-icon-size: nhsuk-rem($nhsuk-icon-size);
   $_small-icon-spacing: math.div($_small-icon-size, 10);
 
-  $_large-icon-size: nhsuk-px-to-rem(36px);
+  $_large-icon-size: nhsuk-rem(36px);
   $_large-icon-spacing: math.div($_large-icon-size, 10);
 
   .nhsuk-action-link {

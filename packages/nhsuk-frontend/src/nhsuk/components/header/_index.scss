@@ -112,7 +112,7 @@
   // Service logo (and optional name)
 
   .nhsuk-header__logo {
-    min-width: nhsuk-px-to-rem(100px);
+    min-width: nhsuk-rem(100px);
     // stylelint-disable-next-line declaration-property-value-keyword-no-deprecated
     height: intrinsic;
   }
@@ -128,7 +128,7 @@
 
     // Always reserve space for service name when inline
     .nhsuk-header--inline & {
-      flex-basis: nhsuk-px-to-rem(220px);
+      flex-basis: nhsuk-rem(220px);
       flex-grow: 999;
     }
 
@@ -191,8 +191,8 @@
       position: absolute;
       top: 0.2rem;
 
-      width: nhsuk-px-to-rem(100px);
-      height: nhsuk-px-to-rem(40px);
+      width: nhsuk-rem(100px);
+      height: nhsuk-rem(40px);
 
       border-bottom: 0.1rem solid currentcolor;
     }
@@ -219,14 +219,14 @@
     overflow: hidden;
 
     border: 1px solid nhsuk-shade($nhsuk-brand-colour, 20%);
-    border-radius: nhsuk-px-to-rem($nhsuk-border-radius);
+    border-radius: nhsuk-rem($nhsuk-border-radius);
 
     background-color: nhsuk-shade($nhsuk-brand-colour, 20%);
 
     .nhsuk-icon--user {
       flex-shrink: 0;
-      width: nhsuk-px-to-rem(24px);
-      height: nhsuk-px-to-rem(24px);
+      width: nhsuk-rem(24px);
+      height: nhsuk-rem(24px);
     }
 
     .nhsuk-header--inline & {
@@ -331,8 +331,8 @@
     }
 
     .nhsuk-icon--search {
-      width: nhsuk-px-to-rem(28px);
-      height: nhsuk-px-to-rem(28px);
+      width: nhsuk-rem(28px);
+      height: nhsuk-rem(28px);
     }
   }
 
@@ -361,7 +361,7 @@
     padding-right: $_header-item-padding - $nhsuk-border-width-form-element;
     padding-left: $_header-item-padding - $nhsuk-border-width-form-element;
 
-    border-radius: nhsuk-px-to-rem($nhsuk-border-radius) 0 0 nhsuk-px-to-rem($nhsuk-border-radius);
+    border-radius: nhsuk-rem($nhsuk-border-radius) 0 0 nhsuk-rem($nhsuk-border-radius);
     border-color: transparent;
 
     background-color: $nhsuk-input-background-colour;
@@ -404,7 +404,7 @@
     padding: 0 nhsuk-spacing(2) - 1px;
 
     border: 1px solid transparent;
-    border-radius: 0 nhsuk-px-to-rem($nhsuk-border-radius) nhsuk-px-to-rem($nhsuk-border-radius) 0;
+    border-radius: 0 nhsuk-rem($nhsuk-border-radius) nhsuk-rem($nhsuk-border-radius) 0;
 
     color: $nhsuk-brand-colour;
     background-color: $nhsuk-header-item-button-colour;
@@ -773,14 +773,14 @@
 
   .nhsuk-header--organisation {
     .nhsuk-header__logo {
-      width: nhsuk-px-to-rem(60px);
+      width: nhsuk-rem(60px);
       min-width: auto;
-      height: nhsuk-px-to-rem(24px);
-      margin-bottom: nhsuk-px-to-rem(6px);
+      height: nhsuk-rem(24px);
+      margin-bottom: nhsuk-rem(6px);
 
       @media #{nhsuk-from-breakpoint(tablet)} {
-        width: nhsuk-px-to-rem(80px);
-        height: nhsuk-px-to-rem(32px);
+        width: nhsuk-rem(80px);
+        height: nhsuk-rem(32px);
       }
     }
 
@@ -789,12 +789,12 @@
 
       // Adjust SVG logo underline position
       &:has(svg):not(:focus):hover::before {
-        width: nhsuk-px-to-rem(60px);
-        height: nhsuk-px-to-rem(24px);
+        width: nhsuk-rem(60px);
+        height: nhsuk-rem(24px);
 
         @media #{nhsuk-from-breakpoint(tablet)} {
-          width: nhsuk-px-to-rem(80px);
-          height: nhsuk-px-to-rem(32px);
+          width: nhsuk-rem(80px);
+          height: nhsuk-rem(32px);
         }
       }
     }
@@ -815,17 +815,17 @@
   }
 
   .nhsuk-header__organisation-logo {
-    width: nhsuk-px-to-rem(280px);
+    width: nhsuk-rem(280px);
     height: auto;
     border: 0;
 
     @media #{nhsuk-until-breakpoint(450px)} {
-      max-width: nhsuk-px-to-rem(150px);
+      max-width: nhsuk-rem(150px);
     }
 
     &[src$=".svg"] {
-      width: nhsuk-px-to-rem(220px);
-      max-width: nhsuk-px-to-rem(220px);
+      width: nhsuk-rem(220px);
+      max-width: nhsuk-rem(220px);
     }
   }
 

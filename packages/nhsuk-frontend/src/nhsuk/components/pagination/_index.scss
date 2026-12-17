@@ -47,7 +47,7 @@
     text-align: left;
 
     .nhsuk-icon {
-      left: nhsuk-px-to-rem(-6px);
+      left: nhsuk-rem(-6px);
     }
 
     .nhsuk-pagination__title {
@@ -61,7 +61,7 @@
     text-align: right;
 
     .nhsuk-icon {
-      right: nhsuk-px-to-rem(-6px);
+      right: nhsuk-rem(-6px);
     }
 
     .nhsuk-pagination__title {
@@ -169,8 +169,8 @@
 
     position: relative;
 
-    min-width: nhsuk-px-to-rem(45px); // Set size using rems to make the icon scale with text
-    min-height: nhsuk-px-to-rem(45px);
+    min-width: nhsuk-rem(45px); // Set size using rems to make the icon scale with text
+    min-height: nhsuk-rem(45px);
     margin: 0;
     padding: nhsuk-spacing(2);
 
