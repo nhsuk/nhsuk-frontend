@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "sass:math";
 
 @use "../settings/globals" as *;
@@ -7,12 +8,12 @@
 /// @group tools
 ////
 
-/// Convert pixels to rem
+/// Convert to rem
 ///
 /// The $nhsuk-root-font-size (defined in settings/_globals.scss)
 /// must be configured to match the font-size of your root (html) element
 ///
-/// @param {Number} $value - Length in pixels
+/// @param {Number} $value - Length in pixels, points, ems or rems
 /// @return {Number} Length in rems
 ///
 /// @example scss
@@ -20,15 +21,27 @@
 ///
 
 @function nhsuk-rem($value) {
+  $unit: math.unit($value);
+
   @if math.is-unitless($value) {
     $value: $value * 1px;
   }
 
-  @if math.compatible($value, 1rem) {
-    @return $value;
+  @if math.compatible($value, 1em) {
+    $value: math.div($value, 1em) * $nhsuk-root-font-size;
+  } @else if math.compatible($value, 1rem) {
+    $value: math.div($value, 1rem) * $nhsuk-root-font-size;
   }
 
-  @return math.div($value, $nhsuk-root-font-size) * 1rem;
+  @if list.index(("0px", "0"), #{$value}) {
+    @return 0;
+  }
+
+  @if math.compatible($value, 1px) {
+    @return math.div($value, $nhsuk-root-font-size) * 1rem;
+  }
+
+  @error "Unknown unit `#{$unit}`";
 }
 
 /// Convert pixels to rem (deprecated)
