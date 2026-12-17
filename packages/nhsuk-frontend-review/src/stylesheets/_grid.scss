@@ -2,6 +2,6 @@
 
 .app-grid-column-one-half-at-tablet {
   @media #{nhsuk-until-breakpoint(desktop)} {
-    @include nhsuk-grid-column(one-half, $at: tablet);
+    @include nhsuk-grid-column(one-half, $from: tablet);
   }
 }
