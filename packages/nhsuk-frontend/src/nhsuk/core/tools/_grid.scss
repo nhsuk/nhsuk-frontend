@@ -1,6 +1,7 @@
 @use "sass:map";
 @use "sass:math";
 @use "../settings/globals" as *;
+@use "../settings/warnings" as *;
 @use "mixins" as *;
 @use "sass-mq" as *;
 
@@ -32,12 +33,13 @@
 /// Grid widths are defined in the `$nhsuk-grid-widths` map.
 ///
 /// By default the column width changes from 100% to specified width at the
-/// 'desktop' breakpoint, but other breakpoints can be specified using the `$at`
-/// parameter.
+/// 'desktop' breakpoint, but other breakpoints can be specified using the
+/// `$from` parameter.
 ///
-/// @param {String} $width [full] name of a grid width from $nhsuk-grid-widths
-/// @param {String} $float [left] left | right
-/// @param {String} $at [desktop] - mobile | tablet | desktop | any custom breakpoint
+/// @param {String} $width [full] - name of a grid width from $nhsuk-grid-widths
+/// @param {String} $float [left] - left | right
+/// @param {String} $from [desktop] - mobile | tablet | desktop | any custom breakpoint
+/// @param {String} $at [null] - Deprecated
 ///
 /// @example scss - Default
 ///   .nhsuk-grid-column-two-thirds {
@@ -45,8 +47,8 @@
 ///   }
 ///
 /// @example scss - Customising the breakpoint where width percentage is applied
-///   .nhsuk-grid-column-one-half-at-tablet {
-///     @include nhsuk-grid-column(one-half, $at: tablet);
+///   .nhsuk-grid-column-one-half-from-tablet {
+///     @include nhsuk-grid-column(one-half, $from: tablet);
 ///   }
 ///
 /// @example scss - Customising the float direction
@@ -56,16 +58,25 @@
 ///
 /// @link https://github.com/alphagov/govuk-frontend Original code taken from GDS (Government Digital Service)
 
-@mixin nhsuk-grid-column($width: full, $float: left, $at: desktop) {
+@mixin nhsuk-grid-column($width: full, $float: left, $from: desktop, $at: null) {
+  @if $at {
+    @include nhsuk-warning(
+      "nhsuk-grid-column-at",
+      "nhsuk-grid-column `$at` parameter is deprecated. Use `$from` instead."
+    );
+
+    $from: $at;
+  }
+
   box-sizing: border-box;
 
-  @if $at != tablet {
+  @if $from != tablet {
     width: 100%;
   }
 
   padding: 0 $nhsuk-gutter-half;
 
-  @media #{nhsuk-from-breakpoint($at)} {
+  @media #{nhsuk-from-breakpoint($from)} {
     width: nhsuk-grid-width($width);
     float: $float;
   }
