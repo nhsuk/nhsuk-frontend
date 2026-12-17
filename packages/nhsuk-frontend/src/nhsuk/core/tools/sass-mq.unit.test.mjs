@@ -166,31 +166,51 @@ describe('@function nhsuk-from-breakpoint', () => {
     }
   )
 
-  it('allows you to target min-width using a predefined breakpoint', async () => {
-    const sass = outdent`
-      ${sassBootstrap}
+  it.each([
+    {
+      value: 'mobile',
+      expected: '6.875em'
+    },
+    {
+      value: 'tablet',
+      expected: '13.75em'
+    },
+    {
+      value: 'desktop',
+      expected: '20.625em'
+    },
+    {
+      value: 'large-desktop',
+      expected: '27.5em'
+    }
+  ])(
+    'allows you to target min-width using a predefined breakpoint $value',
+    async ({ value, expected }) => {
+      const sass = outdent`
+        ${sassBootstrap}
 
-      .foo {
-        @media #{nhsuk-from-breakpoint(mobile)} {
-          color: red;
-        }
-      }
-    `
-
-    const results = compileStringAsync(sass, {
-      loadPaths: ['packages/nhsuk-frontend/src/nhsuk']
-    })
-
-    await expect(results).resolves.toMatchObject({
-      css: outdent`
-        @media (min-width: 6.875em) {
-          .foo {
+        .foo {
+          @media #{nhsuk-from-breakpoint(${value})} {
             color: red;
           }
         }
       `
-    })
-  })
+
+      const results = compileStringAsync(sass, {
+        loadPaths: ['packages/nhsuk-frontend/src/nhsuk']
+      })
+
+      await expect(results).resolves.toMatchObject({
+        css: outdent`
+          @media (min-width: ${expected}) {
+            .foo {
+              color: red;
+            }
+          }
+        `
+      })
+    }
+  )
 })
 
 describe('@function nhsuk-until-breakpoint', () => {
@@ -240,31 +260,51 @@ describe('@function nhsuk-until-breakpoint', () => {
     }
   )
 
-  it('allows you to target max-width using a predefined breakpoint', async () => {
-    const sass = outdent`
-      ${sassBootstrap}
+  it.each([
+    {
+      value: 'mobile',
+      expected: '6.865em'
+    },
+    {
+      value: 'tablet',
+      expected: '13.74em'
+    },
+    {
+      value: 'desktop',
+      expected: '20.615em'
+    },
+    {
+      value: 'large-desktop',
+      expected: '27.49em'
+    }
+  ])(
+    'allows you to target max-width using a predefined breakpoint $value',
+    async ({ value, expected }) => {
+      const sass = outdent`
+        ${sassBootstrap}
 
-      .foo {
-        @media #{nhsuk-until-breakpoint(mobile)} {
-          color: red;
-        }
-      }
-    `
-
-    const results = compileStringAsync(sass, {
-      loadPaths: ['packages/nhsuk-frontend/src/nhsuk']
-    })
-
-    await expect(results).resolves.toMatchObject({
-      css: outdent`
-        @media (max-width: 6.865em) {
-          .foo {
+        .foo {
+          @media #{nhsuk-until-breakpoint(${value})} {
             color: red;
           }
         }
       `
-    })
-  })
+
+      const results = compileStringAsync(sass, {
+        loadPaths: ['packages/nhsuk-frontend/src/nhsuk']
+      })
+
+      await expect(results).resolves.toMatchObject({
+        css: outdent`
+          @media (max-width: ${expected}) {
+            .foo {
+              color: red;
+            }
+          }
+        `
+      })
+    }
+  )
 })
 
 describe('@mixin nhsuk-media-query', () => {
