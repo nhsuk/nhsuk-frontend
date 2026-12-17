@@ -6,7 +6,7 @@
 @use "sass:math";
 @use "sass:meta";
 @use "../settings/spacing" as *;
-@use "px-to-rem" as *;
+@use "px-to-value" as *;
 @use "sass-mq" as *;
 
 ////
@@ -70,17 +70,7 @@
     $spacing-value: $spacing-value * -1;
   }
 
-  @if $unit == "rem" {
-    $spacing-value: nhsuk-rem($spacing-value);
-  }
-
-  @if $adjustment {
-    @if not math.compatible($spacing-value, $adjustment) {
-      $spacing-value: calc($spacing-value + $adjustment);
-    } @else {
-      $spacing-value: $spacing-value + $adjustment;
-    }
-  }
+  $spacing-value: nhsuk-value($spacing-value, $unit, $adjustment);
 
   @if $important == true {
     $spacing-value: $spacing-value !important;
@@ -169,17 +159,7 @@
       $breakpoint-value: $breakpoint-value * -1;
     }
 
-    @if $unit == "rem" {
-      $breakpoint-value: nhsuk-rem($breakpoint-value);
-    }
-
-    @if $adjustment {
-      @if not math.compatible($breakpoint-value, $adjustment) {
-        $breakpoint-value: calc($breakpoint-value + $adjustment);
-      } @else {
-        $breakpoint-value: $breakpoint-value + $adjustment;
-      }
-    }
+    $breakpoint-value: nhsuk-value($breakpoint-value, $unit, $adjustment);
 
     @if $important == true {
       $breakpoint-value: $breakpoint-value !important;
