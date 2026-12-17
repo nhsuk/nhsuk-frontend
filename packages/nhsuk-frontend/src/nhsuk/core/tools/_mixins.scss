@@ -5,6 +5,7 @@
 @use "../settings/colours-applied" as *;
 @use "../settings/warnings" as *;
 @use "../helpers" as *;
+@use "if" as *;
 @use "sass-mq" as *;
 @use "spacing" as *;
 @use "typography" as *;
@@ -75,38 +76,28 @@
 /// @access private
 
 @mixin _nhsuk-visually-hide-content($important: true) {
-  $properties: (
-    "position": absolute,
+  position: absolute nhsuk-if($important, !important);
 
-    "width": 1px,
-    "height": 1px,
+  width: 1px nhsuk-if($important, !important);
+  height: 1px nhsuk-if($important, !important);
+  // If margin is set to a negative value it can cause text to be announced in
+  // the wrong order in VoiceOver for OSX
+  margin: 0 nhsuk-if($important, !important);
+  padding: 0 nhsuk-if($important, !important);
 
-    // If margin is set to a negative value it can cause text to be announced in
-    // the wrong order in VoiceOver for OSX
-    "margin": 0,
-    "padding": 0,
+  overflow: hidden nhsuk-if($important, !important);
 
-    "overflow": hidden,
+  // `clip` is needed for IE11 support
+  // stylelint-disable-next-line property-no-deprecated
+  clip: rect(0 0 0 0) nhsuk-if($important, !important);
+  clip-path: inset(50%) nhsuk-if($important, !important);
 
-    // `clip` is needed for IE11 support
-    "clip": rect(0 0 0 0),
-    "clip-path": inset(50%),
-    "border": 0,
+  border: 0 nhsuk-if($important, !important);
 
-    // For long content, line feeds are not interpreted as spaces and small width
-    // causes content to wrap 1 word per line:
-    // https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
-    "white-space": nowrap
-  );
-
-  // Workaround to avoid deprecated `if()` function
-  @each $property, $value in $properties {
-    @if $important == true {
-      #{$property}: $value !important;
-    } @else {
-      #{$property}: $value;
-    }
-  }
+  // For long content, line feeds are not interpreted as spaces and small width
+  // causes content to wrap 1 word per line:
+  // https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
+  white-space: nowrap nhsuk-if($important, !important);
 
   // Prevent users from selecting or copying visually-hidden text. This prevents
   // a user unintentionally copying more text than they intended and needing to
@@ -197,33 +188,23 @@
     "visually-shown is deprecated. Use @media queries to apply `visually-hidden` instead."
   );
 
-  $properties: (
-    "position": static,
+  position: static nhsuk-if($important, !important);
 
-    "width": auto,
-    "height": auto,
-    "margin": 0,
-    "padding": 0,
+  width: auto nhsuk-if($important, !important);
+  height: auto nhsuk-if($important, !important);
+  margin: 0 nhsuk-if($important, !important);
+  padding: 0 nhsuk-if($important, !important);
 
-    "overflow": visible,
+  overflow: visible nhsuk-if($important, !important);
 
-    "clip": auto,
-    "clip-path": none,
+  // stylelint-disable-next-line property-no-deprecated
+  clip: auto nhsuk-if($important, !important);
+  clip-path: none nhsuk-if($important, !important);
 
-    "border": none,
+  border: none nhsuk-if($important, !important);
 
-    "white-space": normal,
-    "user-select": auto
-  );
-
-  // Workaround to avoid deprecated `if()` function
-  @each $property, $value in $properties {
-    @if $important == true {
-      #{$property}: $value !important;
-    } @else {
-      #{$property}: $value;
-    }
-  }
+  white-space: normal nhsuk-if($important, !important);
+  user-select: auto nhsuk-if($important, !important);
 
   @if $display {
     display: $display;
@@ -590,11 +571,7 @@
   }
 
   @media print {
-    @if $important == true {
-      display: none !important;
-    } @else {
-      display: none;
-    }
+    display: none nhsuk-if($important, !important);
   }
 }
 
