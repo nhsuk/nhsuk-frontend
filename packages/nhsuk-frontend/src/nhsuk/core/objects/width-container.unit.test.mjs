@@ -45,7 +45,7 @@ describe('Page width container', () => {
               }
             }
           }
-          @media (min-width: 1264px) {
+          @media (min-width: 79em) {
             .app-width-container--wide {
               margin-right: auto;
               margin-left: auto;
