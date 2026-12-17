@@ -168,7 +168,7 @@ describe('Spacing settings', () => {
         css: outdent`
           .foo {
             top: 0;
-            left: 0rem;
+            left: 0;
           }
         `
       })

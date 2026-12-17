@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "sass:math";
 
 @use "../settings/globals" as *;
@@ -6,18 +7,21 @@
 /// @group tools
 ////
 
-/// Convert pixels to em
+/// Convert to em
 ///
-/// @param {Number} $value - Length in pixels
+/// @param {Number} $value - Length in pixels, points, ems or rems
 /// @param {Number} $context-font-size [$nhsuk-root-font-size] - Font size of element
 /// @return {Number} Length in ems
 ///
 /// @example scss
-///   nhsuk-em(20px, $nhsuk-root-font-size);
+///   nhsuk-em(16px);
+///   nhsuk-em(16px, 32px);
 ///
 /// @link https://github.com/alphagov/govuk-frontend Original code taken from GDS (Government Digital Service)
 
 @function nhsuk-em($value, $context-font-size: $nhsuk-root-font-size) {
+  $unit: math.unit($value);
+
   @if math.is-unitless($value) {
     $value: $value * 1px;
   }
@@ -26,9 +30,19 @@
     $context-font-size: $context-font-size * 1px;
   }
 
-  @if math.compatible($value, 1rem) {
+  @if math.compatible($value, 1em) {
+    $value: math.div($value, 1em) * $nhsuk-root-font-size;
+  } @else if math.compatible($value, 1rem) {
     $value: math.div($value, 1rem) * $nhsuk-root-font-size;
   }
 
-  @return math.div($value, $context-font-size) * 1em;
+  @if list.index(("0px", "0"), #{$value}) {
+    @return 0;
+  }
+
+  @if math.compatible($value, 1px) {
+    @return math.div($value, $context-font-size) * 1em;
+  }
+
+  @error "Unknown unit `#{$unit}`";
 }
