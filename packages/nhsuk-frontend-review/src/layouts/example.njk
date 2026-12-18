@@ -13,7 +13,42 @@
 {% block header %}{% endblock %}
 {% block skipLink %}{% endblock %}
 
+{% block beforeContent %}
+  {{ breadcrumb({
+    id: "preview-breadcrumb",
+    items: [
+      {
+        text: "NHS.UK frontend",
+        href: baseUrl
+      },
+      {
+        text: "Components",
+        href: baseUrl ~ "#components"
+      },
+      {
+        text: name,
+        href: baseUrl ~ "/components/" ~ component
+      }
+    ]
+  }) }}
+{% endblock %}
+
 {% block content %}
+  <div class="nhsuk-grid-row" id="preview-heading">
+    <div class="nhsuk-grid-column-full">
+      <div class="nhsuk-u-reading-width">
+        <h1 class="nhsuk-heading-m">{{ pageHeading }}</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="nhsuk-grid-row" id="preview-disclaimer">
+    <div class="nhsuk-grid-column-two-thirds">
+      <p class="nhsuk-body">These examples are used for automated tests and may not follow <a href="https://service-manual.nhs.uk">service manual</a> best practice.</p>
+      <hr class="nhsuk-section-break nhsuk-section-break--xl nhsuk-section-break--visible">
+    </div>
+  </div>
+
   <div class="nhsuk-grid-row">
     <div class="{{ classNamesColumn | default("nhsuk-grid-column-two-thirds", true) }}">
       {% block example %}{% endblock %}

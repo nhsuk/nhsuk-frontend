@@ -20,6 +20,9 @@ export async function axe(page, overrides = {}, options) {
   const reporter = new AxePuppeteer(page)
     .setLegacyMode(true) // Share single page via iframe
     .include('body')
+    .exclude('#preview-breadcrumb')
+    .exclude('#preview-disclaimer')
+    .exclude('#preview-heading')
 
   /**
    * Shared options for NHS.UK frontend
