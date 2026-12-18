@@ -72,7 +72,7 @@
   {{- slotStart -}}
 
   {%- if hasContent and hasVisuallyHidden -%}
-    <span class="nhsuk-u-accessibly-hidden" aria-hidden="true">
+    <span class="nhsuk-u-accessibly-hidden" aria-hidden="true" hidden>
       {{- innerHtml | safe -}}
     </span>
   {%- else %}
