@@ -41,7 +41,6 @@
 {%- endset %}
 
 {%- set hasContent = true if contentHtml or contentText | length else false %}
-{%- set hasContentSlots = true if slotStart | length or slotEnd | length else false %}
 
 {%- set visuallyHiddenInnerHtml = visuallyHidden.html %}
 {%- set visuallyHiddenInnerText = nhsukContent({ text: visuallyHidden.text }) if
@@ -95,20 +94,9 @@
   {{- slotEnd -}}
 {% endset %}
 
-{%- if visuallyHidden.placement == "before" %}
-  {{- visuallyHiddenHtml | safe | trim -}}
-
-  {{- "\n" | safe if hasContent or hasContentSlots -}}
-{% endif %}
-
 {{- innerHtml | safe -}}
 
-{% if visuallyHidden.placement == "after" %}
-  {{- "\n" | safe if hasContent or hasContentSlots -}}
-
-  {{- visuallyHiddenHtml | safe | trim -}}
 {% endif %}
-{%- endif %}
 
 {{- slotAfter -}}
 
