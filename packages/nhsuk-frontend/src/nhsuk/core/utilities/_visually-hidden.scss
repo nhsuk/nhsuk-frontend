@@ -8,7 +8,8 @@
 /// @group utilities
 ///
 /// @example html
-///   <span class="nhsuk-u-visually-hidden">Error:</span>
+///   <span class="nhsuk-u-accessibly-hidden" aria-hidden="true" hidden>Enter your full name</span>
+///   <span class="nhsuk-u-visually-hidden">Error: Enter your full name</span>
 ////
 
 .nhsuk-u-visually-hidden {
