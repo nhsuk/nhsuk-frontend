@@ -105,11 +105,12 @@ export const compile = task.name('html:render', async () => {
       // Prefix with description, e.g. 'small with hint'
       const exampleName = `${fixture.description ?? ''} ${fixture.name}`.trim()
       const exampleHtml = `{% raw %}${html}{% endraw %}`
+      const pageHeading = `${name} ${exampleName}`
 
       // Render component example into layout
       const templateHtml = renderTemplate('layouts/preview.njk', {
         blocks: { example: exampleHtml },
-        context: { ...context, pageHeading: `${name} ${exampleName}`, options },
+        context: { ...context, ...data, pageHeading, options },
         env
       })
 

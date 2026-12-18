@@ -103,6 +103,13 @@ module.exports = {
   resembleOutputOptions: {
     ignoreAntialiasing: true
   },
+  scenarioDefaults: {
+    removeSelectors: [
+      '#preview-breadcrumb',
+      '#preview-disclaimer',
+      '#preview-heading'
+    ]
+  },
   scenarios,
   viewports: screenshots.getViewports(['mobile', 'desktop'])
 }

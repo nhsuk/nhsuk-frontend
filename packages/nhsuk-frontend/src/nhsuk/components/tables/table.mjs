@@ -349,6 +349,13 @@ export class Table extends ConfigurableComponent {
 
     const $clone = /** @type {HTMLElement} */ ($cell.cloneNode(true))
 
+    // Remove elements hidden from the accessibility tree
+    for (const $hidden of Array.from(
+      $clone.querySelectorAll('[aria-hidden="true"]')
+    )) {
+      $hidden.remove()
+    }
+
     // Append spaces around elements unless known to be inline
     for (const $element of Array.from($clone.querySelectorAll('*'))) {
       if (!$element.matches('a, abbr, code, em, span, strong')) {
