@@ -345,7 +345,7 @@ describe('Macro: Content', () => {
           visuallyHidden: 'details for Zadie Munroe'
         },
         expected: outdent`
-          <span aria-hidden="true">Change</span><span class="nhsuk-u-visually-hidden">Change details for Zadie Munroe</span>
+          <span class="nhsuk-u-accessibly-hidden" aria-hidden="true">Change</span><span class="nhsuk-u-visually-hidden">Change details for Zadie Munroe</span>
         `
       },
       {
@@ -355,7 +355,7 @@ describe('Macro: Content', () => {
           visuallyHiddenText: 'details for Zadie Munroe'
         },
         expected: outdent`
-          <span aria-hidden="true">Change</span><span class="nhsuk-u-visually-hidden">Change details for Zadie Munroe</span>
+          <span class="nhsuk-u-accessibly-hidden" aria-hidden="true">Change</span><span class="nhsuk-u-visually-hidden">Change details for Zadie Munroe</span>
         `
       },
       {
@@ -394,7 +394,7 @@ describe('Macro: Content', () => {
           }
         },
         expected: outdent`
-          <span aria-hidden="true">Enter your date of birth</span><span class="nhsuk-u-visually-hidden">Error: Enter your date of birth</span>
+          <span class="nhsuk-u-accessibly-hidden" aria-hidden="true">Enter your date of birth</span><span class="nhsuk-u-visually-hidden">Error: Enter your date of birth</span>
         `
       },
       {
@@ -414,7 +414,7 @@ describe('Macro: Content', () => {
         },
         expected: outdent`
           [Before]
-          Start–<span aria-hidden="true">Enter your date of birth</span><span class="nhsuk-u-visually-hidden">Error: Enter your date of birth</span>–End
+          Start–<span class="nhsuk-u-accessibly-hidden" aria-hidden="true">Enter your date of birth</span><span class="nhsuk-u-visually-hidden">Error: Enter your date of birth</span>–End
           [After]
         `
       },
@@ -460,7 +460,7 @@ describe('Macro: Content', () => {
           }
         },
         expected: outdent`
-          <span aria-hidden="true">Enter your date of birth</span><span class="nhsuk-u-visually-hidden">Enter your date of birth (Karen Francis)</span>
+          <span class="nhsuk-u-accessibly-hidden" aria-hidden="true">Enter your date of birth</span><span class="nhsuk-u-visually-hidden">Enter your date of birth (Karen Francis)</span>
         `
       },
       {
@@ -492,7 +492,7 @@ describe('Macro: Content', () => {
         },
         expected: outdent`
           [Before]
-          Start–<span aria-hidden="true">Enter your date of birth</span><span class="nhsuk-u-visually-hidden">Enter your date of birth (Karen Francis)</span>–End
+          Start–<span class="nhsuk-u-accessibly-hidden" aria-hidden="true">Enter your date of birth</span><span class="nhsuk-u-visually-hidden">Enter your date of birth (Karen Francis)</span>–End
           [After]
         `
       },

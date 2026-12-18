@@ -73,7 +73,7 @@ describe('Node.js API: Components', () => {
       })
 
       expect(html).toMatchInlineSnapshot(`
-        "<a class="nhsuk-link" href="#/delete"><span aria-hidden="true">Delete</span><span class="nhsuk-u-visually-hidden">Delete (Regional Manager)</span></a>
+        "<a class="nhsuk-link" href="#/delete"><span class="nhsuk-u-accessibly-hidden" aria-hidden="true">Delete</span><span class="nhsuk-u-visually-hidden">Delete (Regional Manager)</span></a>
         "
       `)
     })
