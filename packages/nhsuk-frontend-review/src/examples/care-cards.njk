@@ -41,10 +41,11 @@
       }) }}
 
       {% call card({
-        heading: {
-          text: 'See a GP if:',
-          level: 3
-        },
+        heading: heading({
+          html: '<span role="text"><span class="nhsuk-u-visually-hidden">Non-urgent advice: </span>See a GP if:</span>',
+          level: 3,
+          className: "nhsuk-card__heading"
+        }),
         variant: "non-urgent"
       }) %}
         <ul>
@@ -55,10 +56,11 @@
       {% endcall %}
 
       {% call card({
-        heading: {
-          text: 'Ask for an urgent GP appointment or get help from NHS 111 if you have:',
-          level: 3
-        },
+        heading: heading({
+          html: '<span role="text"><span class="nhsuk-u-visually-hidden">Urgent advice: </span>Ask for an urgent GP appointment or get help from NHS 111 if you have:</span>',
+          level: 3,
+          className: "nhsuk-card__heading"
+        }),
         variant: "urgent"
       }) %}
         <ul>
@@ -71,10 +73,11 @@
       {% endcall %}
 
       {% call card({
-        heading: {
-          text: 'Call 999 or go to A&E now if:',
-          level: 3
-        },
+        heading: heading({
+          html: '<span role="text"><span class="nhsuk-u-visually-hidden">Emergency advice: </span>Call 999 or go to A&amp;E now if:</span>',
+          level: 3,
+          className: "nhsuk-card__heading"
+        }),
         variant: "emergency"
       }) %}
         <ul>
