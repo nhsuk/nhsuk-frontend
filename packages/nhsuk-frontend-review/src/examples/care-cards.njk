@@ -28,10 +28,35 @@
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-two-thirds">
 
+      {{ contentsList({
+        id: "contents",
+        items: [
+          {
+            href: "#heading-with-aria-label",
+            html: 'Heading with <code class="nhsuk-code--inline">aria-label</code>'
+          },
+          {
+            href: "#heading-with-aria-labelledby",
+            html: 'Heading with <code class="nhsuk-code--inline">aria-labelledby</code>'
+          },
+          {
+            href: "#heading-with-nested-role-text",
+            html: 'Heading with nested <code class="nhsuk-code--inline">role="text"</code>'
+          },
+          {
+            href: "#heading-without-nested-role-text",
+            html: 'Heading without nested <code class="nhsuk-code--inline">role="text"</code>'
+          }
+        ]
+      }) }}
+
+      <hr class="nhsuk-section-break nhsuk-section-break--xl nhsuk-section-break--visible">
+
       {{ heading({
         html: 'Heading with <code class="nhsuk-code--inline">aria-label</code>',
         level: 2,
         size: "l",
+        id: "heading-with-aria-label",
         classes: "nhsuk-u-margin-bottom-6"
       }) }}
 
@@ -97,12 +122,20 @@
         }) }}
       {% endcall %}
 
+      <div class="nhsuk-back-to-top">
+        <a class="nhsuk-back-to-top__link" href="#contents">
+          {{ nhsukIcon("arrow-up") | trim | indent(10) -}}
+          Back to top
+        </a>
+      </div>
+
       <hr class="nhsuk-section-break nhsuk-section-break--xl nhsuk-section-break--visible">
 
       {{ heading({
         html: 'Heading with <code class="nhsuk-code--inline">aria-labelledby</code>',
         level: 2,
         size: "l",
+        id: "heading-with-aria-labelledby",
         classes: "nhsuk-u-margin-bottom-6"
       }) }}
 
@@ -171,6 +204,13 @@
         }) }}
       {% endcall %}
 
+      <div class="nhsuk-back-to-top">
+        <a class="nhsuk-back-to-top__link" href="#contents">
+          {{ nhsukIcon("arrow-up") | trim | indent(10) -}}
+          Back to top
+        </a>
+      </div>
+
       <hr class="nhsuk-section-break nhsuk-section-break--xl nhsuk-section-break--visible">
 
       {{ heading({
@@ -182,7 +222,8 @@
           classes: "nhsuk-u-margin-bottom-6"
         },
         level: 2,
-        size: "l"
+        size: "l",
+        id: "heading-with-nested-role-text"
       }) }}
 
       {% call card({
@@ -238,10 +279,20 @@
         }) }}
       {% endcall %}
 
+      <div class="nhsuk-back-to-top">
+        <a class="nhsuk-back-to-top__link" href="#contents">
+          {{ nhsukIcon("arrow-up") | trim | indent(10) -}}
+          Back to top
+        </a>
+      </div>
+
+      <hr class="nhsuk-section-break nhsuk-section-break--xl nhsuk-section-break--visible">
+
       {{ heading({
         html: 'Heading without nested <code class="nhsuk-code--inline">role="text"</code>',
         level: 2,
         size: "l",
+        id: "heading-without-nested-role-text",
         classes: "nhsuk-u-margin-bottom-6"
       }) }}
 
@@ -297,6 +348,13 @@
           variant: "reverse"
         }) }}
       {% endcall %}
+
+      <div class="nhsuk-back-to-top">
+        <a class="nhsuk-back-to-top__link" href="#contents">
+          {{ nhsukIcon("arrow-up") | trim | indent(10) -}}
+          Back to top
+        </a>
+      </div>
 
     </div>
   </div>
