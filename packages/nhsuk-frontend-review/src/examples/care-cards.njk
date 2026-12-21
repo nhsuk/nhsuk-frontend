@@ -32,6 +32,10 @@
         id: "contents",
         items: [
           {
+            href: "#heading-with-aria-hidden",
+            html: 'Heading with <code class="nhsuk-code--inline">aria-hidden="true"</code> and visually hidden'
+          },
+          {
             href: "#heading-with-aria-label",
             html: 'Heading with <code class="nhsuk-code--inline">aria-label</code>'
           },
@@ -49,6 +53,79 @@
           }
         ]
       }) }}
+
+      <hr class="nhsuk-section-break nhsuk-section-break--xl nhsuk-section-break--visible">
+
+      {{ heading({
+        html: 'Heading with <code class="nhsuk-code--inline">aria-hidden="true"</code> and visually hidden',
+        level: 2,
+        size: "l",
+        id: "heading-with-aria-hidden",
+        classes: "nhsuk-u-margin-bottom-6"
+      }) }}
+
+      {% call card({
+        heading: heading({
+          html: '<span class="nhsuk-u-accessibly-hidden" aria-hidden="true" hidden>See a GP if:</span>' ~
+            '<span class="nhsuk-u-visually-hidden">Non-urgent advice: See a GP if:</span>',
+          level: 3,
+          className: "nhsuk-card__heading"
+        }),
+        variant: "non-urgent"
+      }) %}
+        <ul>
+          <li>you're not sure it's chickenpox</li>
+          <li>you're breastfeeding and have chickenpox symptoms</li>
+        </ul>
+        <p>Contact the GP surgery before you go in and tell the receptionist you think it might be chickenpox.</p>
+      {% endcall %}
+
+      {% call card({
+        heading: heading({
+          html: '<span class="nhsuk-u-accessibly-hidden" aria-hidden="true" hidden>Ask for an urgent GP appointment or get help from NHS 111 if you have:</span>' ~
+            '<span class="nhsuk-u-visually-hidden">Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if you have:</span>',
+          level: 3,
+          className: "nhsuk-card__heading"
+        }),
+        variant: "urgent"
+      }) %}
+        <ul>
+          <li>pain in your eyes</li>
+          <li>changes to your vision, such as vision loss or blurred vision</li>
+          <li>very red eyes</li>
+        </ul>
+        <p>These can be signs of a more serious eye problem.</p>
+        <p>You can call 111 or <a href="#">get help from 111 online</a>.</p>
+      {% endcall %}
+
+      {% call card({
+        heading: heading({
+          html: '<span class="nhsuk-u-accessibly-hidden" aria-hidden="true" hidden>Call 999 or go to A&amp;E now if:</span>' ~
+            '<span class="nhsuk-u-visually-hidden">Immediate action required: Call 999 or go to A&amp;E now if:</span>',
+          level: 3,
+          className: "nhsuk-card__heading"
+        }),
+        variant: "emergency"
+      }) %}
+        <ul>
+          <li>you get sudden chest pain</li>
+          <li>you have severe difficulty breathing – you're gasping, choking or not able to get words out</li>
+          <li>you start coughing up blood</li>
+        </ul>
+
+        {{ actionLink({
+          text: "Find your nearest A&E",
+          href: "#",
+          variant: "reverse"
+        }) }}
+      {% endcall %}
+
+      <div class="nhsuk-back-to-top">
+        <a class="nhsuk-back-to-top__link" href="#contents">
+          {{ nhsukIcon("arrow-up") | trim | indent(10) -}}
+          Back to top
+        </a>
+      </div>
 
       <hr class="nhsuk-section-break nhsuk-section-break--xl nhsuk-section-break--visible">
 
