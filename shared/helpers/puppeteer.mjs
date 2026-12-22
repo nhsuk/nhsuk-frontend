@@ -56,7 +56,7 @@ export async function axe(page, overrides = {}, options) {
   }
 
   // Ignore colour contrast for 'inactive' components
-  if (page.url().includes('-disabled')) {
+  if (page.url().includes('disabled')) {
     axeOptions.rules['color-contrast'] = { enabled: false }
   }
 
@@ -261,9 +261,9 @@ export function getComponentURL(component, options) {
 export function getComponentPath(component, options) {
   let componentPath = `/components/${component}`
 
-  // Prefix with description, e.g. 'small with hint'
+  // Suffix with description, e.g. 'with hint, small'
   const exampleName = options?.name
-    ? `${options.description ?? ''} ${options.name}`.trim()
+    ? `${options.name}${options.description ? `, ${options.description}` : ''}`
     : ''
 
   // Add example name to URL
@@ -299,7 +299,7 @@ export function getOptions(name, example) {
     : [example]
 
   // Name default variants by description
-  // e.g. 'blue' not 'blue default'
+  // e.g. 'blue' not 'default, blue'
   return examples.map(({ description, options }) => {
     const isDefault = name === 'default' && !!description
 

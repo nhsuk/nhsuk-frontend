@@ -89,6 +89,26 @@ export function generateFixture(data) {
    * @type {MacroExampleFixture[]}
    */
   const fixtures = Object.entries(examples)
+    // Sort examples by name and description, default at top
+    .sort(([nameA], [nameB]) => {
+      for (const [find, replace] of /** @type {const} */ ([
+        // Sort without punctuation
+        [/\p{P}/gu, ''],
+
+        // Sort default and disabled to top
+        ['default', '!!!A'],
+        ['disabled', '!!!B'],
+
+        // Sort 'as a' variations to end
+        [/\bas a\b/, 'ZZZ']
+      ])) {
+        nameA = nameA.replace(find, replace)
+        nameB = nameB.replace(find, replace)
+      }
+
+      return collator.compare(nameA, nameB)
+    })
+
     .flatMap(([exampleName, example]) => {
       const { variants = [] } = example
 
@@ -110,7 +130,7 @@ export function generateFixture(data) {
     })
 
     // Name default variants by description
-    // e.g. 'blue' not 'blue default'
+    // e.g. 'blue' not 'default, blue'
     .map(({ name, description, ...fixture }) => {
       const isDefault = name === 'default' && !!description
 
@@ -119,29 +139,6 @@ export function generateFixture(data) {
         description: isDefault ? undefined : description,
         ...fixture
       }
-    })
-
-    // Sort examples by name and description, default at top
-    .sort((fixtureA, fixtureB) => {
-      let nameA = `${fixtureA.description ?? ''} ${fixtureA.name}`.trim()
-      let nameB = `${fixtureB.description ?? ''} ${fixtureB.name}`.trim()
-
-      for (const [find, replace] of /** @type {const} */ ([
-        // Sort without punctuation
-        [/\p{P}/gu, ''],
-
-        // Sort default and disabled to top
-        ['default', '!!!A'],
-        ['disabled', '!!!B'],
-
-        // Sort 'as a' variations to end
-        [/^as a/, 'ZZZ']
-      ])) {
-        nameA = nameA.replace(find, replace)
-        nameB = nameB.replace(find, replace)
-      }
-
-      return collator.compare(nameA, nameB)
     })
 
   return {

@@ -66,7 +66,7 @@ const fixtures = {
     },
     variants
   },
-  "button": {
+  "with button": {
     context: {
       html: highlight(
         outdent`
@@ -84,16 +84,16 @@ const fixtures = {
     },
     variants: [
       {
-        description: "with primary",
+        description: "primary",
         context: {
           copyButtonClassList: ["nhsuk-button--small"]
         }
       },
       {
-        description: "with secondary"
+        description: "secondary"
       },
       {
-        description: "with secondary, solid background",
+        description: "secondary, solid background",
         context: {
           background: "body",
           copyButtonClassList: [

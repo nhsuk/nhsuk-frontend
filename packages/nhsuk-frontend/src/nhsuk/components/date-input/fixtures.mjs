@@ -410,7 +410,7 @@ const fixtures = {
       }
     }
   },
-  "legend": {
+  "with legend": {
     context: {
       fieldset: {
         legend: {
@@ -425,7 +425,7 @@ const fixtures = {
     },
     variants: [
       {
-        description: "with size S",
+        description: "size S",
         context: {
           fieldset: {
             legend: {
@@ -435,7 +435,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size M",
+        description: "size M",
         context: {
           fieldset: {
             legend: {
@@ -445,7 +445,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size L",
+        description: "size L",
         context: {
           fieldset: {
             legend: {
@@ -455,7 +455,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size XL",
+        description: "size XL",
         context: {
           fieldset: {
             legend: {
@@ -465,7 +465,7 @@ const fixtures = {
         }
       },
       {
-        description: "with id attribute on",
+        description: "and id attribute",
         context: {
           fieldset: {
             legend: {

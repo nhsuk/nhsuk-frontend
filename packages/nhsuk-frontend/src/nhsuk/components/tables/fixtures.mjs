@@ -3300,7 +3300,7 @@ const fixtures = {
       ]
     }
   },
-  "responsive via class (deprecated)": {
+  "responsive via deprecated class": {
     context: {
       caption: {
         text: "Impetigo can look similar to other skin conditions",
@@ -3344,7 +3344,7 @@ const fixtures = {
       ]
     }
   },
-  "responsive with header text (deprecated)": {
+  "responsive with deprecated header text": {
     context: {
       caption: {
         text: "Impetigo can look similar to other skin conditions",
@@ -4104,7 +4104,7 @@ const fixtures = {
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
-  "scrolling sortable as a card": {
+  "scrolling as a card, sortable": {
     context: {
       card: true,
       caption: {
@@ -4205,7 +4205,7 @@ const fixtures = {
       width: "one-half"
     }
   },
-  "scrolling sortable as a card with actions": {
+  "scrolling as a card with actions, sortable": {
     context: {
       card: {
         heading: {
