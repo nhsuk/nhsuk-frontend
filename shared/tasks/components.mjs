@@ -109,6 +109,18 @@ export function generateFixture(data) {
       }))
     })
 
+    // Name default variants by description
+    // e.g. 'blue' not 'blue default'
+    .map(({ name, description, ...fixture }) => {
+      const isDefault = name === 'default' && !!description
+
+      return {
+        name: isDefault ? description : name,
+        description: isDefault ? undefined : description,
+        ...fixture
+      }
+    })
+
     // Sort examples by name and description, default at top
     .sort((fixtureA, fixtureB) => {
       let nameA = `${fixtureA.description ?? ''} ${fixtureA.name}`.trim()
