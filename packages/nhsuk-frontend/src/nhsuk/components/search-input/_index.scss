@@ -114,7 +114,7 @@
     &,
     &::before,
     &::after {
-      border-radius: 0 nhsuk-px-to-rem($nhsuk-border-radius) nhsuk-px-to-rem($nhsuk-border-radius) 0;
+      border-radius: 0 nhsuk-rem($nhsuk-border-radius) nhsuk-rem($nhsuk-border-radius) 0;
     }
 
     // Remove inner box shadow from left side

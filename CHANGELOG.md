@@ -23,6 +23,14 @@ You can still use the `$at` parameter but we'll remove it in a future breaking r
 
 This change was introduced in [pull request #2260: Rename Sass grid column `$at` parameter to `$from`](https://github.com/nhsuk/nhsuk-frontend/pull/2260).
 
+#### Rename Sass mixin for converting pixels to rems
+
+If you use the Sass `nhsuk-px-to-rem` mixin, you should rename it to `nhsuk-rem`.
+
+The previous name is deprecated and will be removed in a future release.
+
+This change was introduced in [pull request #2264: Deprecate Sass `nhsuk-px-to-rem()` for `nhsuk-rem()`](https://github.com/nhsuk/nhsuk-frontend/pull/2264).
+
 ### :recycle: **Changes**
 
 #### Adjusted padding for tabs

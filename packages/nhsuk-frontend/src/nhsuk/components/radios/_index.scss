@@ -16,11 +16,11 @@
 ////
 
 @include nhsuk-exports("nhsuk/components/radios") {
-  $nhsuk-touch-target-gutter: nhsuk-px-to-rem(4px);
+  $nhsuk-touch-target-gutter: nhsuk-rem(4px);
   $nhsuk-touch-target-size: $nhsuk-radios-size + $nhsuk-touch-target-gutter;
 
   .nhsuk-radios {
-    margin: -$nhsuk-radios-offset nhsuk-px-to-rem(-$nhsuk-radios-offset);
+    margin: -$nhsuk-radios-offset nhsuk-rem(-$nhsuk-radios-offset);
     margin-right: 0;
   }
 
@@ -125,7 +125,7 @@
     // Align radio button to centre
     transform: translate(-50%, -50%);
 
-    border: nhsuk-px-to-rem(10px) solid currentcolor;
+    border: nhsuk-rem(10px) solid currentcolor;
     border-radius: 50%;
 
     opacity: 0;
@@ -198,7 +198,7 @@
 
   .nhsuk-radios__divider {
     width: $nhsuk-radios-size;
-    margin: nhsuk-spacing(2) - $nhsuk-radios-offset nhsuk-px-to-rem($nhsuk-radios-offset);
+    margin: nhsuk-spacing(2) - $nhsuk-radios-offset nhsuk-rem($nhsuk-radios-offset);
     text-align: center;
     @include nhsuk-text-colour;
     @include nhsuk-font($size: 19);
@@ -210,7 +210,7 @@
 
   // Calculate the amount of padding needed to keep the border centered against
   // the radios.
-  $conditional-border-padding: math.div($nhsuk-touch-target-size, 2) - nhsuk-px-to-rem($nhsuk-border-width-form-element);
+  $conditional-border-padding: math.div($nhsuk-touch-target-size, 2) - nhsuk-rem($nhsuk-border-width-form-element);
   // Move the border centered with the radios
   $conditional-margin-left: $conditional-border-padding;
   // Move the contents of the conditional inline with the label
@@ -221,7 +221,7 @@
     margin-bottom: $nhsuk-radios-offset;
     margin-left: $conditional-margin-left;
     padding-left: $conditional-padding-left;
-    border-left: nhsuk-px-to-rem($nhsuk-border-width) solid nhsuk-colour("grey-3");
+    border-left: nhsuk-rem($nhsuk-border-width) solid nhsuk-colour("grey-3");
   }
 
   .nhsuk-radios__conditional--hidden {
@@ -276,7 +276,7 @@
     // touch target [2]
     .nhsuk-radios__label::before {
       top: $input-offset; // 2
-      left: nhsuk-px-to-rem($nhsuk-radios-offset);
+      left: nhsuk-rem($nhsuk-radios-offset);
       width: $nhsuk-radios-small-size; // 1
       height: $nhsuk-radios-small-size; // 1
     }
@@ -286,8 +286,8 @@
     // Reduce the size of the 'button' within the ring
     .nhsuk-radios__label::after {
       top: math.div($nhsuk-touch-target-size, 2);
-      left: math.div($nhsuk-touch-target-size, 2) - $input-offset + nhsuk-px-to-rem($nhsuk-radios-offset);
-      border-width: nhsuk-px-to-rem(5px);
+      left: math.div($nhsuk-touch-target-size, 2) - $input-offset + nhsuk-rem($nhsuk-radios-offset);
+      border-width: nhsuk-rem(5px);
     }
 
     // Fix position of hint with small radios
@@ -297,14 +297,14 @@
 
     // Align conditional reveals with small radios
     .nhsuk-radios__conditional {
-      margin-left: $conditional-border-padding - $input-offset + nhsuk-px-to-rem($nhsuk-radios-offset);
+      margin-left: $conditional-border-padding - $input-offset + nhsuk-rem($nhsuk-radios-offset);
       padding-left: $conditional-border-padding + $nhsuk-radios-label-padding-left-right -
-        $input-offset - nhsuk-px-to-rem($nhsuk-radios-offset);
+        $input-offset - nhsuk-rem($nhsuk-radios-offset);
     }
 
     .nhsuk-radios__divider {
       width: $nhsuk-radios-small-size;
-      margin: nhsuk-spacing(1) - $nhsuk-radios-offset nhsuk-px-to-rem($nhsuk-radios-offset);
+      margin: nhsuk-spacing(1) - $nhsuk-radios-offset nhsuk-rem($nhsuk-radios-offset);
     }
 
     // Hover state for small radios.

@@ -1,13 +1,35 @@
 @use "sass:math";
 @use "sass:string";
 @use "../settings/globals" as *;
-@use "functions" as *;
+@use "px-to-em" as *;
 
 ////
 /// Shape chevron
 ///
 /// @group tools
 ////
+
+/// Chevron size
+///
+/// Get the size (△↕) of chevron, from base to tip, given a certain font size
+///
+/// @param {Number} $font-size [$nhsuk-root-font-size] - Font size to base chevron size on
+/// @return {String} Height of chevron in rems
+
+@function nhsuk-chevron-size($font-size: $nhsuk-root-font-size) {
+  @if math.is-unitless($font-size) {
+    $font-size: $font-size * 1px;
+  }
+
+  // Get unitless chevron border width
+  $border: math.div($nhsuk-chevron-border, 1px);
+
+  // Get unitless length of one side of the chevron, minus the border
+  $box-size: math.div($font-size, 2px) - $border;
+
+  // Calculate width (△↕) of the chevron, from base to tip
+  @return math.sqrt(math.pow($box-size, 2) + math.pow($box-size, 2)) * 0.5;
+}
 
 /// Chevron mixin
 ///

@@ -278,6 +278,22 @@ describe('Core', () => {
         expect.anything()
       )
     })
+
+    it('outputs a warning when importing the core "tools/functions" file', async () => {
+      const sass = outdent`
+        @forward "core/tools/functions";
+      `
+
+      await compileStringAsync(sass, {
+        loadPaths: ['packages/nhsuk-frontend/src/nhsuk'],
+        logger
+      })
+
+      expect(logger.warn).toHaveBeenCalledWith(
+        `Importing using 'core/tools/functions' is deprecated. Update your import statement to import 'core/tools'. To silence this warning, update $nhsuk-suppressed-warnings with key: "import-using-tools-functions"`,
+        expect.anything()
+      )
+    })
   })
 })
 
