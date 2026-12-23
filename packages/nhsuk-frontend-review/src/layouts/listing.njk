@@ -37,7 +37,7 @@
   </section>
 
 {% for fixture in fixtures %}
-  {%- set exampleName = fixture.description ~ " " ~ fixture.name if fixture.description else fixture.name %}
+  {%- set exampleName = fixture.name ~ ", " ~ fixture.description if fixture.description else fixture.name %}
   {%- set options = fixture.options %}
   {%- set classNamesColumn = "" %}
   {%- set isFullWidth = options.width is sameas(false) %}

@@ -1,4 +1,25 @@
 /**
+ * Nunjucks macro option variants
+ *
+ * @satisfies {MacroExample[]}
+ */
+export const variants = [
+  {
+    // Regular variant
+  },
+  {
+    description: "large",
+    context: {
+      label: {
+        size: "l"
+      },
+      large: true,
+      width: 30
+    }
+  }
+]
+
+/**
  * Nunjucks macro option examples
  *
  * @satisfies {{ [example: string]: MacroExample }}
@@ -16,7 +37,9 @@ const fixtures = {
       },
       name: "example",
       width: 20
-    }
+    },
+    screenshot: true,
+    variants
   },
   "disabled": {
     context: {
@@ -57,72 +80,6 @@ const fixtures = {
       }
     }
   },
-  "large": {
-    context: {
-      label: {
-        heading: "Search by NHS number",
-        size: "l"
-      },
-      name: "example",
-      large: true,
-      width: 30
-    },
-    screenshot: true
-  },
-  "large with before and after input content": {
-    context: {
-      label: {
-        heading: "Search by NHS number",
-        size: "l"
-      },
-      name: "example",
-      large: true,
-      width: 30,
-      formGroup: {
-        beforeInput: {
-          html: '<samp class="app-annotate">Before</samp>'
-        },
-        afterInput: {
-          html: '<samp class="app-annotate">After</samp>'
-        }
-      }
-    }
-  },
-  "large with brand button": {
-    context: {
-      label: {
-        heading: "Search by NHS number",
-        size: "l"
-      },
-      button: {
-        variant: "brand"
-      },
-      name: "example",
-      large: true,
-      width: 30
-    }
-  },
-  "large with prefix": {
-    context: {
-      label: {
-        heading: "Code lookup",
-        size: "m"
-      },
-      prefix: {
-        text: "SNOMED"
-      },
-      id: "with-prefix",
-      name: "example",
-      value: "160245001",
-      large: true,
-      width: 10,
-      code: true,
-      button: {
-        icon: "arrow-right",
-        variant: "brand"
-      }
-    }
-  },
   "with before and after input content": {
     context: {
       label: {
@@ -143,7 +100,8 @@ const fixtures = {
           html: '<samp class="app-annotate">After</samp>'
         }
       }
-    }
+    },
+    variants
   },
   "with alternative icon": {
     context: {
@@ -292,7 +250,8 @@ const fixtures = {
         icon: "arrow-right",
         variant: "brand"
       }
-    }
+    },
+    variants
   },
   "with prefix and error message": {
     context: {
@@ -337,7 +296,8 @@ const fixtures = {
       },
       name: "example",
       width: 20
-    }
+    },
+    variants
   },
   "with brand button text": {
     context: {

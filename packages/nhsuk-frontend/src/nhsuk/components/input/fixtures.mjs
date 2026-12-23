@@ -240,14 +240,14 @@ const fixtures = {
       spellcheck: false
     }
   },
-  "width": {
+  "with width": {
     context: {
       name: "example",
       id: "input-width"
     },
     variants: [
       {
-        description: "with 2 character",
+        description: "2 characters",
         context: {
           label: {
             text: "2 character width"
@@ -256,7 +256,7 @@ const fixtures = {
         }
       },
       {
-        description: "with 3 character",
+        description: "3 characters",
         context: {
           label: {
             text: "3 character width"
@@ -265,7 +265,7 @@ const fixtures = {
         }
       },
       {
-        description: "with 4 character",
+        description: "4 characters",
         context: {
           label: {
             text: "4 character width"
@@ -274,7 +274,7 @@ const fixtures = {
         }
       },
       {
-        description: "with 5 character",
+        description: "5 characters",
         context: {
           label: {
             text: "5 character width"
@@ -283,7 +283,7 @@ const fixtures = {
         }
       },
       {
-        description: "with 10 character",
+        description: "10 characters",
         context: {
           label: {
             text: "10 character width"
@@ -292,7 +292,7 @@ const fixtures = {
         }
       },
       {
-        description: "with 20 character",
+        description: "20 characters",
         context: {
           label: {
             text: "20 character width"
@@ -301,7 +301,7 @@ const fixtures = {
         }
       },
       {
-        description: "with 30 character",
+        description: "30 characters",
         context: {
           label: {
             text: "30 character width"
@@ -334,7 +334,7 @@ const fixtures = {
       width: 30
     }
   },
-  "label": {
+  "with label": {
     context: {
       label: {
         heading: "What is your NHS number?",
@@ -349,7 +349,7 @@ const fixtures = {
     },
     variants: [
       {
-        description: "with size S",
+        description: "size S",
         context: {
           label: {
             size: "s"
@@ -357,7 +357,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size M",
+        description: "size M",
         context: {
           label: {
             size: "m"
@@ -365,7 +365,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size L",
+        description: "size L",
         context: {
           label: {
             size: "l"
@@ -373,7 +373,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size XL",
+        description: "size XL",
         context: {
           label: {
             size: "xl"
@@ -381,7 +381,7 @@ const fixtures = {
         }
       },
       {
-        description: "with id attribute on",
+        description: "and id attribute",
         context: {
           label: {
             id: "custom-id"

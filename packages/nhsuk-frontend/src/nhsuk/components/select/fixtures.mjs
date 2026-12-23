@@ -314,7 +314,7 @@ const fixtures = {
       viewports: ["watch", "mobile", "tablet", "desktop"]
     }
   },
-  "label": {
+  "with label": {
     context: {
       label: {
         heading: "Sort by",
@@ -343,7 +343,7 @@ const fixtures = {
     },
     variants: [
       {
-        description: "with size S",
+        description: "size S",
         context: {
           label: {
             size: "s"
@@ -351,7 +351,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size M",
+        description: "size M",
         context: {
           label: {
             size: "m"
@@ -359,7 +359,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size L",
+        description: "size L",
         context: {
           label: {
             size: "l"
@@ -367,7 +367,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size XL",
+        description: "size XL",
         context: {
           label: {
             size: "xl"
@@ -375,7 +375,7 @@ const fixtures = {
         }
       },
       {
-        description: "with id attribute on",
+        description: "and id attribute",
         context: {
           label: {
             id: "custom-id"

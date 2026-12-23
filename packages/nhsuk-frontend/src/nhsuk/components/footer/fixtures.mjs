@@ -45,7 +45,7 @@ const fixtures = {
       width: false
     }
   },
-  "with copyright text string": {
+  "with copyright text as string": {
     context: {
       copyright: "© East London NHS Foundation Trust"
     },
@@ -76,7 +76,7 @@ const fixtures = {
       width: false
     }
   },
-  "with meta text string": {
+  "with meta text as string": {
     context: {
       meta: "NHS prototype kit v8.0.0"
     },

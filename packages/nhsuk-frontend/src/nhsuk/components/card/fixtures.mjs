@@ -24,7 +24,7 @@ const fixtures = {
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
-  "heading": {
+  "with heading": {
     context: {
       heading: {
         text: "If you need help now, but it's not an emergency"
@@ -35,7 +35,7 @@ const fixtures = {
     },
     variants: [
       {
-        description: "with size S",
+        description: "size S",
         context: {
           heading: {
             size: "s"
@@ -43,7 +43,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size M",
+        description: "size M",
         context: {
           heading: {
             size: "m"
@@ -51,7 +51,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size L",
+        description: "size L",
         context: {
           heading: {
             size: "l"
@@ -59,7 +59,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size XL",
+        description: "size XL",
         context: {
           heading: {
             size: "xl"
@@ -67,7 +67,7 @@ const fixtures = {
         }
       },
       {
-        description: "with id attribute on",
+        description: "and id attribute",
         context: {
           heading: {
             id: "custom-id"

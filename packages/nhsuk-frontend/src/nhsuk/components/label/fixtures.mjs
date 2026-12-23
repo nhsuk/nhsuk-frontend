@@ -3,27 +3,27 @@
  *
  * @satisfies {MacroExample[]}
  */
-const variants = [
+export const variants = [
   {
-    description: "with size S",
+    description: "size S",
     context: {
       size: "s"
     }
   },
   {
-    description: "with size M",
+    description: "size M",
     context: {
       size: "m"
     }
   },
   {
-    description: "with size L",
+    description: "size L",
     context: {
       size: "l"
     }
   },
   {
-    description: "with size XL",
+    description: "size XL",
     context: {
       size: "xl"
     }
@@ -45,7 +45,7 @@ const fixtures = {
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
-  "text": {
+  "with text": {
     context: {
       heading: "What is your full name?",
       size: "l"
@@ -55,7 +55,7 @@ const fixtures = {
       viewports: ["tablet"]
     }
   },
-  "text and caption": {
+  "with text and caption": {
     context: {
       text: "What is your full name?",
       caption: "About you",
@@ -66,7 +66,7 @@ const fixtures = {
       viewports: ["tablet"]
     }
   },
-  'text and caption "before" as a paragraph': {
+  'with text and caption "before" as a paragraph': {
     context: {
       text: "What is your full name?",
       caption: {
@@ -81,7 +81,7 @@ const fixtures = {
       viewports: ["tablet"]
     }
   },
-  'text and caption "after" as a paragraph': {
+  'with text and caption "after" as a paragraph': {
     context: {
       text: "What is your full name?",
       caption: {

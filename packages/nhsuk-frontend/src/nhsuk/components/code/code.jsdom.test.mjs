@@ -62,7 +62,7 @@ describe('Code', () => {
   }
 
   beforeEach(() => {
-    initExample('button')
+    initExample('with button')
   })
 
   describe('Initialisation via init function', () => {
