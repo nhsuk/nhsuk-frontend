@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+You can follow the [updating to NHS.UK frontend version 11](https://service-manual.nhs.uk/design-system/guides/updating-to-v11) guide in the NHS digital service manual on what's changed and what you need to update.
+
+This release includes link styles that are easier to read, introduces breaking changes to grid columns, the header and other components, and removes features that were deprecated in previous releases.
+
+You must read and apply these updates carefully to make sure your service does not break.
+
 ### :new: **New features**
 
 #### Links are easier to read and have a clearer hover state
