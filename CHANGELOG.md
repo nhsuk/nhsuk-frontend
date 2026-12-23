@@ -46,6 +46,7 @@ We've made fixes to NHS.UK frontend in the following pull requests:
 - [#2232: Remove Nunjucks indent from components with form content](https://github.com/nhsuk/nhsuk-frontend/pull/2232)
 - [#2245: Adjust spacing for scrolling tables in cards and tab panels](https://github.com/nhsuk/nhsuk-frontend/pull/2245)
 - [#2251: Add high contrast styles for scrolling containers and others](https://github.com/nhsuk/nhsuk-frontend/pull/2251)
+- [#2261: Reduce unnecessary grid styles](https://github.com/nhsuk/nhsuk-frontend/pull/2261)
 
 ## 10.7.2 - 9 November 2026
 

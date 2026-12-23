@@ -8,21 +8,44 @@
 /// @group objects/layout
 ////
 
+%nhsuk-grid-row {
+  margin-right: -($nhsuk-gutter-half);
+  margin-left: -($nhsuk-gutter-half);
+  @include nhsuk-clearfix;
+}
+
+%nhsuk-grid-column {
+  @include nhsuk-grid-column-common;
+}
+
 @include nhsuk-exports("nhsuk/core/objects/grid") {
   .nhsuk-grid-row {
-    margin-right: -($nhsuk-gutter-half);
-    margin-left: -($nhsuk-gutter-half);
-    @include nhsuk-clearfix;
+    @extend %nhsuk-grid-row;
   }
 
-  .nhsuk-grid-row[hidden] {
+  .nhsuk-grid-column {
+    @extend %nhsuk-grid-column;
+  }
+
+  .nhsuk-grid-row[hidden],
+  .nhsuk-grid-column[hidden] {
     // stylelint-disable-next-line declaration-no-important
     display: none !important;
   }
 
+  // Set defaults only without breakpoints
   @each $width in map.keys($nhsuk-grid-widths) {
     .nhsuk-grid-column-#{$width} {
-      @include nhsuk-grid-column($width);
+      @extend %nhsuk-grid-column;
+    }
+  }
+
+  // Set width classes at default breakpoint
+  @media #{nhsuk-from-breakpoint(desktop)} {
+    @each $width in map.keys($nhsuk-grid-widths) {
+      .nhsuk-grid-column-#{$width} {
+        @include nhsuk-grid-column-width($width);
+      }
     }
   }
 }
