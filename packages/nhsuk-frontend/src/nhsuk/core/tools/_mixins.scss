@@ -1,4 +1,5 @@
 // stylelint-disable declaration-no-important
+// stylelint-disable property-no-deprecated
 // stylelint-disable selector-no-qualifying-type
 
 @use "sass:selector";
@@ -88,7 +89,6 @@
   overflow: hidden nhsuk-if($important, !important);
 
   // `clip` is needed for IE11 support
-  // stylelint-disable-next-line property-no-deprecated
   clip: rect(0 0 0 0) nhsuk-if($important, !important);
   clip-path: inset(50%) nhsuk-if($important, !important);
 
@@ -103,6 +103,11 @@
   // a user unintentionally copying more text than they intended and needing to
   // manually trim it down again.
   user-select: none;
+
+  // Fix missing visually hidden text in Safari Reader view
+  @supports (clip-path: inset(50%)) {
+    clip: auto nhsuk-if($important, !important);
+  }
 }
 
 /// Hide an element visually, but have it available for screen readers
@@ -126,6 +131,20 @@
 
   &::after {
     content: "\00a0";
+  }
+
+  // Insert the adjacent sibling into the last compound selector only
+  // e.g. `body .app-hidden` → `body .nhsuk-u-accessibly-hidden + .app-hidden`
+  $selector-after-accessibly-hidden: selector.unify(&, ".nhsuk-u-accessibly-hidden + *");
+
+  // Remove inserted spaces when full text is in `.nhsuk-u-accessibly-hidden`
+  @if $selector-after-accessibly-hidden {
+    @at-root #{$selector-after-accessibly-hidden} {
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
   }
 }
 
@@ -197,7 +216,6 @@
 
   overflow: visible nhsuk-if($important, !important);
 
-  // stylelint-disable-next-line property-no-deprecated
   clip: auto nhsuk-if($important, !important);
   clip-path: none nhsuk-if($important, !important);
 

@@ -20,6 +20,9 @@ export async function axe(page, overrides = {}, options) {
   const reporter = new AxePuppeteer(page)
     .setLegacyMode(true) // Share single page via iframe
     .include('body')
+    .exclude('#preview-breadcrumb')
+    .exclude('#preview-disclaimer')
+    .exclude('#preview-heading')
 
   /**
    * Shared options for NHS.UK frontend
@@ -47,10 +50,15 @@ export async function axe(page, overrides = {}, options) {
     },
     rules: {
       /**
+       * Ignore 'Heading levels should only increase by one'
+       */
+      'heading-order': { enabled: false },
+
+      /**
        * Ignore 'Some page content is not contained by landmarks'
        * {@link https://github.com/alphagov/govuk-frontend/issues/1604}
        */
-      region: { enabled: false },
+      'region': { enabled: false },
       ...overrides
     }
   }

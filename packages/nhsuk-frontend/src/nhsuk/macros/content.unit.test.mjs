@@ -345,7 +345,7 @@ describe('Macro: Content', () => {
           visuallyHidden: 'details for Zadie Munroe'
         },
         expected: outdent`
-          Change<span class="nhsuk-u-visually-hidden"> details for Zadie Munroe</span>
+          <span class="nhsuk-u-accessibly-hidden" aria-hidden="true" hidden>Change</span><span class="nhsuk-u-visually-hidden">Change details for Zadie Munroe</span>
         `
       },
       {
@@ -355,7 +355,7 @@ describe('Macro: Content', () => {
           visuallyHiddenText: 'details for Zadie Munroe'
         },
         expected: outdent`
-          Change<span class="nhsuk-u-visually-hidden"> details for Zadie Munroe</span>
+          <span class="nhsuk-u-accessibly-hidden" aria-hidden="true" hidden>Change</span><span class="nhsuk-u-visually-hidden">Change details for Zadie Munroe</span>
         `
       },
       {
@@ -385,75 +385,6 @@ describe('Macro: Content', () => {
         `
       },
       {
-        description: 'visually hidden text "before"',
-        context: {
-          text: 'Enter your date of birth',
-          visuallyHidden: {
-            text: 'Error:',
-            placement: 'before'
-          }
-        },
-        expected: outdent`
-          <span class="nhsuk-u-visually-hidden">Error:</span>
-          Enter your date of birth
-        `
-      },
-      {
-        description: 'visually hidden text "before" only',
-        context: {
-          visuallyHidden: {
-            text: 'Error:',
-            placement: 'before'
-          }
-        },
-        expected: outdent`
-          <span class="nhsuk-u-visually-hidden">Error:</span>
-        `
-      },
-      {
-        description: 'visually hidden text "before" with content slots',
-        context: {
-          text: 'Enter your date of birth',
-          visuallyHidden: {
-            text: 'Error:',
-            placement: 'before'
-          },
-          slots: {
-            before: '[Before]',
-            start: 'Start–',
-            end: '–End',
-            after: '[After]'
-          }
-        },
-        expected: outdent`
-          [Before]
-          <span class="nhsuk-u-visually-hidden">Error:</span>
-          Start–Enter your date of birth–End
-          [After]
-        `
-      },
-      {
-        description: 'visually hidden text "before" only with content slots',
-        context: {
-          visuallyHidden: {
-            text: 'Error:',
-            placement: 'before'
-          },
-          slots: {
-            before: '[Before]',
-            start: 'Start–',
-            end: '–End',
-            after: '[After]'
-          }
-        },
-        expected: outdent`
-          [Before]
-          <span class="nhsuk-u-visually-hidden">Error:</span>
-          Start––End
-          [After]
-        `
-      },
-      {
         description: 'visually hidden text "start"',
         context: {
           text: 'Enter your date of birth',
@@ -463,7 +394,7 @@ describe('Macro: Content', () => {
           }
         },
         expected: outdent`
-          <span class="nhsuk-u-visually-hidden">Error: </span>Enter your date of birth
+          <span class="nhsuk-u-accessibly-hidden" aria-hidden="true" hidden>Enter your date of birth</span><span class="nhsuk-u-visually-hidden">Error: Enter your date of birth</span>
         `
       },
       {
@@ -483,7 +414,7 @@ describe('Macro: Content', () => {
         },
         expected: outdent`
           [Before]
-          Start–<span class="nhsuk-u-visually-hidden">Error: </span>Enter your date of birth–End
+          Start–<span class="nhsuk-u-accessibly-hidden" aria-hidden="true" hidden>Enter your date of birth</span><span class="nhsuk-u-visually-hidden">Error: Enter your date of birth</span>–End
           [After]
         `
       },
@@ -529,7 +460,7 @@ describe('Macro: Content', () => {
           }
         },
         expected: outdent`
-          Enter your date of birth<span class="nhsuk-u-visually-hidden"> (Karen Francis)</span>
+          <span class="nhsuk-u-accessibly-hidden" aria-hidden="true" hidden>Enter your date of birth</span><span class="nhsuk-u-visually-hidden">Enter your date of birth (Karen Francis)</span>
         `
       },
       {
@@ -561,7 +492,7 @@ describe('Macro: Content', () => {
         },
         expected: outdent`
           [Before]
-          Start–Enter your date of birth<span class="nhsuk-u-visually-hidden"> (Karen Francis)</span>–End
+          Start–<span class="nhsuk-u-accessibly-hidden" aria-hidden="true" hidden>Enter your date of birth</span><span class="nhsuk-u-visually-hidden">Enter your date of birth (Karen Francis)</span>–End
           [After]
         `
       },
@@ -582,75 +513,6 @@ describe('Macro: Content', () => {
         expected: outdent`
           [Before]
           Start–<span class="nhsuk-u-visually-hidden">(Karen Francis)</span>–End
-          [After]
-        `
-      },
-      {
-        description: 'visually hidden text "after"',
-        context: {
-          text: 'Enter your date of birth',
-          visuallyHidden: {
-            text: '(Karen Francis)',
-            placement: 'after'
-          }
-        },
-        expected: outdent`
-          Enter your date of birth
-          <span class="nhsuk-u-visually-hidden">(Karen Francis)</span>
-        `
-      },
-      {
-        description: 'visually hidden text "after" only',
-        context: {
-          visuallyHidden: {
-            text: '(Karen Francis)',
-            placement: 'after'
-          }
-        },
-        expected: outdent`
-          <span class="nhsuk-u-visually-hidden">(Karen Francis)</span>
-        `
-      },
-      {
-        description: 'visually hidden text "after" with content slots',
-        context: {
-          text: 'Enter your date of birth',
-          visuallyHidden: {
-            text: '(Karen Francis)',
-            placement: 'after'
-          },
-          slots: {
-            before: '[Before]',
-            start: 'Start–',
-            end: '–End',
-            after: '[After]'
-          }
-        },
-        expected: outdent`
-          [Before]
-          Start–Enter your date of birth–End
-          <span class="nhsuk-u-visually-hidden">(Karen Francis)</span>
-          [After]
-        `
-      },
-      {
-        description: 'visually hidden text "after" only with content slots',
-        context: {
-          visuallyHidden: {
-            text: '(Karen Francis)',
-            placement: 'after'
-          },
-          slots: {
-            before: '[Before]',
-            start: 'Start–',
-            end: '–End',
-            after: '[After]'
-          }
-        },
-        expected: outdent`
-          [Before]
-          Start––End
-          <span class="nhsuk-u-visually-hidden">(Karen Francis)</span>
           [After]
         `
       }
