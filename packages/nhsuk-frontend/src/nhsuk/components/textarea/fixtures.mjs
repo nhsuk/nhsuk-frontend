@@ -1,3 +1,5 @@
+import { outdent } from "outdent"
+
 /**
  * Nunjucks macro option examples
  *
@@ -44,7 +46,68 @@ const fixtures = {
       name: "example"
     }
   },
-  "label": {
+  "with hint and value": {
+    context: {
+      label: {
+        heading: "Can you provide more detail?",
+        size: "l"
+      },
+      hint: {
+        text: "Do not include personal information like your name, date of birth or NHS number"
+      },
+      id: "with-hint-value",
+      name: "example",
+      value: "10 South Colonnade"
+    }
+  },
+  "with hint and value (multiple lines)": {
+    context: {
+      label: {
+        heading: "Can you provide more detail?",
+        size: "l"
+      },
+      hint: {
+        text: "Do not include personal information like your name, date of birth or NHS number"
+      },
+      id: "with-hint-value-multiple-lines",
+      name: "example",
+      value: "10 South Colonnade"
+    }
+  },
+  "with value": {
+    context: {
+      label: {
+        heading: "What is your address?",
+        size: "l"
+      },
+      id: "with-value",
+      name: "example",
+      value: "10 South Colonnade"
+    },
+    screenshot: {
+      viewports: ["tablet"]
+    }
+  },
+  "with value (multiple lines)": {
+    context: {
+      label: {
+        heading: "What is your address?",
+        size: "l"
+      },
+      id: "with-value-multiple-lines",
+      name: "example",
+      value: outdent`
+        10 South Colonnade
+        Poplar
+        London
+        E14 4PU
+      `
+    },
+    screenshot: {
+      viewports: ["tablet"]
+    }
+  },
+  "with label": {
     context: {
       label: {
         heading: "Can you provide more detail?",
@@ -58,7 +121,7 @@ const fixtures = {
     },
     variants: [
       {
-        description: "with size S",
+        description: "size S",
         context: {
           label: {
             size: "s"
@@ -66,7 +129,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size M",
+        description: "size M",
         context: {
           label: {
             size: "m"
@@ -74,7 +137,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size L",
+        description: "size L",
         context: {
           label: {
             size: "l"
@@ -82,7 +145,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size XL",
+        description: "size XL",
         context: {
           label: {
             size: "xl"
@@ -90,7 +153,7 @@ const fixtures = {
         }
       },
       {
-        description: "with id attribute on",
+        description: "and id attribute",
         context: {
           label: {
             id: "custom-id"
@@ -150,7 +213,7 @@ const fixtures = {
       errorMessage: {
         text: "You must provide an explanation"
       },
-      id: "with-hint-error",
+      id: "with-error-message-hint",
       name: "example"
     }
   },
@@ -162,7 +225,7 @@ const fixtures = {
       },
       hint: "Do not include personal information like your name, date of birth or NHS number",
       errorMessage: "You must provide an explanation",
-      id: "with-hint-error",
+      id: "with-error-message-hint-string",
       name: "example"
     }
   },
@@ -189,7 +252,7 @@ const fixtures = {
       errorMessage: {
         text: "You must provide an explanation"
       },
-      id: "with-hint-error",
+      id: "with-error-message-hint-without-heading",
       name: "example"
     }
   },
@@ -222,6 +285,17 @@ const fixtures = {
           html: '<samp class="app-annotate">After</samp>'
         }
       }
+    }
+  },
+  "example address": {
+    context: {
+      label: "Address",
+      name: "contact-by-letter",
+      classes: "nhsuk-u-width-two-thirds nhsuk-u-margin-bottom-0",
+      autocomplete: "street-address"
+    },
+    options: {
+      hidden: true
     }
   }
 }

@@ -1,4 +1,4 @@
-export const name = 'Tables'
+export const name = 'Table'
 
 /**
  * Nunjucks macro option params

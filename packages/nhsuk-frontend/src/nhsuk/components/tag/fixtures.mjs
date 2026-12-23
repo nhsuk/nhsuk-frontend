@@ -31,7 +31,7 @@ export const variants = [
     }
   },
   {
-    description: "aqua-green",
+    description: "aqua green",
     context: {
       text: "Active",
       colour: "aqua-green"
@@ -73,7 +73,7 @@ export const variants = [
     }
   },
   {
-    description: "warm-yellow",
+    description: "warm yellow",
     context: {
       text: "On hold",
       colour: "warm-yellow"

@@ -859,7 +859,7 @@ const fixtures = {
       viewports: ["desktop"]
     }
   },
-  "white linked logo, ARIA label": {
+  "linked logo, white, ARIA label": {
     context: {
       colour: "white",
       logo: {
@@ -872,7 +872,7 @@ const fixtures = {
       width: false
     }
   },
-  "white linked logo, custom": {
+  "linked logo, white, custom": {
     context: {
       colour: "white",
       logo: {

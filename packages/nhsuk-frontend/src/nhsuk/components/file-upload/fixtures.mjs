@@ -126,7 +126,7 @@ const fixtures = {
       }
     }
   },
-  "label": {
+  "with label": {
     context: {
       label: {
         heading: "Upload a file",
@@ -137,7 +137,7 @@ const fixtures = {
     },
     variants: [
       {
-        description: "with size S",
+        description: "size S",
         context: {
           label: {
             size: "s"
@@ -145,7 +145,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size M",
+        description: "size M",
         context: {
           label: {
             size: "m"
@@ -153,7 +153,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size L",
+        description: "size L",
         context: {
           label: {
             size: "l"
@@ -161,7 +161,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size XL",
+        description: "size XL",
         context: {
           label: {
             size: "xl"
@@ -169,7 +169,7 @@ const fixtures = {
         }
       },
       {
-        description: "with id attribute on",
+        description: "and id attribute",
         context: {
           label: {
             id: "custom-id"
@@ -181,7 +181,7 @@ const fixtures = {
       }
     ]
   },
-  "button": {
+  "with button": {
     context: {
       label: {
         heading: "Upload a file",
@@ -192,19 +192,19 @@ const fixtures = {
     },
     variants: [
       {
-        description: "with primary",
+        description: "primary",
         context: {
           chooseFilesButtonClassList: []
         }
       },
       {
-        description: "with small primary",
+        description: "primary, small",
         context: {
           chooseFilesButtonClassList: ["nhsuk-button--small"]
         }
       },
       {
-        description: "with small secondary",
+        description: "secondary, small",
         context: {
           chooseFilesButtonClassList: [
             "nhsuk-button--secondary",

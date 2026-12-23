@@ -13,6 +13,11 @@
 ////
 
 @include nhsuk-exports("nhsuk/components/do-dont-list") {
+  .nhsuk-do-dont-list[hidden] {
+    // stylelint-disable-next-line declaration-no-important
+    display: none !important;
+  }
+
   .nhsuk-list--cross .nhsuk-icon--cross {
     fill: nhsuk-colour("red");
   }

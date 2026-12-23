@@ -78,13 +78,38 @@ export async function generateMacroOptions({ destPath }) {
 export function generateFixture(data) {
   const { name, component, examples } = data
 
+  const collator = new Intl.Collator('en', {
+    numeric: true,
+    sensitivity: 'base'
+  })
+
   /**
    * Loop examples and generate fixtures
    *
    * @type {MacroExampleFixture[]}
    */
-  const fixtures = Object.entries(examples).flatMap(
-    ([exampleName, example]) => {
+  const fixtures = Object.entries(examples)
+    // Sort examples by name and description, default at top
+    .sort(([nameA], [nameB]) => {
+      for (const [find, replace] of /** @type {const} */ ([
+        // Sort without punctuation
+        [/\p{P}/gu, ''],
+
+        // Sort default and disabled to top
+        ['default', '!!!A'],
+        ['disabled', '!!!B'],
+
+        // Sort 'as a' variations to end
+        [/\bas a\b/, 'ZZZ']
+      ])) {
+        nameA = nameA.replace(find, replace)
+        nameB = nameB.replace(find, replace)
+      }
+
+      return collator.compare(nameA, nameB)
+    })
+
+    .flatMap(([exampleName, example]) => {
       const { variants = [] } = example
 
       // Duplicate examples for each variant
@@ -102,8 +127,19 @@ export function generateFixture(data) {
         options: example.options ?? {},
         html: render(component, example)
       }))
-    }
-  )
+    })
+
+    // Name default variants by description
+    // e.g. 'blue' not 'default, blue'
+    .map(({ name, description, ...fixture }) => {
+      const isDefault = name === 'default' && !!description
+
+      return {
+        name: isDefault ? description : name,
+        description: isDefault ? undefined : description,
+        ...fixture
+      }
+    })
 
   return {
     name,

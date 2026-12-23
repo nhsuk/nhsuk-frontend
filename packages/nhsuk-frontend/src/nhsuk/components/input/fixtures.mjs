@@ -47,6 +47,24 @@ const fixtures = {
     },
     screenshot: true
   },
+  "with hint and value": {
+    context: {
+      label: {
+        heading: "What is your NHS number?",
+        size: "l"
+      },
+      hint: {
+        html: 'This is a 10 digit number (like <span class="nhsuk-u-nowrap">999 123 4567</span>) that you can find on an NHS letter, prescription or in the NHS App'
+      },
+      id: "with-hint-value",
+      name: "example",
+      value: "999 123 4567",
+      width: 10,
+      code: true,
+      inputmode: "numeric",
+      spellcheck: false
+    }
+  },
   "with button": {
     context: {
       label: {
@@ -144,7 +162,7 @@ const fixtures = {
       errorMessage: {
         text: "Enter NHS number"
       },
-      id: "with-hint-error",
+      id: "with-error-message-hint",
       name: "example",
       width: 10,
       code: true,
@@ -153,7 +171,7 @@ const fixtures = {
     },
     screenshot: {
       states: ["focus"],
-      selector: "#with-hint-error"
+      selector: "#with-error-message-hint"
     }
   },
   "with error message and hint as strings": {
@@ -164,7 +182,7 @@ const fixtures = {
       },
       hint: "This is a 10 digit number (like 999 123 4567) that you can find on an NHS letter, prescription or in the NHS App",
       errorMessage: "Enter NHS number",
-      id: "with-hint-error",
+      id: "with-error-message-hint-string",
       name: "example",
       width: 10,
       code: true,
@@ -199,7 +217,7 @@ const fixtures = {
       errorMessage: {
         text: "Enter NHS number"
       },
-      id: "with-hint-error",
+      id: "with-error-message-hint-without-heading",
       name: "example",
       width: 10,
       code: true,
@@ -207,14 +225,29 @@ const fixtures = {
       spellcheck: false
     }
   },
-  "width": {
+  "with value": {
+    context: {
+      label: {
+        heading: "What is your NHS number?",
+        size: "l"
+      },
+      id: "with-value",
+      name: "example",
+      value: "999 123 4567",
+      width: 10,
+      code: true,
+      inputmode: "numeric",
+      spellcheck: false
+    }
+  },
+  "with width": {
     context: {
       name: "example",
       id: "input-width"
     },
     variants: [
       {
-        description: "with 2 character",
+        description: "2 characters",
         context: {
           label: {
             text: "2 character width"
@@ -223,7 +256,7 @@ const fixtures = {
         }
       },
       {
-        description: "with 3 character",
+        description: "3 characters",
         context: {
           label: {
             text: "3 character width"
@@ -232,7 +265,7 @@ const fixtures = {
         }
       },
       {
-        description: "with 4 character",
+        description: "4 characters",
         context: {
           label: {
             text: "4 character width"
@@ -241,7 +274,7 @@ const fixtures = {
         }
       },
       {
-        description: "with 5 character",
+        description: "5 characters",
         context: {
           label: {
             text: "5 character width"
@@ -250,7 +283,7 @@ const fixtures = {
         }
       },
       {
-        description: "with 10 character",
+        description: "10 characters",
         context: {
           label: {
             text: "10 character width"
@@ -259,7 +292,7 @@ const fixtures = {
         }
       },
       {
-        description: "with 20 character",
+        description: "20 characters",
         context: {
           label: {
             text: "20 character width"
@@ -268,7 +301,7 @@ const fixtures = {
         }
       },
       {
-        description: "with 30 character",
+        description: "30 characters",
         context: {
           label: {
             text: "30 character width"
@@ -301,7 +334,7 @@ const fixtures = {
       width: 30
     }
   },
-  "label": {
+  "with label": {
     context: {
       label: {
         heading: "What is your NHS number?",
@@ -316,7 +349,7 @@ const fixtures = {
     },
     variants: [
       {
-        description: "with size S",
+        description: "size S",
         context: {
           label: {
             size: "s"
@@ -324,7 +357,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size M",
+        description: "size M",
         context: {
           label: {
             size: "m"
@@ -332,7 +365,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size L",
+        description: "size L",
         context: {
           label: {
             size: "l"
@@ -340,7 +373,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size XL",
+        description: "size XL",
         context: {
           label: {
             size: "xl"
@@ -348,7 +381,7 @@ const fixtures = {
         }
       },
       {
-        description: "with id attribute on",
+        description: "and id attribute",
         context: {
           label: {
             id: "custom-id"
@@ -539,11 +572,11 @@ const fixtures = {
   },
   "example email address": {
     context: {
-      label: {
-        text: "Email address"
-      },
+      label: "Email address",
+      type: "email",
       name: "contact-by-email",
       classes: "nhsuk-u-width-two-thirds",
+      autocomplete: "email",
       spellcheck: false
     },
     options: {
@@ -552,12 +585,11 @@ const fixtures = {
   },
   "example phone number": {
     context: {
-      label: {
-        text: "Phone number"
-      },
+      label: "Phone number",
       type: "tel",
       name: "contact-by-phone",
-      classes: "nhsuk-u-width-two-thirds"
+      classes: "nhsuk-u-width-two-thirds",
+      autocomplete: "tel"
     },
     options: {
       hidden: true
@@ -565,15 +597,12 @@ const fixtures = {
   },
   "example phone number with error message": {
     context: {
-      label: {
-        text: "Phone number"
-      },
-      errorMessage: {
-        text: "Enter your phone number"
-      },
+      label: "Phone number",
+      errorMessage: "Enter your phone number",
       type: "tel",
       name: "contact-by-phone",
-      classes: "nhsuk-u-width-two-thirds"
+      classes: "nhsuk-u-width-two-thirds",
+      autocomplete: "tel"
     },
     options: {
       hidden: true
@@ -581,12 +610,11 @@ const fixtures = {
   },
   "example mobile phone number": {
     context: {
-      label: {
-        text: "Mobile phone number"
-      },
+      label: "Mobile phone number",
       type: "tel",
       name: "contact-by-text",
-      classes: "nhsuk-u-width-two-thirds"
+      classes: "nhsuk-u-width-two-thirds",
+      autocomplete: "tel"
     },
     options: {
       hidden: true
@@ -594,9 +622,7 @@ const fixtures = {
   },
   "example address line 1": {
     context: {
-      label: {
-        text: "Address line 1"
-      },
+      label: "Address line 1",
       name: "address-line1",
       autocomplete: "address-line1"
     },
@@ -606,9 +632,7 @@ const fixtures = {
   },
   "example address line 2": {
     context: {
-      label: {
-        text: "Address line 2 (optional)"
-      },
+      label: "Address line 2 (optional)",
       name: "address-line2",
       autocomplete: "address-line2"
     },
@@ -618,9 +642,7 @@ const fixtures = {
   },
   "example address town or city": {
     context: {
-      label: {
-        text: "Town or city"
-      },
+      label: "Town or city",
       name: "address-town",
       autocomplete: "address-level2",
       classes: "nhsuk-u-width-two-thirds"
@@ -631,9 +653,7 @@ const fixtures = {
   },
   "example address postcode": {
     context: {
-      label: {
-        text: "Postcode"
-      },
+      label: "Postcode",
       name: "address-postcode",
       autocomplete: "postal-code",
       width: 10

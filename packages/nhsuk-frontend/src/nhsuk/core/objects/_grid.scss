@@ -30,6 +30,11 @@
     @extend %nhsuk-grid-column;
   }
 
+  .nhsuk-grid-row[hidden] {
+    // stylelint-disable-next-line declaration-no-important
+    display: none !important;
+  }
+
   // Set defaults only without breakpoints
   @each $width in map.keys($nhsuk-grid-widths) {
     @each $breakpoint in $breakpoints {

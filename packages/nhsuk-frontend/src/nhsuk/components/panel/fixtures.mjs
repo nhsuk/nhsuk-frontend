@@ -115,7 +115,7 @@ const fixtures = {
       `
     }
   },
-  "heading": {
+  "with heading": {
     context: {
       heading: {
         text: "Booking complete",
@@ -125,7 +125,7 @@ const fixtures = {
     },
     variants: [
       {
-        description: "with size M",
+        description: "size M",
         context: {
           heading: {
             size: "m"
@@ -133,7 +133,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size L",
+        description: "size L",
         context: {
           heading: {
             size: "l"
@@ -141,7 +141,7 @@ const fixtures = {
         }
       },
       {
-        description: "with size XL",
+        description: "size XL",
         context: {
           heading: {
             size: "xl"
@@ -149,7 +149,7 @@ const fixtures = {
         }
       },
       {
-        description: "with id attribute on",
+        description: "and id attribute",
         context: {
           heading: {
             id: "custom-id"

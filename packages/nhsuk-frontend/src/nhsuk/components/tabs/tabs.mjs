@@ -303,6 +303,10 @@ export class Tabs extends ConfigurableComponent {
    * @param {HTMLAnchorElement} $tab - Tab link
    */
   createHistoryEntry($tab) {
+    if (window.location.hash === $tab.hash) {
+      return
+    }
+
     const $panel = this.getPanel($tab)
     if (!$panel) {
       return
@@ -425,6 +429,10 @@ export class Tabs extends ConfigurableComponent {
     const { panelClass } = this.config
 
     $panel.classList.remove(`${panelClass}--hidden`)
+
+    if (!('ResizeObserver' in window)) {
+      $panel.dispatchEvent(new Event('resize', { bubbles: true }))
+    }
   }
 
   /**

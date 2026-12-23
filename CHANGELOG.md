@@ -611,6 +611,34 @@ We've changed the hover and active icon colour for the action link component so 
 
 This change was introduced in [pull request #1802: Change action link icon colour on hover and active](https://github.com/nhsuk/nhsuk-frontend/pull/1802).
 
+## Unreleased v10.x
+
+Note: This release was created from the `support/10.x` branch.
+
+### :recycle: **Changes**
+
+#### Adjusted padding for tabs
+
+We've changed the tabs component to have the same padding as the card component. Spacing between tab links has been reduced.
+
+This change was introduced in [pull request #2245: Adjust spacing for scrolling tables in cards and tab panels](https://github.com/nhsuk/nhsuk-frontend/pull/2245).
+
+### :wrench: **Fixes**
+
+In [pull request #2217: Fix responsive table headings and empty rows](https://github.com/nhsuk/nhsuk-frontend/pull/2217) we've fixed various table component issues:
+
+- fix error when rendering table `rows` with `none`, `null` or `undefined` values
+- fix responsive tables with `classes: "nhsuk-table--responsive"` set manually
+- restore deprecated responsive table cell `header` option
+- remove empty table cell headings when `head` is not provided
+
+We've made fixes to NHS.UK frontend in the following pull requests:
+
+- [#2216: Review global `hidden` attribute styling](https://github.com/nhsuk/nhsuk-frontend/pull/2216)
+- [#2232: Remove Nunjucks indent from components with form content](https://github.com/nhsuk/nhsuk-frontend/pull/2232)
+- [#2245: Adjust spacing for scrolling tables in cards and tab panels](https://github.com/nhsuk/nhsuk-frontend/pull/2245)
+- [#2251: Add high contrast styles for scrolling containers and others](https://github.com/nhsuk/nhsuk-frontend/pull/2251)
+
 ## 10.7.2 - 9 November 2026
 
 Note: This release was created from the `support/10.x` branch.
@@ -1624,7 +1652,7 @@ If you're using the `checkboxes` Nunjucks macro, you should:
     ]
 ```
 
-If you are not using Nunjucks macros, update your HTML markup using the [checkboxes examples in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/tabs) as follows:
+If you are not using Nunjucks macros, update your HTML markup using the [checkboxes examples in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/checkboxes) as follows:
 
 - replace the `data-checkbox-exclusive` attribute with `data-behaviour="exclusive"`
 - rename the `data-checkbox-exclusive-group` attribute to `data-behaviour-group`
@@ -2980,7 +3008,7 @@ If you are not using Nunjucks macros, update your HTML markup using the [header 
     <button class="nhsuk-header__account-button">
 ```
 
-- add the `<div class="form-group"> </div>` wrapper around the search label, input and button
+- add the `<div class="nhsuk-form-group"> </div>` wrapper around the search label, input and button
 - add the `<div class="nhsuk-input-wrapper"> </div>` wrapper around the search input and button
 - add the `nhsuk-button` and `nhsuk-button--small` classes to the search button
 - remove the `nhsuk-header__search-submit` class from the search button
