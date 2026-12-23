@@ -21,7 +21,8 @@ describe('Grid system', () => {
         ${sassModules}
 
         .foo {
-          content: nhsuk-grid-width(one-quarter);
+          width: nhsuk-grid-width(one-quarter);
+          max-width: nhsuk-grid-width(three-quarters, $adjustment: - 200px);
         }
       `
 
@@ -33,7 +34,70 @@ describe('Grid system', () => {
       expect(results.css).toBe(
         outdent`
           .foo {
-            content: 25%;
+            width: 25%;
+            max-width: calc(75% - 200px);
+          }
+        `
+      )
+    })
+
+    it('outputs a custom numeric value', async () => {
+      const sass = outdent`
+        ${sassModules}
+
+        .app-side-bar {
+          @include nhsuk-grid-column(200px);
+        }
+      `
+
+      const results = await compileStringAsync(sass, {
+        loadPaths: ['packages/nhsuk-frontend/src/nhsuk'],
+        logger
+      })
+
+      expect(results.css).toBe(
+        outdent`
+          .app-side-bar {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 0 16px;
+          }
+          @media (min-width: 48.0625em) {
+            .app-side-bar {
+              width: 200px;
+              float: left;
+            }
+          }
+        `
+      )
+    })
+
+    it('outputs a custom percentage value', async () => {
+      const sass = outdent`
+        ${sassModules}
+
+        .app-side-bar {
+          @include nhsuk-grid-column(50%);
+        }
+      `
+
+      const results = await compileStringAsync(sass, {
+        loadPaths: ['packages/nhsuk-frontend/src/nhsuk'],
+        logger
+      })
+
+      expect(results.css).toBe(
+        outdent`
+          .app-side-bar {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 0 16px;
+          }
+          @media (min-width: 48.0625em) {
+            .app-side-bar {
+              width: 50%;
+              float: left;
+            }
           }
         `
       )
@@ -143,6 +207,30 @@ describe('Grid system', () => {
       `)
     })
 
+    it('allows optional breakpoint to be removed using $from: null', async () => {
+      const sass = outdent`
+        ${sassModules}
+
+        .app-grid-column-one-half {
+          @include nhsuk-grid-column(one-half, $from: null);
+        }
+      `
+
+      const results = await compileStringAsync(sass, {
+        loadPaths: ['packages/nhsuk-frontend/src/nhsuk'],
+        logger
+      })
+
+      expect(results.css).toBe(outdent`
+        .app-grid-column-one-half {
+          box-sizing: border-box;
+          padding: 0 16px;
+          width: 50%;
+          float: left;
+        }
+      `)
+    })
+
     it('outputs a warning if a predefined breakpoints is specified using $at', async () => {
       const sass = outdent`
         ${sassModules}
@@ -200,6 +288,51 @@ describe('Grid system', () => {
         @media (min-width: 31.25em) {
           .nhsuk-grid-column-one-quarter-from-500px {
             width: 25%;
+            float: left;
+          }
+        }
+      `)
+    })
+
+    it('allows custom adjustments to be specified using $adjustment', async () => {
+      const sass = outdent`
+        ${sassModules}
+
+        .app-side-bar {
+          @include nhsuk-grid-column(200px);
+        }
+
+        .app-main-content {
+          @include nhsuk-grid-column(full, $adjustment: - 200px)
+        }
+      `
+
+      const results = await compileStringAsync(sass, {
+        loadPaths: ['packages/nhsuk-frontend/src/nhsuk'],
+        logger
+      })
+
+      expect(results.css).toBe(outdent`
+        .app-side-bar {
+          box-sizing: border-box;
+          width: 100%;
+          padding: 0 16px;
+        }
+        @media (min-width: 48.0625em) {
+          .app-side-bar {
+            width: 200px;
+            float: left;
+          }
+        }
+
+        .app-main-content {
+          box-sizing: border-box;
+          width: 100%;
+          padding: 0 16px;
+        }
+        @media (min-width: 48.0625em) {
+          .app-main-content {
+            width: calc(100% - 200px);
             float: left;
           }
         }

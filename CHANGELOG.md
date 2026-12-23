@@ -56,6 +56,7 @@ We've made fixes to NHS.UK frontend in the following pull requests:
 - [#2251: Add high contrast styles for scrolling containers and others](https://github.com/nhsuk/nhsuk-frontend/pull/2251)
 - [#2261: Reduce unnecessary grid styles](https://github.com/nhsuk/nhsuk-frontend/pull/2261)
 - [#2265: Improve Sass helpers when converting px, pt, ems, rems etc](https://github.com/nhsuk/nhsuk-frontend/pull/2265)
+- [#2266: Allow Sass grid columns in pixels or without breakpoints](https://github.com/nhsuk/nhsuk-frontend/pull/2266)
 
 ## 10.7.2 - 9 November 2026
 
