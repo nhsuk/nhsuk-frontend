@@ -1,0 +1,85 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+
+@use "../settings/globals" as *;
+@use "../settings/units" as *;
+@use "if" as *;
+
+////
+/// @group tools
+////
+
+/// Convert to specified unit
+///
+/// The $nhsuk-root-font-size (defined in settings/_globals.scss)
+/// must be configured to match the font-size of your root (html) element
+///
+/// Input ems and rems are relative to the root font size. Output ems are
+/// relative to the context font size. Percentages use 1% per pixel; this is
+/// a numeric convention, not a conversion relative to a CSS containing block.
+///
+/// @param {Number} $value - Value to convert
+/// @param {String} $unit ["px"] - Unit to convert to
+/// @param {Number} $adjustment [null] - Offset to adjust value by
+/// @param {Number} $context-font-size [null] - Font size of element (when using ems)
+/// @return {Number | Calculation} Value in specified unit, with optional adjustment
+
+@function nhsuk-value($value, $unit: "px", $adjustment: null, $context-font-size: null) {
+  @if meta.type-of($value) != "number" {
+    @error "Expected a number (integer), but got a " + "#{meta.type-of($value)}";
+  }
+
+  @if math.is-unitless($value) {
+    $value: $value * 1px;
+  }
+
+  @if $context-font-size and math.is-unitless($context-font-size) {
+    $context-font-size: $context-font-size * 1px;
+  }
+
+  $unit: nhsuk-if($unit, $unit, math.unit($value));
+  $value-unit: math.unit($value);
+
+  @if not map.has-key($nhsuk-units, $value-unit) {
+    @error "Unknown unit `#{$value-unit}`";
+  }
+
+  @if not map.has-key($nhsuk-units, $unit) {
+    @error "Unknown unit `#{$unit}`";
+  }
+
+  $options: map.get($nhsuk-units, $unit);
+  $value-options: map.get($nhsuk-units, $value-unit);
+
+  // Convert to pixels
+  $length: map.get($value-options, "length");
+  $size: map.get($value-options, "size");
+  $value: math.div($value, $length) * $size;
+
+  // Convert to specified unit
+  $length: map.get($options, "length");
+  $size: map.get($options, "size");
+  $value: math.div($value, $size) * $length;
+
+  // Adjust for context font size if using ems
+  @if $context-font-size and math.compatible($value, 1em) {
+    $value: $value * math.div($size, $context-font-size);
+  }
+
+  // Adjust if necessary
+  @if $adjustment {
+    @if not math.compatible($value, $adjustment) {
+      $value: calc($value + $adjustment);
+    } @else {
+      $value: $value + $adjustment;
+    }
+  }
+
+  @if #{$value} == "0#{$unit}" {
+    @return 0;
+  }
+
+  @return $value;
+}
