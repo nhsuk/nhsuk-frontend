@@ -5,7 +5,6 @@
 @use "sass:string";
 @use "../settings/breakpoints" as *;
 @use "../settings/warnings" as *;
-@use "px-to-em" as *;
 @use "px-to-value" as *;
 
 ////
@@ -18,6 +17,7 @@
 ///   in $breakpoints. If a number without units, it will convert to px. If a
 ///   number with units, it will return the value unaltered.
 /// @param {Map} $breakpoints [$nhsuk-breakpoints] - The map to look for $value.
+/// @param {Number} $adjustment [null] - Offset to adjust breakpoint value by
 /// @returns {Number} - The set (minimum) value of the breakpoint
 ///
 /// @example scss
@@ -42,16 +42,16 @@
 ///
 /// @link https://github.com/alphagov/govuk-frontend Original code taken from GDS (Government Digital Service)
 
-@function nhsuk-breakpoint-value($value, $breakpoints: $nhsuk-breakpoints) {
+@function nhsuk-breakpoint-value($value, $breakpoints: $nhsuk-breakpoints, $adjustment: null) {
   // If $value is a number
   @if meta.type-of($value) == "number" {
-    @return nhsuk-value($value, null);
+    @return nhsuk-value($value, null, $adjustment);
   }
 
   // If $value is a string and exists as a key in in $breakpoints,
   // look up and use the value of it
   @if meta.type-of($value) == "string" and map.has-key($breakpoints, $value) {
-    @return map.get($breakpoints, $value);
+    @return nhsuk-value(map.get($breakpoints, $value), null, $adjustment);
   }
 
   // If we get this far, we can't use the value, so return an error
@@ -66,6 +66,7 @@
 /// @param {String | Number} $from - If a string, expects the name of a
 ///   breakpoint in $breakpoints. If a number, it will use that number.
 /// @param {Map} $breakpoints [$nhsuk-breakpoints] - The map to look for $from.
+/// @param {Number} $adjustment [null] - Offset to adjust breakpoint value by
 /// @returns {String} - A `min-width` media query segment
 ///
 /// @example scss
@@ -92,15 +93,22 @@
 ///
 /// @link https://github.com/alphagov/govuk-frontend Original code taken from GDS (Government Digital Service)
 
-@function nhsuk-from-breakpoint($from, $breakpoints: $nhsuk-breakpoints) {
+@function nhsuk-from-breakpoint($from, $breakpoints: $nhsuk-breakpoints, $adjustment: null) {
   $value: nhsuk-breakpoint-value($from, $breakpoints);
   $unit: math.unit($value);
 
   @if meta.type-of($value) == "number" and $unit == "px" {
     // If it's a pixel value, convert it to ems.
     $value: nhsuk-value($value, "em");
+    $unit: "em";
   }
 
+  // If $adjustment provided, match units to avoid calc() in media queries
+  @if $adjustment {
+    $adjustment: nhsuk-value($adjustment, $unit);
+  }
+
+  $value: nhsuk-value($value, $unit, $adjustment);
   @return "(min-width: #{$value})";
 }
 
@@ -113,6 +121,7 @@
 /// @param {String | Number} $until - If a string, expects the name of a
 ///   breakpoint in $breakpoints. If a number, it will use that number.
 /// @param {Map} $breakpoints [$nhsuk-breakpoints] - The map to look for $until.
+/// @param {Number} $adjustment [null] - Offset to adjust breakpoint value by
 /// @returns {String} - A `max-width` media query segment
 ///
 /// @example scss
@@ -139,7 +148,7 @@
 ///
 /// @link https://github.com/alphagov/govuk-frontend Original code taken from GDS (Government Digital Service)
 
-@function nhsuk-until-breakpoint($until, $breakpoints: $nhsuk-breakpoints) {
+@function nhsuk-until-breakpoint($until, $breakpoints: $nhsuk-breakpoints, $adjustment: null) {
   $value: nhsuk-breakpoint-value($until, $breakpoints);
   $unit: math.unit($value);
 
@@ -154,6 +163,12 @@
     $value: nhsuk-value($value, $unit, -0.01em);
   }
 
+  // If $adjustment provided, match units to avoid calc() in media queries
+  @if $adjustment {
+    $adjustment: nhsuk-value($adjustment, $unit);
+  }
+
+  $value: nhsuk-value($value, $unit, $adjustment);
   @return "(max-width: #{$value})";
 }
 
