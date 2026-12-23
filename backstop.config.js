@@ -16,9 +16,9 @@ const scenarios = components.getNames().flatMap((component) => {
       return []
     }
 
-    // Prefix with description, e.g. 'small with hint'
-    const example = `${fixture.description ?? ''} ${fixture.name}`.trim()
-    const label = `${name} ${example.replace(/\s?default$/, '')}`.trim()
+    // Suffix with description, e.g. 'with hint, small'
+    const example = `${fixture.name}${fixture.description ? `, ${fixture.description}` : ''}`
+    const label = example === 'default' ? name : `${name} ${example}`
 
     // Set scenario label with review app URL
     const { href: url } = getComponentURL(component, fixture)

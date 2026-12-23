@@ -1,4 +1,4 @@
-export const name = 'Breadcrumb'
+export const name = 'Breadcrumbs'
 
 /**
  * Nunjucks macro option params

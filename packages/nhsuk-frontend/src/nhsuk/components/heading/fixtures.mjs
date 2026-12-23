@@ -5,25 +5,25 @@
  */
 export const variants = [
   {
-    description: "with size S",
+    description: "size S",
     context: {
       size: "s"
     }
   },
   {
-    description: "with size M",
+    description: "size M",
     context: {
       size: "m"
     }
   },
   {
-    description: "with size L",
+    description: "size L",
     context: {
       size: "l"
     }
   },
   {
-    description: "with size XL",
+    description: "size XL",
     context: {
       size: "xl"
     }
@@ -45,7 +45,7 @@ const fixtures = {
       viewports: ["tablet"]
     }
   },
-  "text": {
+  "with text": {
     context: {
       text: "What is your full name?",
       size: "l"
@@ -55,13 +55,13 @@ const fixtures = {
       viewports: ["tablet"]
     }
   },
-  "text escaping": {
+  "with text escaping": {
     context: {
       text: "What to expect at A&E",
       size: "l"
     }
   },
-  "text and caption": {
+  "with text and caption": {
     context: {
       text: "What is your home address?",
       caption: "About you",
@@ -69,7 +69,7 @@ const fixtures = {
     },
     variants
   },
-  'text and caption "before"': {
+  'with text and caption "before"': {
     context: {
       text: "What is your home address?",
       caption: {
@@ -83,7 +83,7 @@ const fixtures = {
       viewports: ["tablet"]
     }
   },
-  'text and caption "before" as a heading': {
+  'with text and caption "before" as a heading': {
     context: {
       text: "What is your home address?",
       caption: {
@@ -94,7 +94,7 @@ const fixtures = {
       size: "l"
     }
   },
-  'text and caption "after"': {
+  'with text and caption "after"': {
     context: {
       text: "What is your home address?",
       caption: {
@@ -108,7 +108,7 @@ const fixtures = {
       viewports: ["tablet"]
     }
   },
-  'text and caption "after" as a paragraph': {
+  'with text and caption "after" as a paragraph': {
     context: {
       text: "What is your home address?",
       caption: {
@@ -119,7 +119,7 @@ const fixtures = {
       size: "l"
     }
   },
-  'text and caption "start"': {
+  'with text and caption "start"': {
     context: {
       text: "What is your home address?",
       caption: {
@@ -133,7 +133,7 @@ const fixtures = {
       viewports: ["tablet"]
     }
   },
-  'text and caption "end"': {
+  'with text and caption "end"': {
     context: {
       text: "What is your home address?",
       caption: {

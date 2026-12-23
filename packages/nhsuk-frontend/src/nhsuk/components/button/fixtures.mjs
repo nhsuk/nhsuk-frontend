@@ -1,6 +1,24 @@
 import { macros } from "#lib"
 
 /**
+ * Nunjucks macro option variants
+ *
+ * @satisfies {MacroExample[]}
+ */
+export const variants = [
+  {
+    // Regular variant
+  },
+  {
+    description: "small",
+    context: {
+      small: true
+    },
+    screenshot: false
+  }
+]
+
+/**
  * Nunjucks macro option examples
  *
  * @satisfies {{ [example: string]: MacroExample }}
@@ -13,27 +31,16 @@ const fixtures = {
     screenshot: {
       states: ["focus", "hover", "active"],
       selector: ".nhsuk-button"
-    }
-  },
-  "default, small": {
-    context: {
-      text: "Save and continue",
-      small: true
-    }
+    },
+    variants
   },
   "disabled": {
     context: {
       text: "Disabled button",
       disabled: true
     },
-    screenshot: true
-  },
-  "disabled, small": {
-    context: {
-      text: "Disabled button",
-      disabled: true,
-      small: true
-    }
+    screenshot: true,
+    variants
   },
   "as a link": {
     context: {
@@ -43,14 +50,8 @@ const fixtures = {
     screenshot: {
       states: ["focus", "hover", "active"],
       selector: ".nhsuk-button"
-    }
-  },
-  "as a link, small": {
-    context: {
-      text: "Link button",
-      small: true,
-      href: "#"
-    }
+    },
+    variants
   },
   "as a link opens in a new tab": {
     context: {
@@ -119,27 +120,15 @@ const fixtures = {
     context: {
       text: "Increase",
       icon: "plus"
-    }
-  },
-  "with icon, small": {
-    context: {
-      text: "Increase",
-      icon: "plus",
-      small: true
-    }
+    },
+    variants
   },
   "with icon only": {
     context: {
       ariaLabel: "Increase",
       icon: "plus"
-    }
-  },
-  "with icon only, small": {
-    context: {
-      ariaLabel: "Increase",
-      icon: "plus",
-      small: true
-    }
+    },
+    variants
   },
   "with icon HTML": {
     context: {
@@ -149,18 +138,8 @@ const fixtures = {
           context: "plus"
         })
       }
-    }
-  },
-  "with icon HTML, small": {
-    context: {
-      text: "Increase",
-      icon: {
-        html: macros.render("icon", {
-          context: "plus"
-        })
-      },
-      small: true
-    }
+    },
+    variants
   },
   "with icon HTML only": {
     context: {
@@ -170,18 +149,8 @@ const fixtures = {
           context: "plus"
         })
       }
-    }
-  },
-  "with icon HTML only, small": {
-    context: {
-      ariaLabel: "Increase",
-      icon: {
-        html: macros.render("icon", {
-          context: "plus"
-        })
-      },
-      small: true
-    }
+    },
+    variants
   },
   "with icon at start": {
     context: {
@@ -190,7 +159,8 @@ const fixtures = {
         name: "arrow-left",
         placement: "start"
       }
-    }
+    },
+    variants
   },
   "with icon at start and visually hidden text": {
     context: {
@@ -200,28 +170,8 @@ const fixtures = {
         name: "arrow-left",
         placement: "start"
       }
-    }
-  },
-  "with icon at start and visually hidden text, small": {
-    context: {
-      text: "Previous",
-      visuallyHiddenText: "Important",
-      icon: {
-        name: "arrow-left",
-        placement: "start"
-      },
-      small: true
-    }
-  },
-  "with icon at start, small": {
-    context: {
-      text: "Previous",
-      icon: {
-        name: "arrow-left",
-        placement: "start"
-      },
-      small: true
-    }
+    },
+    variants
   },
   "with icon at end": {
     context: {
@@ -230,17 +180,8 @@ const fixtures = {
         name: "arrow-right",
         placement: "end"
       }
-    }
-  },
-  "with icon at end, small": {
-    context: {
-      text: "Next",
-      icon: {
-        name: "arrow-right",
-        placement: "end"
-      },
-      small: true
-    }
+    },
+    variants
   },
   "with double click prevented": {
     context: {
@@ -260,6 +201,13 @@ const fixtures = {
       visuallyHiddenText: "Important"
     }
   },
+  "with value": {
+    context: {
+      text: "Update",
+      name: "id",
+      value: "1234"
+    }
+  },
   "login": {
     context: {
       text: "Continue",
@@ -268,14 +216,8 @@ const fixtures = {
     screenshot: {
       states: ["focus", "hover", "active"],
       selector: ".nhsuk-button"
-    }
-  },
-  "login, small": {
-    context: {
-      text: "Continue",
-      variant: "login",
-      small: true
-    }
+    },
+    variants
   },
   "login disabled": {
     context: {
@@ -283,15 +225,8 @@ const fixtures = {
       variant: "login",
       disabled: true
     },
-    screenshot: true
-  },
-  "login disabled, small": {
-    context: {
-      text: "Continue",
-      variant: "login",
-      disabled: true,
-      small: true
-    }
+    screenshot: true,
+    variants
   },
   "login as a link": {
     context: {
@@ -302,15 +237,8 @@ const fixtures = {
     screenshot: {
       states: ["focus", "hover", "active"],
       selector: ".nhsuk-button"
-    }
-  },
-  "login as a link, small": {
-    context: {
-      text: "Continue",
-      variant: "login",
-      small: true,
-      href: "#"
-    }
+    },
+    variants
   },
   "login with icon at start": {
     context: {
@@ -320,18 +248,8 @@ const fixtures = {
         name: "arrow-left",
         placement: "start"
       }
-    }
-  },
-  "login with icon at start, small": {
-    context: {
-      text: "Previous",
-      variant: "login",
-      icon: {
-        name: "arrow-left",
-        placement: "start"
-      },
-      small: true
-    }
+    },
+    variants
   },
   "login with icon at end": {
     context: {
@@ -341,18 +259,8 @@ const fixtures = {
         name: "arrow-right",
         placement: "end"
       }
-    }
-  },
-  "login with icon at end, small": {
-    context: {
-      text: "Next",
-      variant: "login",
-      icon: {
-        name: "arrow-right",
-        placement: "end"
-      },
-      small: true
-    }
+    },
+    variants
   },
   "login class overriding variant option": {
     context: {
@@ -372,17 +280,8 @@ const fixtures = {
     screenshot: {
       states: ["focus", "hover", "active"],
       selector: ".nhsuk-button"
-    }
-  },
-  "reverse, small": {
-    context: {
-      text: "Log out",
-      variant: "reverse",
-      small: true
     },
-    options: {
-      layout: "background-blue"
-    }
+    variants
   },
   "reverse disabled": {
     context: {
@@ -393,18 +292,8 @@ const fixtures = {
     options: {
       layout: "background-blue"
     },
-    screenshot: true
-  },
-  "reverse disabled, small": {
-    context: {
-      text: "Log out",
-      variant: "reverse",
-      disabled: true,
-      small: true
-    },
-    options: {
-      layout: "background-blue"
-    }
+    screenshot: true,
+    variants
   },
   "reverse as a link": {
     context: {
@@ -418,18 +307,8 @@ const fixtures = {
     screenshot: {
       states: ["focus", "hover", "active"],
       selector: ".nhsuk-button"
-    }
-  },
-  "reverse as a link, small": {
-    context: {
-      text: "Log out",
-      variant: "reverse",
-      small: true,
-      href: "#"
     },
-    options: {
-      layout: "background-blue"
-    }
+    variants
   },
   "reverse with icon at start": {
     context: {
@@ -442,21 +321,8 @@ const fixtures = {
     },
     options: {
       layout: "background-blue"
-    }
-  },
-  "reverse with icon at start, small": {
-    context: {
-      text: "Previous",
-      variant: "reverse",
-      icon: {
-        name: "arrow-left",
-        placement: "start"
-      },
-      small: true
     },
-    options: {
-      layout: "background-blue"
-    }
+    variants
   },
   "reverse with icon at end": {
     context: {
@@ -469,21 +335,8 @@ const fixtures = {
     },
     options: {
       layout: "background-blue"
-    }
-  },
-  "reverse with icon at end, small": {
-    context: {
-      text: "Next",
-      variant: "reverse",
-      icon: {
-        name: "arrow-right",
-        placement: "end"
-      },
-      small: true
     },
-    options: {
-      layout: "background-blue"
-    }
+    variants
   },
   "reverse class overriding variant option": {
     context: {
@@ -503,14 +356,8 @@ const fixtures = {
     screenshot: {
       states: ["focus", "hover", "active"],
       selector: ".nhsuk-button"
-    }
-  },
-  "secondary, small": {
-    context: {
-      text: "Find my location",
-      variant: "secondary",
-      small: true
-    }
+    },
+    variants
   },
   "secondary disabled": {
     context: {
@@ -518,15 +365,8 @@ const fixtures = {
       variant: "secondary",
       disabled: true
     },
-    screenshot: true
-  },
-  "secondary disabled, small": {
-    context: {
-      text: "Find my location",
-      variant: "secondary",
-      disabled: true,
-      small: true
-    }
+    screenshot: true,
+    variants
   },
   "secondary as a link": {
     context: {
@@ -537,15 +377,8 @@ const fixtures = {
     screenshot: {
       states: ["focus", "hover", "active"],
       selector: ".nhsuk-button"
-    }
-  },
-  "secondary as a link, small": {
-    context: {
-      text: "Find my location",
-      variant: "secondary",
-      small: true,
-      href: "#"
-    }
+    },
+    variants
   },
   "secondary with icon at start": {
     context: {
@@ -555,18 +388,8 @@ const fixtures = {
         name: "arrow-left",
         placement: "start"
       }
-    }
-  },
-  "secondary with icon at start, small": {
-    context: {
-      text: "Previous",
-      variant: "secondary",
-      icon: {
-        name: "arrow-left",
-        placement: "start"
-      },
-      small: true
-    }
+    },
+    variants
   },
   "secondary with icon at end": {
     context: {
@@ -576,18 +399,8 @@ const fixtures = {
         name: "arrow-right",
         placement: "end"
       }
-    }
-  },
-  "secondary with icon at end, small": {
-    context: {
-      text: "Next",
-      variant: "secondary",
-      icon: {
-        name: "arrow-right",
-        placement: "end"
-      },
-      small: true
-    }
+    },
+    variants
   },
   "secondary class overriding variant option": {
     context: {
@@ -607,17 +420,8 @@ const fixtures = {
     screenshot: {
       states: ["focus", "hover", "active"],
       selector: ".nhsuk-button"
-    }
-  },
-  "secondary, solid background, small": {
-    context: {
-      text: "Find my location",
-      variant: "secondary-solid",
-      small: true
     },
-    options: {
-      layout: "background-grey"
-    }
+    variants
   },
   "secondary, solid background disabled": {
     context: {
@@ -628,18 +432,8 @@ const fixtures = {
     options: {
       layout: "background-grey"
     },
-    screenshot: true
-  },
-  "secondary, solid background disabled, small": {
-    context: {
-      text: "Find my location",
-      variant: "secondary-solid",
-      disabled: true,
-      small: true
-    },
-    options: {
-      layout: "background-grey"
-    }
+    screenshot: true,
+    variants
   },
   "secondary, solid background as a link": {
     context: {
@@ -653,18 +447,8 @@ const fixtures = {
     screenshot: {
       states: ["focus", "hover", "active"],
       selector: ".nhsuk-button"
-    }
-  },
-  "secondary, solid background as a link, small": {
-    context: {
-      text: "Find my location",
-      variant: "secondary-solid",
-      small: true,
-      href: "#"
     },
-    options: {
-      layout: "background-grey"
-    }
+    variants
   },
   "secondary, solid background with icon at start": {
     context: {
@@ -677,21 +461,8 @@ const fixtures = {
     },
     options: {
       layout: "background-grey"
-    }
-  },
-  "secondary, solid background with icon at start, small": {
-    context: {
-      text: "Previous",
-      variant: "secondary-solid",
-      icon: {
-        name: "arrow-left",
-        placement: "start"
-      },
-      small: true
     },
-    options: {
-      layout: "background-grey"
-    }
+    variants
   },
   "secondary, solid background with icon at end": {
     context: {
@@ -704,21 +475,8 @@ const fixtures = {
     },
     options: {
       layout: "background-grey"
-    }
-  },
-  "secondary, solid background with icon at end, small": {
-    context: {
-      text: "Next",
-      variant: "secondary-solid",
-      icon: {
-        name: "arrow-right",
-        placement: "end"
-      },
-      small: true
     },
-    options: {
-      layout: "background-grey"
-    }
+    variants
   },
   "secondary, solid background class overriding variant option": {
     context: {
@@ -738,14 +496,8 @@ const fixtures = {
     screenshot: {
       states: ["focus", "hover", "active"],
       selector: ".nhsuk-button"
-    }
-  },
-  "warning, small": {
-    context: {
-      text: "Yes, delete this vaccine",
-      small: true,
-      variant: "warning"
-    }
+    },
+    variants
   },
   "warning disabled": {
     context: {
@@ -753,15 +505,8 @@ const fixtures = {
       variant: "warning",
       disabled: true
     },
-    screenshot: true
-  },
-  "warning disabled, small": {
-    context: {
-      text: "Yes, delete this vaccine",
-      variant: "warning",
-      small: true,
-      disabled: true
-    }
+    screenshot: true,
+    variants
   },
   "warning as a link": {
     context: {
@@ -772,15 +517,8 @@ const fixtures = {
     screenshot: {
       states: ["focus", "hover", "active"],
       selector: ".nhsuk-button"
-    }
-  },
-  "warning as a link, small": {
-    context: {
-      text: "Yes, delete this vaccine",
-      small: true,
-      variant: "warning",
-      href: "#"
-    }
+    },
+    variants
   },
   "warning with icon at start": {
     context: {
@@ -790,18 +528,8 @@ const fixtures = {
         name: "arrow-left",
         placement: "start"
       }
-    }
-  },
-  "warning with icon at start, small": {
-    context: {
-      text: "Previous",
-      variant: "warning",
-      icon: {
-        name: "arrow-left",
-        placement: "start"
-      },
-      small: true
-    }
+    },
+    variants
   },
   "warning with icon at end": {
     context: {
@@ -811,18 +539,8 @@ const fixtures = {
         name: "arrow-right",
         placement: "end"
       }
-    }
-  },
-  "warning with icon at end, small": {
-    context: {
-      text: "Next",
-      variant: "warning",
-      icon: {
-        name: "arrow-right",
-        placement: "end"
-      },
-      small: true
-    }
+    },
+    variants
   },
   "warning class overriding variant option": {
     context: {

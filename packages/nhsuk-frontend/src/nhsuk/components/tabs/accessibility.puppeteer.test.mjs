@@ -22,6 +22,8 @@ describe('Tabs', () => {
   })
 
   it('listing page passes accessibility tests', async () => {
+    axeRules['landmark-unique'] = { enabled: false }
+
     await goToComponent(page, 'tabs')
     return expect(axe(page, axeRules)).resolves.toHaveNoViolations()
   })

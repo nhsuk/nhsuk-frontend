@@ -46,7 +46,7 @@ export const transform = task.name('scripts:transform', async () => {
     input: {
       cache,
       external: [
-        '#lib',
+        /^#lib(\/|$)/,
         '@prettier/sync',
         /^highlight\.js(\/|$)/,
         /^node:/,

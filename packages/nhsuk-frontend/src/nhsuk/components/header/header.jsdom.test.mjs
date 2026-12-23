@@ -244,7 +244,7 @@ describe('Header class', () => {
     })
 
     it('should use a custom `aria-label` for linked NHS logo', () => {
-      initExample('white linked logo, ARIA label')
+      initExample('linked logo, white, ARIA label')
 
       expect($serviceLogo).toHaveAccessibleName('NHS white homepage')
       expect($serviceLogo).toHaveAttribute('aria-label', 'NHS white homepage')
@@ -280,7 +280,7 @@ describe('Header class', () => {
     })
 
     it('should append ‘homepage’ to linked custom logo', () => {
-      initExample('white linked logo, custom')
+      initExample('linked logo, white, custom')
 
       expect($serviceLogo).toHaveAccessibleName(
         'Great Ormond Street Hospital for Children, NHS Foundation Trust homepage'

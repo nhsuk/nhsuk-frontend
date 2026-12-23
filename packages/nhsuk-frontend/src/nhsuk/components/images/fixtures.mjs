@@ -1,5 +1,3 @@
-import { outdent } from "outdent"
-
 /**
  * Nunjucks macro option examples
  *
@@ -17,44 +15,44 @@ const fixtures = {
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
-  "width": {
+  "with width": {
     context: {
       src: "/nhsuk-frontend/assets/example-image-exercise.jpg",
       alt: "A person in a bright pink athletic top, listening to music, pauses for thought during a short training session."
     },
     variants: [
       {
-        description: "with one-quarter",
+        description: "one-quarter",
         context: {
           width: "one-quarter"
         }
       },
       {
-        description: "with one-third",
+        description: "one-third",
         context: {
           width: "one-third"
         }
       },
       {
-        description: "with one-half",
+        description: "one-half",
         context: {
           width: "one-half"
         }
       },
       {
-        description: "with two-thirds",
+        description: "two-thirds",
         context: {
           width: "two-thirds"
         }
       },
       {
-        description: "with three-quarters",
+        description: "three-quarters",
         context: {
           width: "three-quarters"
         }
       },
       {
-        description: "with full",
+        description: "full",
         context: {
           width: "full"
         }
@@ -124,14 +122,20 @@ const fixtures = {
       viewports: ["mobile", "tablet", "desktop"]
     }
   },
-  "with custom HTML": {
+  "with HTML": {
+    context: {
+      caption:
+        "No specific amount of time is recommended, but a typical training session could take less than 20 minutes.",
+      html: '<img src="/nhsuk-frontend/assets/example-image-exercise.jpg" alt="">'
+    }
+  },
+  "with HTML via call block": {
     context: {
       caption:
         "No specific amount of time is recommended, but a typical training session could take less than 20 minutes."
     },
-    callBlock: outdent`
-      <img src="/nhsuk-frontend/assets/example-image-exercise.jpg" alt="">
-    `
+    callBlock:
+      '<img src="/nhsuk-frontend/assets/example-image-exercise.jpg" alt="">'
   }
 }
 
