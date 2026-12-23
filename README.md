@@ -19,7 +19,7 @@ Once installed, you will be able to use the code from the design system examples
 
 You should have a plan to [stay up to date with changes](/docs/installation/staying-up-to-date.md). We publish [release notes on GitHub](https://github.com/nhsuk/nhsuk-frontend/releases) for every release. They document the changes we've made, including both technical and design changes.
 
-See the [updating to version 10](https://service-manual.nhs.uk/design-system/guides/updating-to-v10) guide in the NHS digital service manual for services updating from NHS.UK frontend version 9.
+See the [updating to version 11](https://service-manual.nhs.uk/design-system/guides/updating-to-v11) guide in the NHS digital service manual for services updating from NHS.UK frontend version 10.
 
 ## Browsers and assistive technology
 
