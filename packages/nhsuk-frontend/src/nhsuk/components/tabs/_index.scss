@@ -79,15 +79,13 @@
         margin-right: nhsuk-spacing(1);
         margin-bottom: 0;
         margin-left: 0;
+        padding: nhsuk-spacing(2) nhsuk-spacing(3);
 
         float: left;
 
         background-color: nhsuk-colour("grey-4");
 
         text-align: center;
-
-        @include nhsuk-responsive-padding(2, ("top", "bottom"));
-        @include nhsuk-responsive-padding(3, ("left", "right"));
 
         &::before {
           content: none;
@@ -102,14 +100,14 @@
         // Compensation for border (otherwise we get a shift)
         margin-bottom: -$nhsuk-card-border-width;
 
+        padding: nhsuk-spacing(2, $adjustment: nhsuk-spacing(1) - $nhsuk-card-border-width)
+          nhsuk-spacing(3, $adjustment: - $nhsuk-card-border-width)
+          nhsuk-spacing(2, $adjustment: nhsuk-spacing(1) + $nhsuk-card-border-width);
+
         border: $nhsuk-card-border-width solid $nhsuk-border-colour;
         border-bottom: 0;
 
         background-color: $nhsuk-card-background-colour;
-
-        @include nhsuk-responsive-padding(2, "top", $adjustment: nhsuk-spacing(1) - $nhsuk-card-border-width);
-        @include nhsuk-responsive-padding(2, "bottom", $adjustment: nhsuk-spacing(1) + $nhsuk-card-border-width);
-        @include nhsuk-responsive-padding(3, ("left", "right"), $adjustment: - $nhsuk-card-border-width);
 
         .nhsuk-tabs__tab {
           text-decoration: none;

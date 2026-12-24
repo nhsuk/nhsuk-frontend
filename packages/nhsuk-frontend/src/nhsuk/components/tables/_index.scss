@@ -509,7 +509,8 @@
   .nhsuk-card__content .nhsuk-scroll__content .nhsuk-table--responsive .nhsuk-table__header,
   .nhsuk-card__content .nhsuk-scroll__content .nhsuk-table--responsive .nhsuk-table__cell {
     @media #{nhsuk-until-breakpoint(tablet)} {
-      @include nhsuk-responsive-padding(5, ("left", "right"));
+      padding-right: nhsuk-spacing(4);
+      padding-left: nhsuk-spacing(4);
     }
   }
 
@@ -524,20 +525,8 @@
       // Adjust caption for tab panel padding
       .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table__caption {
         left: 0;
+        padding-right: nhsuk-spacing(5);
         padding-left: nhsuk-spacing(5);
-
-        @media #{nhsuk-from-breakpoint(tablet)} {
-          padding-right: nhsuk-spacing(5);
-        }
-
-        // Wrap at card inner width in older browsers
-        @media #{nhsuk-until-breakpoint(tablet)} {
-          @supports (position: sticky) and (not (container-type: inline-size)) {
-            max-width: calc(
-              100vw - ((nhsuk-spacing(4) * 2) + ($nhsuk-card-border-width * 2) + $nhsuk-border-table-header-width)
-            );
-          }
-        }
       }
 
       // Extend table row borders from tab panel left
@@ -550,14 +539,6 @@
       .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table__header:last-child,
       .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table__cell:last-child {
         padding-right: nhsuk-spacing(5);
-      }
-
-      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table--responsive .nhsuk-table__header,
-      .nhsuk-tabs__panel .nhsuk-scroll__content .nhsuk-table--responsive .nhsuk-table__cell {
-        @media #{nhsuk-until-breakpoint(tablet)} {
-          padding-right: nhsuk-spacing(5);
-          padding-left: nhsuk-spacing(5);
-        }
       }
     }
   }
