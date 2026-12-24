@@ -102,7 +102,7 @@
       > svg:not(.nhsuk-image__img):first-child,
       > img:not(.nhsuk-image__img):first-child,
       > .nhsuk-image:first-child {
-        @include nhsuk-responsive-margin(-8, "top"); // [17]
+        margin-top: nhsuk-spacing(-7); // [17]
       }
     }
   }
