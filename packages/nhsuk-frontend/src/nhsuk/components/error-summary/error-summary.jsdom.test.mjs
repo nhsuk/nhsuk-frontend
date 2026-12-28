@@ -160,6 +160,19 @@ describe('Error summary', () => {
     })
 
     describe('Links', () => {
+      it('scrolls to the label and focuses the input when clicking text inside a link', () => {
+        new ErrorSummary($root)
+        const $text = document.createElement('strong')
+        $text.textContent = 'Day'
+        $links[0].appendChild($text)
+
+        $text.click()
+
+        expect($label?.scrollIntoView).toHaveBeenCalled()
+        expect($input).toHaveFocus()
+        expect($input.focus).toHaveBeenCalledWith({ preventScroll: true })
+      })
+
       it('moves focus to the linked element', () => {
         new ErrorSummary($root)
 

@@ -105,12 +105,13 @@ export class ErrorSummary extends ConfigurableComponent {
    * @returns {boolean} True if the target was able to be focussed
    */
   focusTarget($target) {
-    // If the element that was clicked was not a link, return early
-    if (!($target instanceof HTMLAnchorElement)) {
+    // Error messages can contain HTML inside the link.
+    const $link = $target instanceof Element ? $target.closest('a') : null
+    if (!($link instanceof HTMLAnchorElement)) {
       return false
     }
 
-    const inputId = $target.hash.replace('#', '')
+    const inputId = $link.hash.replace('#', '')
     if (!inputId) {
       return false
     }

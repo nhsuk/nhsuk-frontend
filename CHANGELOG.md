@@ -970,6 +970,10 @@ We've changed the hover and active icon colour for the action link component so 
 
 This change was introduced in [pull request #1802: Change action link icon colour on hover and active](https://github.com/nhsuk/nhsuk-frontend/pull/1802).
 
+### :wrench: **Fixes**
+
+Clicking formatted text inside an error summary link now scrolls the label or legend into view and focuses the linked field.
+
 ## Unreleased v10.x
 
 Note: This release was created from the `support/10.x` branch.
