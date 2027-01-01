@@ -16,8 +16,8 @@
     "browser-sync": "^3.0.4"
   },
   "devDependencies": {
-    "autoprefixer": "^10.7.0",
-    "cssnano": "^9.9.0",
+    "autoprefixer": "^10.7.1",
+    "cssnano": "^10.2.0",
     "del-cli": "^8.0.1",
     "html-validate": "^11.21.1",
     "plugin-error": "^2.0.1",
