@@ -60,15 +60,15 @@
   },
   "devDependencies": {
     "@prettier/sync": "^0.6.1",
-    "autoprefixer": "^10.7.0",
-    "cssnano": "^9.9.0",
+    "autoprefixer": "^10.7.1",
+    "cssnano": "^10.2.0",
     "del-cli": "^8.0.1",
     "gulp-zip": "^6.1.0",
     "highlight.js": "^11.12.0",
     "jsdom-testing-mocks": "^1.16.0",
     "nunjucks": "^3.2.4",
     "outdent": "^0.8.0",
-    "sass-embedded": "^1.108.2",
+    "sass-embedded": "^2.3.0",
     "slug": "^12.0.1"
   },
   "peerDependencies": {
